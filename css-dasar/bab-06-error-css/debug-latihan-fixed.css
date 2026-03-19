@@ -1,0 +1,24 @@
+/* debug-latihan-fixed.css */
+/* Versi yang sudah diperbaiki dari debug-latihan.css */
+
+.artikel {
+  font-family: 'Inter', sans-serif; /* titik koma ditambahkan */
+  color: #1e293b;
+  line-height: 1.7;
+}
+
+.artikel__judul {
+  font-size: 1.5rem;
+  font-weight: 700;   /* diperbaiki dari fon-weight */
+  color: #0f172a;     /* diperbaiki dari colour */
+}
+
+.artikel__meta {
+  font-size: 0.875rem;
+  color: #64748b;
+} /* kurung kurawal ditambahkan */
+
+.artikel__konten {
+  margin-top: 24px;
+  padding: 0 16px;
+}

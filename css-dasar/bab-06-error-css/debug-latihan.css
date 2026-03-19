@@ -1,0 +1,27 @@
+/* debug-latihan.css */
+/* File ini sengaja berisi error untuk latihan debugging */
+
+/* ERROR 1: titik koma hilang setelah font-family */
+.artikel {
+  font-family: 'Inter', sans-serif
+  color: #1e293b;
+  line-height: 1.7;
+}
+
+/* ERROR 2: nama properti salah ketik (fon-weight, colour) */
+.artikel__judul {
+  font-size: 1.5rem;
+  fon-weight: 700;
+  colour: #0f172a;
+}
+
+/* ERROR 3: kurung kurawal tidak tertutup */
+.artikel__meta {
+  font-size: 0.875rem;
+  color: #64748b;
+  /* kurung kurawal sengaja tidak ditutup */
+
+.artikel__konten {
+  margin-top: 24px;
+  padding: 0 16px;
+}

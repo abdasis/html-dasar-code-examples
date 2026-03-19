@@ -1,0 +1,28 @@
+/* background-latihan.css */
+/* File latihan: menerapkan properti background */
+
+/* Latihan 1: Hero section dengan fallback color */
+.hero-section {
+  background-color: #1a2744;                        /* fallback jika gambar gagal */
+  background-image: url("/assets/images/foto-hero.jpg");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  min-height: 500px;
+}
+
+/* Latihan 2: Pola header yang berulang horizontal */
+.pola-header {
+  background-image: url("/assets/images/pola-halus.png");
+  background-repeat: repeat-x;
+  min-height: 60px;
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+}
+
+/* Latihan 3: Hero section dengan shorthand (setara dengan latihan 1) */
+.hero-section-shorthand {
+  background: #1a2744 url("/assets/images/foto-hero.jpg") center/cover no-repeat;
+  min-height: 500px;
+}

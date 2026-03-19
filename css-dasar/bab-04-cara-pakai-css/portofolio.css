@@ -1,0 +1,17 @@
+/* portofolio.css */
+
+body {
+  font-family: sans-serif;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1 {
+  color: #1a2744;
+}
+
+.bio {
+  color: #4b5563;
+  line-height: 1.7;
+}

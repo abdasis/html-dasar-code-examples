@@ -1,0 +1,47 @@
+/* profil.css */
+
+/* Type selector */
+p {
+  color: #4b5563;
+  line-height: 1.7;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+/* Class selector */
+.peringatan {
+  background-color: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  padding: 12px 16px;
+  color: #92400e;
+}
+
+.teks-kecil {
+  font-size: 0.875rem;
+}
+
+/* ID selector */
+#judul-utama {
+  font-size: 2.5rem;
+  color: #1a2744;
+  letter-spacing: -1px;
+}
+
+/* Selector list */
+h1,
+h2,
+h3 {
+  font-family: sans-serif;
+  color: #1a2744;
+  font-weight: 700;
+}
+
+h1,
+.subjudul,
+#caption-foto {
+  font-family: sans-serif;
+  line-height: 1.3;
+}
