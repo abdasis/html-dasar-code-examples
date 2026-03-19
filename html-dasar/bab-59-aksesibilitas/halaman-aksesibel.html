@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontak — Portofolio Abd. Asis</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+      color: #1e293b;
+      background: #ffffff;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      background: #1e293b;
+      color: #ffffff;
+      padding: 8px 16px;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 0;
+    }
+
+    :focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 3px;
+      border-radius: 2px;
+    }
+
+    nav ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      gap: 16px;
+    }
+
+    nav a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #94a3b8;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+
+    .petunjuk {
+      font-size: 14px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    .error {
+      font-size: 14px;
+      color: #dc2626;
+      margin-top: 4px;
+    }
+
+    button[type="submit"] {
+      margin-top: 20px;
+      padding: 10px 24px;
+      background: #2563eb;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background: #1d4ed8;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    img.foto-profil {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. Skip link -->
+  <a href="#konten-utama" class="skip-link">Lewati ke konten utama</a>
+
+  <!-- 2. Header dengan navigasi landmark -->
+  <header>
+    <a href="/">
+      <img src="logo.png" alt="abdasis.dev — kembali ke beranda" style="height: 32px;" />
+    </a>
+    <nav aria-label="Menu utama">
+      <ul>
+        <li><a href="/">Beranda</a></li>
+        <li><a href="/tentang">Tentang</a></li>
+        <li><a href="/proyek">Proyek</a></li>
+        <li><a href="/kontak" aria-current="page">Kontak</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- 3. Konten utama -->
+  <main id="konten-utama">
+    <h1>Hubungi Saya</h1>
+
+    <img
+      class="foto-profil"
+      src="foto-profil.jpg"
+      alt="Abd. Asis, web developer, tersenyum di depan papan tulis" />
+
+    <p>
+      Punya pertanyaan atau ingin bekerja sama? Isi formulir di bawah
+      atau hubungi langsung lewat
+      <a href="mailto:asis@abdasis.dev">email asis@abdasis.dev</a>.
+    </p>
+
+    <!-- 4. Form dengan label, fieldset, dan error handling -->
+    <form action="/kirim" method="post">
+      <label for="nama">Nama Lengkap</label>
+      <input
+        type="text"
+        id="nama"
+        name="nama"
+        required
+        autocomplete="name" />
+
+      <label for="email">Alamat Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        required
+        autocomplete="email"
+        aria-describedby="email-petunjuk" />
+      <p class="petunjuk" id="email-petunjuk">Contoh: nama@domain.com</p>
+
+      <fieldset style="border: none; padding: 0; margin-top: 16px;">
+        <legend style="font-weight: bold;">Topik</legend>
+        <label>
+          <input type="radio" name="topik" value="kerja-sama" /> Kerja Sama
+        </label>
+        <label>
+          <input type="radio" name="topik" value="pertanyaan" /> Pertanyaan Umum
+        </label>
+        <label>
+          <input type="radio" name="topik" value="lainnya" /> Lainnya
+        </label>
+      </fieldset>
+
+      <label for="pesan">Pesan</label>
+      <textarea id="pesan" name="pesan" rows="5" required></textarea>
+
+      <button type="submit">Kirim Pesan</button>
+    </form>
+
+    <!-- 5. Live region untuk status pengiriman -->
+    <div aria-live="polite" id="status-kirim"></div>
+  </main>
+
+  <!-- 6. Footer landmark -->
+  <footer>
+    <p>Hak Cipta 2026 Abd. Asis. Dibuat dengan HTML semantik.</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 35: Simbol -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Simbol</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+    tr:nth-child(even) { background-color: #f1f5f9; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Tiga cara menulis simbol Euro -->
+  <h2>Contoh 1: Tiga Cara Menulis Simbol Euro</h2>
+  <p class="label">Setiap karakter Unicode bisa ditulis dengan named entity, desimal, atau heksadesimal:</p>
+
+  <div class="hasil">
+    <pre>&amp;euro;     &larr; named entity
+&amp;#8364;    &larr; desimal (8364 adalah 0x20AC dalam basis 10)
+&amp;#x20AC;   &larr; heksadesimal</pre>
+  </div>
+
+  <div class="demo">
+    <p>Hasil: &euro; &euro; &euro;</p>
+  </div>
+
+  <!-- Contoh 2: Simbol Matematika — Tabel -->
+  <h2>Contoh 2: Simbol Matematika</h2>
+  <p class="label">Simbol matematika yang sering dibutuhkan di dokumen teknis:</p>
+
+  <div class="demo">
+    <table>
+      <thead>
+        <tr>
+          <th>Simbol</th>
+          <th>Named Entity</th>
+          <th>Deskripsi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>&sum;</td><td><code>&amp;sum;</code></td><td>Penjumlahan (sigma)</td></tr>
+        <tr><td>&infin;</td><td><code>&amp;infin;</code></td><td>Tak hingga</td></tr>
+        <tr><td>&radic;</td><td><code>&amp;radic;</code></td><td>Akar kuadrat</td></tr>
+        <tr><td>&asymp;</td><td><code>&amp;asymp;</code></td><td>Kira-kira sama dengan</td></tr>
+        <tr><td>&ne;</td><td><code>&amp;ne;</code></td><td>Tidak sama dengan</td></tr>
+        <tr><td>&le;</td><td><code>&amp;le;</code></td><td>Kurang dari atau sama dengan</td></tr>
+        <tr><td>&ge;</td><td><code>&amp;ge;</code></td><td>Lebih dari atau sama dengan</td></tr>
+        <tr><td>&plusmn;</td><td><code>&amp;plusmn;</code></td><td>Plus minus</td></tr>
+        <tr><td>&times;</td><td><code>&amp;times;</code></td><td>Kali</td></tr>
+        <tr><td>&divide;</td><td><code>&amp;divide;</code></td><td>Bagi</td></tr>
+        <tr><td>&deg;</td><td><code>&amp;deg;</code></td><td>Derajat</td></tr>
+        <tr><td>&pi;</td><td><code>&amp;pi;</code></td><td>Pi (nilai pi)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contoh 3: Simbol matematika dalam kalimat -->
+  <h2>Contoh 3: Simbol Matematika dalam Kalimat</h2>
+  <p class="label">Menggunakan simbol matematika di deskripsi proyek:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;p&gt;
+  Algoritma pencarian ini memiliki kompleksitas waktu O(n&amp;sup2;) dan
+  akurasi &amp;ge; 95% pada dataset pelatihan.
+&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>
+      Algoritma pencarian ini memiliki kompleksitas waktu O(n&sup2;) dan
+      akurasi &ge; 95% pada dataset pelatihan.
+    </p>
+  </div>
+
+  <!-- Contoh 4: Simbol Mata Uang — Tabel -->
+  <h2>Contoh 4: Simbol Mata Uang</h2>
+  <p class="label">Named entity dan numeric entity untuk mata uang utama:</p>
+
+  <div class="demo">
+    <table>
+      <thead>
+        <tr>
+          <th>Simbol</th>
+          <th>Named Entity</th>
+          <th>Mata Uang</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>&euro;</td><td><code>&amp;euro;</code></td><td>Euro</td></tr>
+        <tr><td>&pound;</td><td><code>&amp;pound;</code></td><td>Pound sterling (Inggris)</td></tr>
+        <tr><td>&yen;</td><td><code>&amp;yen;</code></td><td>Yen (Jepang) / Yuan (China)</td></tr>
+        <tr><td>&cent;</td><td><code>&amp;cent;</code></td><td>Sen (Amerika)</td></tr>
+        <tr><td>&#8377;</td><td><code>&amp;#8377;</code></td><td>Rupee India</td></tr>
+        <tr><td>&#8361;</td><td><code>&amp;#8361;</code></td><td>Won Korea</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contoh 5: Mata uang dalam kalimat -->
+  <h2>Contoh 5: Mata Uang dalam Kalimat</h2>
+  <p class="label">Menggunakan simbol mata uang di deskripsi proyek:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;p&gt;Proyek ini dikembangkan untuk klien dengan anggaran &amp;euro;5.000.&lt;/p&gt;
+&lt;p&gt;Estimasi biaya server: Rp 250.000 per bulan.&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>Proyek ini dikembangkan untuk klien dengan anggaran &euro;5.000.</p>
+    <p>Estimasi biaya server: Rp 250.000 per bulan.</p>
+  </div>
+
+  <!-- Contoh 6: Huruf Yunani — Tabel -->
+  <h2>Contoh 6: Huruf Yunani</h2>
+  <p class="label">Huruf Yunani yang sering muncul di konten sains dan teknologi:</p>
+
+  <div class="demo">
+    <table>
+      <thead>
+        <tr>
+          <th>Simbol</th>
+          <th>Named Entity</th>
+          <th>Nama</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>&alpha;</td><td><code>&amp;alpha;</code></td><td>Alpha</td></tr>
+        <tr><td>&beta;</td><td><code>&amp;beta;</code></td><td>Beta</td></tr>
+        <tr><td>&gamma;</td><td><code>&amp;gamma;</code></td><td>Gamma</td></tr>
+        <tr><td>&delta;</td><td><code>&amp;delta;</code></td><td>Delta</td></tr>
+        <tr><td>&pi;</td><td><code>&amp;pi;</code></td><td>Pi</td></tr>
+        <tr><td>&sigma;</td><td><code>&amp;sigma;</code></td><td>Sigma (huruf kecil)</td></tr>
+        <tr><td>&Sigma;</td><td><code>&amp;Sigma;</code></td><td>Sigma (kapital)</td></tr>
+        <tr><td>&Omega;</td><td><code>&amp;Omega;</code></td><td>Omega (kapital)</td></tr>
+        <tr><td>&lambda;</td><td><code>&amp;lambda;</code></td><td>Lambda</td></tr>
+        <tr><td>&mu;</td><td><code>&amp;mu;</code></td><td>Mu (sering digunakan untuk mikro)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contoh 7: Huruf Yunani dalam kalimat -->
+  <h2>Contoh 7: Huruf Yunani dalam Kalimat</h2>
+  <p class="label">Menggunakan huruf Yunani di konten teknis:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;p&gt;
+  Penelitian ini menggunakan nilai &amp;alpha; = 0.05 sebagai ambang batas
+  signifikansi statistik, dengan standar deviasi &amp;sigma; = 1.2.
+&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>
+      Penelitian ini menggunakan nilai &alpha; = 0.05 sebagai ambang batas
+      signifikansi statistik, dengan standar deviasi &sigma; = 1.2.
+    </p>
+  </div>
+
+  <!-- Contoh 8: Simbol Panah — Tabel -->
+  <h2>Contoh 8: Simbol Panah</h2>
+  <p class="label">Berbagai bentuk panah yang didukung HTML5:</p>
+
+  <div class="demo">
+    <table>
+      <thead>
+        <tr>
+          <th>Simbol</th>
+          <th>Named Entity</th>
+          <th>Deskripsi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>&larr;</td><td><code>&amp;larr;</code></td><td>Panah kiri</td></tr>
+        <tr><td>&rarr;</td><td><code>&amp;rarr;</code></td><td>Panah kanan</td></tr>
+        <tr><td>&uarr;</td><td><code>&amp;uarr;</code></td><td>Panah atas</td></tr>
+        <tr><td>&darr;</td><td><code>&amp;darr;</code></td><td>Panah bawah</td></tr>
+        <tr><td>&harr;</td><td><code>&amp;harr;</code></td><td>Panah kiri-kanan</td></tr>
+        <tr><td>&lArr;</td><td><code>&amp;lArr;</code></td><td>Panah kiri ganda</td></tr>
+        <tr><td>&rArr;</td><td><code>&amp;rArr;</code></td><td>Panah kanan ganda</td></tr>
+        <tr><td>&hArr;</td><td><code>&amp;hArr;</code></td><td>Panah kiri-kanan ganda</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contoh 9: Panah dalam navigasi -->
+  <h2>Contoh 9: Panah dalam Navigasi</h2>
+  <p class="label">Menggunakan panah sebagai indikator arah navigasi:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;nav aria-label="Navigasi proyek"&gt;
+  &lt;a href="proyek-sebelumnya.html"&gt;&amp;larr; Proyek Sebelumnya&lt;/a&gt;
+  &lt;a href="proyek-berikutnya.html"&gt;Proyek Berikutnya &amp;rarr;&lt;/a&gt;
+&lt;/nav&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <nav aria-label="Navigasi proyek">
+      <a href="#">&larr; Proyek Sebelumnya</a> |
+      <a href="#">Proyek Berikutnya &rarr;</a>
+    </nav>
+  </div>
+
+  <!-- Contoh 10: Karakter Langsung vs Entitas -->
+  <h2>Contoh 10: Karakter Langsung vs Entitas</h2>
+  <p class="label">Dua pendekatan yang menghasilkan tampilan identik:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Menggunakan entitas --&gt;
+&lt;p&gt;Hak cipta &amp;copy; 2026. Suhu rata-rata: 27&amp;deg;C&lt;/p&gt;
+
+&lt;!-- Menyisipkan karakter langsung (juga valid) --&gt;
+&lt;p&gt;Hak cipta &copy; 2026. Suhu rata-rata: 27&deg;C&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>Hak cipta &copy; 2026. Suhu rata-rata: 27&deg;C</p>
+  </div>
+
+</body>
+</html>

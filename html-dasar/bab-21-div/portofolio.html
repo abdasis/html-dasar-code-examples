@@ -1,3 +1,4 @@
+<!-- Dikembangkan dari portofolio.html Bab 20 — membungkus konten dengan div kontainer dan menambah section kontak -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,7 +14,7 @@
       padding: 20px;
     }
 
-    /* Kontainer utama: terpusat dengan max-width */
+    /* Kontainer utama: terpusat dengan max-width — bab 21 */
     .kontainer {
       max-width: 900px;
       margin: 0 auto;
@@ -22,26 +23,24 @@
 
     h1, h2, h3 { color: #1e3a5f; }
 
-    /* Header */
-    .bagian-header {
-      background-color: #1e3a5f;
-      color: #ffffff;
-      padding: 32px 24px;
-      border-radius: 8px;
-      text-align: center;
-      margin-bottom: 40px;
-    }
+    /* tabel ringkasan dari bab 18 */
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    thead th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; border-bottom: none; }
+    td, tbody th { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+    tbody tr:nth-child(even) { background-color: #f1f5f9; }
+    tbody tr:hover { background-color: #dbeafe; }
+    caption { caption-side: top; padding: 6px 0; font-weight: bold; color: #555; text-align: left; }
 
-    .bagian-header h1 { color: #ffffff; margin: 0 0 8px; }
-    .bagian-header p  { color: #bfdbfe; margin: 0; }
+    /* ul daftar proyek dari bab 19 */
+    ul.daftar-proyek { list-style-type: disc; padding-left: 20px; }
+    ul.daftar-proyek li { margin-bottom: 10px; line-height: 1.6; }
 
-    /* Kartu proyek */
+    /* kartu proyek dengan div — bab 20 */
     .kartu-proyek {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 16px;
       margin-bottom: 12px;
-      background-color: #ffffff;
     }
 
     .kartu-proyek h3 { margin: 0 0 8px; }
@@ -49,12 +48,12 @@
     .kartu-proyek a  { color: #2563eb; text-decoration: none; }
     .kartu-proyek a:hover { text-decoration: underline; }
 
-    /* Section proyek */
+    /* Section proyek — bab 21 */
     .bagian-proyek {
       margin-bottom: 40px;
     }
 
-    /* Section kontak */
+    /* Section kontak — bab 21 */
     .bagian-kontak {
       background-color: #eff6ff;
       border: 1px solid #bfdbfe;
@@ -66,22 +65,83 @@
     .bagian-kontak h2 { margin-top: 0; }
     .bagian-kontak a  { color: #2563eb; }
 
-    footer { padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; }
+    a { color: #2563eb; }
   </style>
 </head>
 <body>
 
   <div class="kontainer">
 
-    <!-- Header -->
-    <div class="bagian-header">
-      <h1>Abd. Asis</h1>
-      <p>Web developer — HTML, CSS, JavaScript, React</p>
-    </div>
+    <h1>Portofolio</h1>
 
-    <!-- Section proyek (bisa diubah ke <section> sebagai latihan) -->
+    <!-- Section proyek — bab 21 -->
     <div class="bagian-proyek">
+
+      <p>
+        Tersedia untuk proyek <span style="color: green; font-weight: bold;">freelance</span> mulai
+        <span style="font-weight: bold;">April 2026</span>.
+      </p>
+
+      <!-- tabel ringkasan proyek dari bab 18 -->
       <h2>Proyek Pilihan</h2>
+
+      <table>
+        <caption>Ringkasan Proyek</caption>
+        <thead>
+          <tr>
+            <th>Nama Proyek</th>
+            <th>Teknologi</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Platform E-Learning</td>
+            <td>React, Node.js</td>
+            <td>Selesai</td>
+          </tr>
+          <tr>
+            <td>Dashboard Admin</td>
+            <td>React, Tailwind CSS</td>
+            <td>Selesai</td>
+          </tr>
+          <tr>
+            <td>Aplikasi Catatan</td>
+            <td>HTML, CSS, JavaScript</td>
+            <td>Dalam pengerjaan</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Total: 3 proyek — 2 selesai, 1 dalam pengerjaan</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <!-- ul daftar proyek dari bab 19 -->
+      <h2>Daftar Proyek</h2>
+      <ul class="daftar-proyek">
+        <li>
+          <strong>Platform E-Learning</strong> — sistem manajemen kursus online
+          yang digunakan oleh lebih dari 10.000 pengguna aktif di seluruh Indonesia.
+        </li>
+        <li>
+          <strong>Dashboard Admin</strong> — antarmuka manajemen konten internal
+          berbasis React dan REST API dengan tampilan responsif.
+        </li>
+        <li>
+          <strong>Website Portofolio</strong> — website pribadi yang menampilkan
+          koleksi proyek, keahlian, dan informasi kontak.
+        </li>
+        <li>
+          <strong>Aplikasi Pencatatan</strong> — aplikasi pencatatan tugas harian
+          berbasis localStorage dengan fitur drag-and-drop.
+        </li>
+      </ul>
+
+      <!-- kartu proyek dengan div — bab 20 -->
+      <h2>Kartu Proyek</h2>
 
       <div class="kartu-proyek">
         <h3>Website Portofolio</h3>
@@ -97,12 +157,13 @@
 
       <div class="kartu-proyek">
         <h3>Platform E-Learning</h3>
-        <p>Sistem manajemen kursus untuk 10.000+ pengguna aktif.</p>
+        <p>Sistem manajemen kursus online untuk 10.000+ pengguna aktif.</p>
         <a href="#">Lihat Proyek</a>
       </div>
+
     </div>
 
-    <!-- Section kontak -->
+    <!-- Section kontak — bab 21 -->
     <div class="bagian-kontak">
       <h2>Hubungi Saya</h2>
       <p>Tertarik bekerja sama? Saya terbuka untuk proyek freelance dan kolaborasi.</p>

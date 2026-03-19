@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hitung Jarak</title>
+</head>
+<body>
+  <h1>Jarak ke Monas</h1>
+  <p id="hasil">Menghitung...</p>
+
+  <script>
+    // Koordinat Monas, Jakarta
+    var latMonas = -6.1754;
+    var lonMonas = 106.8272;
+
+    function hitungJarak(lat1, lon1, lat2, lon2) {
+      var R = 6371; // radius bumi dalam kilometer
+      var dLat = (lat2 - lat1) * Math.PI / 180;
+      var dLon = (lon2 - lon1) * Math.PI / 180;
+      var a =
+        Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon / 2) * Math.sin(dLon / 2);
+      var c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return R * c;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      function(posisi) {
+        var lat = posisi.coords.latitude;
+        var lon = posisi.coords.longitude;
+        var jarak = hitungJarak(lat, lon, latMonas, lonMonas);
+
+        document.getElementById("hasil").innerHTML =
+          "Posisi kamu: " + lat.toFixed(4) + ", " + lon.toFixed(4) + "<br>" +
+          "Posisi Monas: " + latMonas + ", " + lonMonas + "<br>" +
+          "Jarak: " + jarak.toFixed(2) + " km";
+      },
+      function(error) {
+        document.getElementById("hasil").textContent = "Tidak bisa mendapatkan lokasi.";
+      }
+    );
+  </script>
+</body>
+</html>

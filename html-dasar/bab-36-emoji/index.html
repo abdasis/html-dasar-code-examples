@@ -1,0 +1,145 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 36: Emoji di HTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Emoji di HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Emoji sebagai Karakter Unicode -->
+  <h2>Contoh 1: Emoji sebagai Karakter Unicode</h2>
+  <p class="label">Dua cara menulis emoji smiley (U+1F600) di HTML:</p>
+
+  <div class="hasil">
+    <pre>&amp;#128512;    &larr; desimal (128512 adalah nilai desimal dari U+1F600)
+&amp;#x1F600;   &larr; heksadesimal</pre>
+  </div>
+
+  <div class="demo">
+    <p>Desimal: &#128512; | Heksadesimal: &#x1F600;</p>
+  </div>
+
+  <!-- Contoh 2: Menyisipkan Emoji — Numeric Entity -->
+  <h2>Contoh 2: Menyisipkan Emoji — Numeric Entity</h2>
+  <p class="label">Menggunakan numeric entity langsung di markup:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;p&gt;Proyek selesai tepat waktu &amp;#10003; dan klien puas &amp;#128512;&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>Proyek selesai tepat waktu &#10003; dan klien puas &#128512;</p>
+  </div>
+
+  <!-- Contoh 3: Menyisipkan Emoji — Karakter Langsung -->
+  <h2>Contoh 3: Menyisipkan Emoji — Karakter Langsung</h2>
+  <p class="label">Menyalin karakter emoji langsung ke file HTML (valid karena UTF-8):</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;p&gt;Proyek selesai tepat waktu &#10003; dan klien puas &#128512;&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>Proyek selesai tepat waktu &#10003; dan klien puas &#128512;</p>
+  </div>
+
+  <!-- Contoh 4: Mengatur Ukuran Emoji -->
+  <h2>Contoh 4: Mengatur Ukuran Emoji</h2>
+  <p class="label">Ukuran emoji dikendalikan dengan CSS font-size:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;p&gt;Ikon kecil: &amp;#128512;&lt;/p&gt;
+&lt;p style="font-size: 48px;"&gt;Ikon besar: &amp;#128512;&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>Ikon kecil: &#128512;</p>
+    <p style="font-size: 48px;">Ikon besar: &#128512;</p>
+  </div>
+
+  <!-- Contoh 5: Emoji di Judul dan Heading -->
+  <h2>Contoh 5: Emoji di Judul dan Heading</h2>
+  <p class="label">Emoji sebagai ikon visual ringkas di heading:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;h2&gt;&amp;#128736; Keterampilan Teknis&lt;/h2&gt;
+&lt;h2&gt;&amp;#128188; Proyek Terbaru&lt;/h2&gt;
+&lt;h2&gt;&amp;#128222; Kontak&lt;/h2&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <h3>&#128736; Keterampilan Teknis</h3>
+    <h3>&#128188; Proyek Terbaru</h3>
+    <h3>&#128222; Kontak</h3>
+  </div>
+
+  <!-- Contoh 6: Emoji di Notifikasi dan Status -->
+  <h2>Contoh 6: Emoji di Notifikasi dan Status</h2>
+  <p class="label">Emoji menyampaikan makna dengan cepat tanpa ikon terpisah:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;p&gt;&amp;#9989; Form berhasil dikirim&lt;/p&gt;
+&lt;p&gt;&amp;#10060; Terjadi kesalahan, coba lagi&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>&#9989; Form berhasil dikirim</p>
+    <p>&#10060; Terjadi kesalahan, coba lagi</p>
+  </div>
+
+  <!-- Contoh 7: Emoji di Daftar Fitur -->
+  <h2>Contoh 7: Emoji di Daftar Fitur</h2>
+  <p class="label">Emoji mempersingkat deskripsi di daftar fitur:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;ul&gt;
+  &lt;li&gt;&amp;#128274; Keamanan berlapis&lt;/li&gt;
+  &lt;li&gt;&amp;#9889; Performa tinggi&lt;/li&gt;
+  &lt;li&gt;&amp;#128241; Tampilan responsif&lt;/li&gt;
+&lt;/ul&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <ul>
+      <li>&#128274; Keamanan berlapis</li>
+      <li>&#9889; Performa tinggi</li>
+      <li>&#128241; Tampilan responsif</li>
+    </ul>
+  </div>
+
+  <!-- Contoh 8: Aksesibilitas Emoji -->
+  <h2>Contoh 8: Aksesibilitas Emoji</h2>
+  <p class="label">Menggunakan aria-label agar pembaca layar bisa mendeskripsikan emoji:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;span aria-label="senyum"&gt;&amp;#128512;&lt;/span&gt;
+&lt;span aria-label="centang hijau"&gt;&amp;#9989;&lt;/span&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>
+      <span aria-label="senyum">&#128512;</span>
+      <span aria-label="centang hijau">&#9989;</span>
+    </p>
+  </div>
+
+</body>
+</html>

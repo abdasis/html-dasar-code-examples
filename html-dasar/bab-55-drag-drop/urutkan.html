@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urutkan Daftar</title>
+  <style>
+    .daftar {
+      list-style: none;
+      padding: 0;
+      width: 300px;
+      font-family: sans-serif;
+    }
+
+    .daftar li {
+      padding: 10px 14px;
+      margin: 4px 0;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: grab;
+    }
+
+    .daftar li:active {
+      cursor: grabbing;
+    }
+
+    .daftar li.sedang-diseret {
+      opacity: 0.4;
+    }
+
+    .daftar li.posisi-drop {
+      border-top: 2px solid #3b82f6;
+    }
+  </style>
+</head>
+<body>
+  <h1>Urutkan Keahlian</h1>
+  <p>Seret untuk mengurutkan dari yang paling dikuasai:</p>
+  <ul class="daftar" id="daftar-keahlian">
+    <li draggable="true">HTML</li>
+    <li draggable="true">CSS</li>
+    <li draggable="true">JavaScript</li>
+    <li draggable="true">React</li>
+    <li draggable="true">Node.js</li>
+  </ul>
+
+  <script>
+    var daftar = document.getElementById("daftar-keahlian");
+    var itemYangDiseret = null;
+
+    daftar.addEventListener("dragstart", function(e) {
+      itemYangDiseret = e.target;
+      e.target.classList.add("sedang-diseret");
+    });
+
+    daftar.addEventListener("dragend", function(e) {
+      e.target.classList.remove("sedang-diseret");
+      var semuaItem = daftar.querySelectorAll("li");
+      for (var i = 0; i < semuaItem.length; i++) {
+        semuaItem[i].classList.remove("posisi-drop");
+      }
+    });
+
+    daftar.addEventListener("dragover", function(e) {
+      e.preventDefault();
+      var target = e.target;
+      if (target.tagName === "LI" && target !== itemYangDiseret) {
+        var semuaItem = daftar.querySelectorAll("li");
+        for (var i = 0; i < semuaItem.length; i++) {
+          semuaItem[i].classList.remove("posisi-drop");
+        }
+        target.classList.add("posisi-drop");
+      }
+    });
+
+    daftar.addEventListener("drop", function(e) {
+      e.preventDefault();
+      var target = e.target;
+      if (target.tagName === "LI" && target !== itemYangDiseret) {
+        daftar.insertBefore(itemYangDiseret, target);
+      }
+    });
+  </script>
+</body>
+</html>

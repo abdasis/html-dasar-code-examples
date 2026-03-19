@@ -1,0 +1,196 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 34: Entitas HTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Entitas HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+    tr:nth-child(even) { background-color: #f1f5f9; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Mengapa Entitas Dibutuhkan -->
+  <h2>Contoh 1: Mengapa Entitas Dibutuhkan</h2>
+  <p class="label">Karakter reserved harus ditulis sebagai entitas agar tidak membingungkan browser:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+
+&lt;!-- Ini bermasalah: browser memparsing &lt;div&gt; sebagai tag, bukan teks --&gt;
+&lt;p&gt;Gunakan &lt;div&gt; untuk elemen blok&lt;/p&gt;
+
+&lt;!-- Ini benar: entitas memastikan &lt; dan &gt; ditampilkan sebagai karakter --&gt;
+&lt;p&gt;Gunakan &amp;lt;div&amp;gt; untuk elemen blok&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>Gunakan &lt;div&gt; untuk elemen blok</p>
+  </div>
+
+  <!-- Contoh 2: Format Penulisan Entitas -->
+  <h2>Contoh 2: Format Penulisan Entitas</h2>
+  <p class="label">Tiga cara menulis karakter &lt; (less-than) yang setara:</p>
+
+  <div class="hasil">
+    <pre>&amp;lt;      &larr; named entity (paling mudah diingat)
+&amp;#60;     &larr; numeric desimal
+&amp;#x3C;    &larr; numeric heksadesimal</pre>
+  </div>
+
+  <!-- Contoh 3: Karakter Reserved — Tabel -->
+  <h2>Contoh 3: Karakter Reserved yang Wajib Di-escape</h2>
+  <p class="label">Empat karakter yang harus selalu ditulis sebagai entitas di konten teks:</p>
+
+  <div class="demo">
+    <table>
+      <thead>
+        <tr>
+          <th>Karakter</th>
+          <th>Named Entity</th>
+          <th>Deskripsi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>&lt;</code></td>
+          <td><code>&amp;lt;</code></td>
+          <td>Less-than, digunakan sebagai pembuka tag</td>
+        </tr>
+        <tr>
+          <td><code>&gt;</code></td>
+          <td><code>&amp;gt;</code></td>
+          <td>Greater-than, digunakan sebagai penutup tag</td>
+        </tr>
+        <tr>
+          <td><code>&amp;</code></td>
+          <td><code>&amp;amp;</code></td>
+          <td>Ampersand, digunakan sebagai pembuka entitas</td>
+        </tr>
+        <tr>
+          <td><code>&quot;</code></td>
+          <td><code>&amp;quot;</code></td>
+          <td>Tanda kutip ganda, digunakan dalam nilai atribut</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contoh 4: Ampersand dalam teks -->
+  <h2>Contoh 4: Ampersand dalam Teks</h2>
+  <p class="label">Karakter &amp; harus di-escape sebagai &amp;amp; dalam konten:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+
+&lt;!-- Salah: &amp; tanpa escape bisa menyebabkan parsing error --&gt;
+&lt;p&gt;Proyek ini dikerjakan untuk klien Kopi &amp; Roti Nusantara.&lt;/p&gt;
+
+&lt;!-- Benar --&gt;
+&lt;p&gt;Proyek ini dikerjakan untuk klien Kopi &amp;amp; Roti Nusantara.&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>Proyek ini dikerjakan untuk klien Kopi &amp; Roti Nusantara.</p>
+  </div>
+
+  <!-- Contoh 5: Non-Breaking Space -->
+  <h2>Contoh 5: Non-Breaking Space</h2>
+  <p class="label">Spasi yang tidak bisa diputus oleh browser untuk mencegah baris terpotong:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+
+&lt;!-- "Abd. Asis" tidak akan terpisah di dua baris --&gt;
+&lt;p&gt;Dibuat oleh Abd.&amp;nbsp;Asis&lt;/p&gt;
+
+&lt;!-- Tanggal tidak akan terpotong aneh --&gt;
+&lt;p&gt;Versi terakhir: 19&amp;nbsp;Maret&amp;nbsp;2026&lt;/p&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p>Dibuat oleh Abd.&nbsp;Asis</p>
+    <p>Versi terakhir: 19&nbsp;Maret&nbsp;2026</p>
+  </div>
+
+  <!-- Contoh 6: Entitas untuk Simbol Umum -->
+  <h2>Contoh 6: Entitas untuk Simbol Umum</h2>
+  <p class="label">Simbol yang tidak ada di keyboard standar:</p>
+
+  <div class="demo">
+    <table>
+      <thead>
+        <tr>
+          <th>Simbol</th>
+          <th>Named Entity</th>
+          <th>Kegunaan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>&copy;</td><td><code>&amp;copy;</code></td><td>Hak cipta</td></tr>
+        <tr><td>&reg;</td><td><code>&amp;reg;</code></td><td>Merek terdaftar</td></tr>
+        <tr><td>&trade;</td><td><code>&amp;trade;</code></td><td>Merek dagang</td></tr>
+        <tr><td>&mdash;</td><td><code>&amp;mdash;</code></td><td>Em dash (tanda pisah panjang)</td></tr>
+        <tr><td>&ndash;</td><td><code>&amp;ndash;</code></td><td>En dash (tanda pisah pendek)</td></tr>
+        <tr><td>&times;</td><td><code>&amp;times;</code></td><td>Tanda kali</td></tr>
+        <tr><td>&divide;</td><td><code>&amp;divide;</code></td><td>Tanda bagi</td></tr>
+        <tr><td>&larr;</td><td><code>&amp;larr;</code></td><td>Panah kiri</td></tr>
+        <tr><td>&rarr;</td><td><code>&amp;rarr;</code></td><td>Panah kanan</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contoh 7: Simbol di footer -->
+  <h2>Contoh 7: Simbol di Footer</h2>
+  <p class="label">Menggunakan &amp;copy; di footer portofolio:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;footer&gt;
+  &lt;p&gt;&amp;copy; 2026 Abd. Asis. Semua hak dilindungi undang-undang.&lt;/p&gt;
+&lt;/footer&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <footer>
+      <p>&copy; 2026 Abd. Asis. Semua hak dilindungi undang-undang.</p>
+    </footer>
+  </div>
+
+  <!-- Contoh 8: Entitas dalam Nilai Atribut -->
+  <h2>Contoh 8: Entitas dalam Nilai Atribut</h2>
+  <p class="label">Karakter &quot; harus di-escape sebagai &amp;quot; di dalam nilai atribut:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Benar: kutip dalam atribut di-escape --&gt;
+&lt;img src="foto.jpg" alt="Tampilan &amp;quot;dark mode&amp;quot; aplikasi manajemen tugas"&gt;
+
+&lt;!-- Alternatif: gunakan kutip tunggal sebagai pembungkus --&gt;
+&lt;img src="foto.jpg" alt='Tampilan "dark mode" aplikasi manajemen tugas'&gt;</pre>
+  </div>
+
+  <!-- Contoh 9: Ampersand dalam URL -->
+  <h2>Contoh 9: Ampersand dalam URL</h2>
+  <p class="label">Karakter &amp; dalam URL di atribut href harus ditulis sebagai &amp;amp;:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Bermasalah: &amp; dalam URL tidak di-escape --&gt;
+&lt;a href="halaman.html?nama=Asis&amp;kota=Jakarta"&gt;Profil&lt;/a&gt;
+
+&lt;!-- Benar --&gt;
+&lt;a href="halaman.html?nama=Asis&amp;amp;kota=Jakarta"&gt;Profil&lt;/a&gt;</pre>
+  </div>
+
+</body>
+</html>

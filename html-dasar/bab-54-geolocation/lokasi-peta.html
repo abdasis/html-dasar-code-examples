@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lokasi di Peta</title>
+</head>
+<body>
+  <h1>Posisi Saya di Peta</h1>
+  <p id="koordinat">Mencari lokasi...</p>
+  <div id="wadah-peta"></div>
+
+  <script>
+    var koordinat = document.getElementById("koordinat");
+    var wadahPeta = document.getElementById("wadah-peta");
+
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(function(posisi) {
+        var lat = posisi.coords.latitude;
+        var lon = posisi.coords.longitude;
+
+        koordinat.textContent = "Latitude: " + lat + ", Longitude: " + lon;
+
+        var iframe = document.createElement("iframe");
+        iframe.width = "600";
+        iframe.height = "400";
+        iframe.style.border = "none";
+        iframe.src = "https://www.openstreetmap.org/export/embed.html?bbox=" +
+          (lon - 0.01) + "," + (lat - 0.01) + "," +
+          (lon + 0.01) + "," + (lat + 0.01) +
+          "&layer=mapnik&marker=" + lat + "," + lon;
+
+        wadahPeta.appendChild(iframe);
+      }, function(error) {
+        koordinat.textContent = "Tidak bisa mendapatkan lokasi: " + error.message;
+      });
+    }
+  </script>
+</body>
+</html>

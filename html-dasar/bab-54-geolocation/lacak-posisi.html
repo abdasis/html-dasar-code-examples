@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacak Posisi</title>
+</head>
+<body>
+  <h1>Pelacakan Posisi Real-Time</h1>
+  <p id="status">Menunggu perubahan posisi...</p>
+  <p id="jumlah-update">Update: 0</p>
+  <button id="tombol-berhenti">Berhenti Melacak</button>
+
+  <script>
+    var status = document.getElementById("status");
+    var jumlahUpdate = document.getElementById("jumlah-update");
+    var hitungan = 0;
+
+    var idPelacakan = navigator.geolocation.watchPosition(
+      function(posisi) {
+        hitungan++;
+        status.innerHTML =
+          "Latitude: " + posisi.coords.latitude + "<br>" +
+          "Longitude: " + posisi.coords.longitude + "<br>" +
+          "Akurasi: " + posisi.coords.accuracy + " meter";
+        jumlahUpdate.textContent = "Update: " + hitungan;
+      },
+      function(error) {
+        status.textContent = "Error: " + error.message;
+      },
+      { enableHighAccuracy: true }
+    );
+
+    document.getElementById("tombol-berhenti").addEventListener("click", function() {
+      navigator.geolocation.clearWatch(idPelacakan);
+      status.textContent = "Pelacakan dihentikan.";
+    });
+  </script>
+</body>
+</html>

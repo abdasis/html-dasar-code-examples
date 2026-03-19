@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lokasi Saya</title>
+</head>
+<body>
+  <h1>Lokasi Geografis</h1>
+  <p id="hasil">Mencari lokasi...</p>
+
+  <script>
+    var hasil = document.getElementById("hasil");
+
+    if ("geolocation" in navigator) {
+      navigator.geolocation.getCurrentPosition(tampilkanLokasi, tampilkanError);
+    } else {
+      hasil.textContent = "Browser tidak mendukung Geolocation.";
+    }
+
+    function tampilkanLokasi(posisi) {
+      var lat = posisi.coords.latitude;
+      var lon = posisi.coords.longitude;
+      var akurasi = posisi.coords.accuracy;
+
+      hasil.innerHTML =
+        "Latitude: " + lat + "<br>" +
+        "Longitude: " + lon + "<br>" +
+        "Akurasi: " + akurasi + " meter";
+    }
+
+    function tampilkanError(error) {
+      switch (error.code) {
+        case error.PERMISSION_DENIED:
+          hasil.textContent = "Pengguna menolak permintaan lokasi.";
+          break;
+        case error.POSITION_UNAVAILABLE:
+          hasil.textContent = "Informasi lokasi tidak tersedia.";
+          break;
+        case error.TIMEOUT:
+          hasil.textContent = "Permintaan lokasi melewati batas waktu.";
+          break;
+        default:
+          hasil.textContent = "Terjadi error yang tidak diketahui.";
+      }
+    }
+  </script>
+</body>
+</html>

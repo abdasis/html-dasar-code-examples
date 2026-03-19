@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto-Save Form</title>
+  <style>
+    body { font-family: sans-serif; max-width: 400px; margin: 20px auto; }
+    label { display: block; margin-top: 10px; font-weight: bold; }
+    input, textarea { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    textarea { height: 100px; }
+    button { margin-top: 12px; padding: 10px 20px; }
+    .status { color: #16a34a; font-size: 12px; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <h1>Form Pesan</h1>
+  <p>Isi form ini, lalu refresh halaman — isian tidak hilang selama tab masih terbuka.</p>
+  <form id="form-pesan">
+    <label>Nama</label>
+    <input type="text" id="nama" placeholder="Nama lengkap">
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="email@contoh.com">
+
+    <label>Pesan</label>
+    <textarea id="pesan" placeholder="Tulis pesan..."></textarea>
+
+    <p class="status" id="status-simpan"></p>
+    <button type="button" id="tombol-kirim">Kirim</button>
+  </form>
+
+  <script>
+    var fieldIds = ["nama", "email", "pesan"];
+    var statusSimpan = document.getElementById("status-simpan");
+
+    // Muat data tersimpan saat halaman dibuka
+    for (var i = 0; i < fieldIds.length; i++) {
+      var tersimpan = sessionStorage.getItem("form_" + fieldIds[i]);
+      if (tersimpan) {
+        document.getElementById(fieldIds[i]).value = tersimpan;
+      }
+    }
+
+    // Simpan otomatis saat mengetik
+    for (var j = 0; j < fieldIds.length; j++) {
+      document.getElementById(fieldIds[j]).addEventListener("input", function() {
+        sessionStorage.setItem("form_" + this.id, this.value);
+        statusSimpan.textContent = "Tersimpan otomatis";
+        var ref = statusSimpan;
+        setTimeout(function() { ref.textContent = ""; }, 1500);
+      });
+    }
+
+    // Hapus storage saat "kirim"
+    document.getElementById("tombol-kirim").addEventListener("click", function() {
+      for (var k = 0; k < fieldIds.length; k++) {
+        sessionStorage.removeItem("form_" + fieldIds[k]);
+        document.getElementById(fieldIds[k]).value = "";
+      }
+      statusSimpan.textContent = "Pesan terkirim! (form direset)";
+    });
+  </script>
+</body>
+</html>

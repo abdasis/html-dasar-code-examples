@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Dukungan API</title>
+</head>
+<body>
+  <h1>Dukungan Web API di Browser Ini</h1>
+  <ul id="daftar"></ul>
+
+  <script>
+    var daftar = document.getElementById("daftar");
+
+    var apiList = [
+      { nama: "Geolocation", cek: "geolocation" in navigator },
+      { nama: "Local Storage", cek: typeof Storage !== "undefined" },
+      { nama: "Web Workers", cek: typeof Worker !== "undefined" },
+      { nama: "Drag and Drop", cek: "draggable" in document.createElement("div") },
+      { nama: "Server-Sent Events", cek: typeof EventSource !== "undefined" }
+    ];
+
+    for (var i = 0; i < apiList.length; i++) {
+      var item = document.createElement("li");
+      var status = apiList[i].cek ? "Didukung" : "Tidak didukung";
+      item.textContent = apiList[i].nama + ": " + status;
+      daftar.appendChild(item);
+    }
+  </script>
+</body>
+</html>

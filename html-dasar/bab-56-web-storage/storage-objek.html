@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simpan Objek</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; }
+    button { padding: 8px 12px; margin: 4px; }
+    pre { background: #f1f5f9; padding: 12px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>Profil Pengguna</h1>
+  <button id="simpan">Simpan Profil</button>
+  <button id="baca">Baca Profil</button>
+  <button id="hapus">Hapus Profil</button>
+  <pre id="output">Klik tombol untuk berinteraksi dengan storage.</pre>
+
+  <script>
+    var output = document.getElementById("output");
+
+    var profil = {
+      nama: "Budi Santoso",
+      keahlian: ["HTML", "CSS", "JavaScript"],
+      pengalaman: 3,
+      tersedia: true
+    };
+
+    document.getElementById("simpan").addEventListener("click", function() {
+      localStorage.setItem("profil", JSON.stringify(profil));
+      output.textContent = "Profil disimpan:\n" + JSON.stringify(profil, null, 2);
+    });
+
+    document.getElementById("baca").addEventListener("click", function() {
+      var data = localStorage.getItem("profil");
+      if (data) {
+        var obj = JSON.parse(data);
+        output.textContent = "Profil dari storage:\n" + JSON.stringify(obj, null, 2);
+        output.textContent += "\n\nTipe: " + typeof obj;
+        output.textContent += "\nKeahlian pertama: " + obj.keahlian[0];
+      } else {
+        output.textContent = "Profil belum ada di storage.";
+      }
+    });
+
+    document.getElementById("hapus").addEventListener("click", function() {
+      localStorage.removeItem("profil");
+      output.textContent = "Profil dihapus dari storage.";
+    });
+  </script>
+</body>
+</html>

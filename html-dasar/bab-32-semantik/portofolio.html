@@ -1,313 +1,231 @@
+<!-- Dikembangkan dari portofolio.html Bab 31 — ditambah elemen semantik HTML -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
+  <!-- Encoding dan viewport — selalu paling awal -->
   <meta charset="UTF-8">
+  <!-- viewport: instruksi ke browser mobile agar gunakan lebar layar sebenarnya — bab 30 -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Budi Santoso — Pengembang Web Frontend</title>
+
+  <!-- Judul halaman — wajib ada dan deskriptif -->
+  <title>Abd. Asis — Pengembang Web Frontend</title>
+
+  <!-- SEO metadata — bab 28 -->
+  <meta name="description" content="Portofolio Abd. Asis, pengembang web frontend yang fokus pada antarmuka yang cepat, responsif, dan aksesibel.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph untuk berbagi di media sosial — bab 28 -->
+  <meta property="og:title" content="Abd. Asis — Pengembang Web Frontend">
+  <meta property="og:description" content="Portofolio Abd. Asis, pengembang web frontend yang fokus pada antarmuka yang cepat, responsif, dan aksesibel.">
+  <meta property="og:image" content="https://portofolio.abdasis.dev/gambar/og-preview.jpg">
+  <meta property="og:url" content="https://portofolio.abdasis.dev">
+
+  <!-- Canonical URL: mencegah duplikasi konten — bab 28 -->
+  <link rel="canonical" href="https://portofolio.abdasis.dev">
+
+  <!-- Favicon — bab 16 -->
+  <link rel="icon" href="gambar/logo.png" type="image/png">
+
+  <!-- Preconnect ke Google Fonts untuk performa lebih baik — bab 28 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+
+  <!-- Stylesheet lokal — bab 27 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- CSS internal untuk override font — bab 28 -->
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background-color: #f8fafc;
-      color: #1e293b;
-      margin: 0;
-      padding: 0;
-    }
-
-    header {
-      background-color: #1e3a5f;
-      padding: 12px 24px;
-      position: sticky;
-      top: 0;
-    }
-
-    .header-dalam {
-      max-width: 900px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .logo {
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 1.125rem;
-    }
-
-    nav ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      gap: 20px;
-    }
-
-    nav a { color: #bfdbfe; text-decoration: none; }
-    nav a:hover { color: #ffffff; }
-
-    .kontainer {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 24px 20px;
-    }
-
-    h1, h2, h3 { color: #1e3a5f; }
-
-    main {
-      display: flex;
-      gap: 32px;
-      align-items: flex-start;
-    }
-
-    #proyek { flex: 3; }
-
-    .kartu-proyek {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 20px;
-      margin-bottom: 16px;
-      background-color: #ffffff;
-    }
-
-    .kartu-proyek h3 { margin: 0 0 10px; }
-    .kartu-proyek a  { color: #2563eb; text-decoration: none; font-size: 0.875rem; }
-    .kartu-proyek a:hover { text-decoration: underline; }
-
-    /* figure dan figcaption */
-    figure {
-      margin: 12px 0;
-    }
-
-    figure img {
-      max-width: 100%;
-      height: auto;
-      border-radius: 6px;
-      display: block;
-    }
-
-    figcaption {
-      font-size: 0.8125rem;
-      color: #64748b;
-      margin-top: 6px;
-      font-style: italic;
-    }
-
-    /* mark: teks yang disorot */
-    mark {
-      background-color: #fef9c3;
-      color: #713f12;
-      padding: 0 3px;
-      border-radius: 2px;
-    }
-
-    /* details dan summary */
-    details {
-      margin: 12px 0;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      overflow: hidden;
-    }
-
-    summary {
-      padding: 10px 14px;
-      background-color: #f8fafc;
-      cursor: pointer;
-      font-weight: bold;
-      font-size: 0.875rem;
-      color: #374151;
-      list-style: none;
-    }
-
-    summary::-webkit-details-marker { display: none; }
-    summary::before { content: '+ '; color: #2563eb; }
-    details[open] summary::before { content: '- '; }
-
-    details .isi-detail {
-      padding: 12px 14px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.875rem;
-      color: #374151;
-      line-height: 1.6;
-    }
-
-    code {
-      background-color: #f1f5f9;
-      color: #be185d;
-      padding: 1px 5px;
-      border-radius: 3px;
-      font-size: 0.875em;
-    }
-
-    pre {
-      background-color: #1e293b;
-      color: #e2e8f0;
-      padding: 14px;
-      border-radius: 6px;
-      overflow-x: auto;
-      margin: 8px 0 0;
-      font-size: 0.8125rem;
-    }
-
-    /* time */
-    .waktu-update {
-      font-size: 0.8125rem;
-      color: #64748b;
-    }
-
-    aside {
-      flex: 1;
-      background-color: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      padding: 16px;
-      position: sticky;
-      top: 56px;
-    }
-
-    aside h2 { margin-top: 0; font-size: 1rem; }
-    aside ul { padding-left: 20px; margin: 0; color: #374151; }
-    aside li { margin-bottom: 6px; }
-
-    footer {
-      margin-top: 40px;
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.875rem;
-      color: #64748b;
+      font-family: 'Inter', Arial, sans-serif;
     }
   </style>
+
+  <!-- Script deteksi tema dijalankan lebih awal (tanpa defer) — bab 28 -->
+  <script src="js/deteksi-tema.js"></script>
+
+  <!-- Script utama dieksekusi setelah HTML selesai diparse — bab 26 -->
+  <script defer src="js/portofolio.js"></script>
 </head>
 <body>
 
-  <!-- Elemen semantik: header mewakili identitas dan navigasi situs -->
+  <!-- header halaman: nama, tagline, navigasi utama — bab 29 -->
   <header>
-    <div class="header-dalam">
-      <a href="/" class="logo">Budi Santoso</a>
-      <nav aria-label="Navigasi utama">
-        <ul>
-          <li><a href="#proyek">Proyek</a></li>
-          <li><a href="#kontak">Kontak</a></li>
-        </ul>
-      </nav>
-    </div>
+    <h1 id="judul-halaman">Abd. Asis</h1>
+    <p class="tagline">Pengembang Web Frontend</p>
+
+    <!-- nav: tautan navigasi utama — bab 29 -->
+    <nav>
+      <ul>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#skill">Skill</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <!-- JavaScript mengubah gaya elemen ini — bab 26 -->
+    <p id="status-ketersediaan">Mengecek status...</p>
+
+    <!-- Gambar responsif: max-width 100% agar tidak melebar keluar layar — bab 30 -->
+    <img
+      id="foto-profil"
+      src="gambar/foto-profil.jpg"
+      alt="Foto profil Abd. Asis"
+      width="120"
+      height="120"
+    >
   </header>
 
-  <div class="kontainer">
+  <!-- main: konten utama halaman — bab 29 -->
+  <!-- layout dua kolom di desktop, satu kolom di mobile — bab 30 -->
+  <main>
 
-    <main>
+    <!-- section proyek: kumpulan proyek dalam article — bab 29 -->
+    <section id="proyek">
+      <h2>Proyek Terbaru</h2>
 
-      <!-- section: pengelompokan tematik -->
-      <section id="proyek">
-        <h2>Proyek Terbaru</h2>
+      <!-- article: satu proyek mandiri — bab 29 -->
+      <article class="kartu-proyek" id="kartu-elearning">
+        <h3>Platform E-Learning</h3>
+        <p class="teks-singkat">
+          Sistem manajemen kursus online yang digunakan oleh lebih dari 10.000 pengguna aktif
+          di seluruh Indonesia. Dibangun dengan performa dan aksesibilitas sebagai prioritas utama.
+        </p>
+        <p class="detail" style="display: none;">
+          Sistem manajemen kursus online untuk 10.000+ pengguna aktif. Fitur: video streaming,
+          kuis interaktif, sertifikat otomatis, dan dashboard progres belajar.
+        </p>
+        <p>Teknologi: React, Node.js</p>
+        <a href="https://github.com/abdasis/e-learning">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-elearning">Lihat Selengkapnya</button>
+      </article>
 
-        <!-- article: konten mandiri — setiap proyek berdiri sendiri -->
-        <article class="kartu-proyek">
-          <h3>Sistem Manajemen Tugas</h3>
+      <article class="kartu-proyek" id="kartu-dashboard">
+        <h3>Dashboard Admin</h3>
+        <p class="teks-singkat">Antarmuka admin untuk sistem manajemen konten internal.</p>
+        <p class="detail" style="display: none;">
+          Dashboard multi-role yang mendukung admin, editor, dan viewer. Dilengkapi ekspor
+          laporan ke PDF/Excel, filter data dinamis, dan grafik statistik real-time.
+        </p>
+        <p>Teknologi: React, Tailwind CSS</p>
+        <a href="https://github.com/abdasis/dashboard">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-dashboard">Lihat Selengkapnya</button>
+      </article>
 
-          <!-- p dengan mark: menyoroti teknologi utama -->
-          <p>
-            Dibangun dengan <mark>vanilla JavaScript</mark> murni tanpa
-            framework. Data disimpan di <code>localStorage</code>.
-          </p>
+      <article class="kartu-proyek" id="kartu-portofolio">
+        <h3>Website Portofolio</h3>
+        <p class="teks-singkat">Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
+        <p class="detail" style="display: none;">
+          Website statis yang dibangun dengan HTML, CSS, dan JavaScript murni.
+          Menampilkan daftar proyek, tabel ringkasan, dan informasi kontak.
+        </p>
+        <p>Teknologi: HTML, CSS, JavaScript</p>
+        <a href="https://github.com/abdasis/portofolio">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-portofolio">Lihat Selengkapnya</button>
+      </article>
 
-          <!-- figure + figcaption: gambar dengan keterangan -->
+      <!-- Dokumentasi proyek dengan elemen kode komputer — bab 31 -->
+      <!-- Ditambah elemen semantik: figure, figcaption, mark, details, summary, time — bab 32 -->
+      <article class="kartu-proyek" id="kartu-task-app">
+        <h3>Aplikasi Manajemen Tugas</h3>
+        <!-- mark: menyorot teks yang relevan — bab 32 -->
+        <p>
+          Dibangun dengan <mark>vanilla JavaScript</mark> murni. State aplikasi
+          disimpan di <code>localStorage</code> sehingga tugas tidak hilang
+          saat halaman di-refresh.
+        </p>
+
+        <!-- figure + figcaption: gambar dengan keterangan — bab 32 -->
+        <figure>
+          <img
+            src="gambar/screenshot-task-app.jpg"
+            alt="Antarmuka aplikasi manajemen tugas dengan daftar tugas aktif"
+          >
+          <figcaption>Tampilan utama aplikasi dengan filter tugas aktif dan selesai.</figcaption>
+        </figure>
+
+        <!-- details + summary: konten tersembunyi tanpa JavaScript — bab 32 -->
+        <details>
+          <summary>Lihat detail teknis</summary>
+          <p>Contoh cara menyimpan tugas ke <code>localStorage</code>:</p>
+
+          <!-- figure untuk blok kode dengan label — bab 32 -->
           <figure>
-            <img
-              src="img/screenshot-task-app.jpg"
-              alt="Antarmuka aplikasi manajemen tugas dengan daftar tugas aktif dan selesai"
-              width="600"
-              height="338"
-            >
-            <figcaption>
-              Tampilan utama dengan filter tugas aktif dan selesai.
-            </figcaption>
+            <!-- pre + code: blok kode multi-baris — bab 31 -->
+            <pre><code>function simpanTugas(daftarTugas) {
+  const data = JSON.stringify(daftarTugas);
+  localStorage.setItem('tugas', data);
+}
+
+function muatTugas() {
+  const data = localStorage.getItem('tugas');
+  return data ? JSON.parse(data) : [];
+}</code></pre>
+            <figcaption>Menyimpan dan memuat array tugas ke localStorage dalam format JSON.</figcaption>
           </figure>
 
-          <!-- details + summary: informasi teknis tersembunyi -->
-          <details>
-            <summary>Detail teknis</summary>
-            <div class="isi-detail">
-              <p>
-                Semua state dikelola di memori dan disinkronkan ke
-                <code>localStorage</code> setiap ada perubahan.
-              </p>
-              <pre><code>function simpanTugas(daftarTugas) {
-  localStorage.setItem('tugas', JSON.stringify(daftarTugas));
-}</code></pre>
-            </div>
-          </details>
-
-          <!-- time: tanggal semantik yang dapat dibaca mesin -->
-          <p class="waktu-update">
-            Diperbarui: <time datetime="2026-03-01">1 Maret 2026</time>
-          </p>
-
-          <a href="https://github.com/budisantoso/task-app" target="_blank">Lihat di GitHub</a>
-        </article>
-
-        <article class="kartu-proyek">
-          <h3>Dashboard Cuaca</h3>
+          <!-- kbd: input keyboard — bab 31 -->
           <p>
-            Menggunakan <mark>Fetch API</mark> untuk mengambil data cuaca
-            real-time dan merendernya ke DOM tanpa library tambahan.
+            Tekan <kbd>Enter</kbd> untuk menambahkan tugas baru, atau
+            <kbd>Ctrl</kbd>+<kbd>Z</kbd> untuk membatalkan perubahan terakhir.
           </p>
 
-          <figure>
-            <img
-              src="img/screenshot-cuaca.jpg"
-              alt="Dashboard cuaca menampilkan suhu Jakarta 32 derajat Celsius"
-              width="600"
-              height="338"
-            >
-            <figcaption>
-              Data cuaca diperbarui otomatis setiap 10 menit.
-            </figcaption>
-          </figure>
-
-          <details>
-            <summary>Detail teknis</summary>
-            <div class="isi-detail">
-              <p>
-                Data diambil dari OpenWeatherMap API menggunakan
-                <code>fetch()</code> dengan parameter kota dan satuan metrik.
-              </p>
-              <pre><code>async function ambilCuaca(kota) {
-  const res = await fetch('/api/cuaca?kota=' + kota);
-  return res.json();
-}</code></pre>
-            </div>
-          </details>
-
-          <p class="waktu-update">
-            Diperbarui: <time datetime="2026-02-15">15 Februari 2026</time>
+          <!-- samp: output program — bab 31 -->
+          <p>
+            Jika berhasil, konsol menampilkan:
+            <samp>Tugas berhasil disimpan.</samp>
           </p>
 
-          <a href="https://github.com/budisantoso/weather-dashboard" target="_blank">Lihat di GitHub</a>
-        </article>
-      </section>
+          <!-- var: nama variabel — bab 31 -->
+          <p>
+            Jumlah tugas aktif disimpan di variabel <var>jumlahAktif</var>
+            dan diperbarui setiap kali pengguna mencentang tugas selesai.
+          </p>
+        </details>
 
-      <aside>
-        <h2>Keahlian</h2>
-        <ul>
-          <li>HTML &amp; CSS</li>
-          <li>JavaScript</li>
-          <li>React</li>
-          <li>Git &amp; GitHub</li>
-        </ul>
-      </aside>
+        <!-- time: tanggal yang bisa dibaca mesin — bab 32 -->
+        <p>
+          Diperbarui terakhir:
+          <time datetime="2026-03-01">1 Maret 2026</time>
+        </p>
+        <a href="https://github.com/abdasis/task-app">Lihat di GitHub</a>
+      </article>
 
-    </main>
+      <!-- Fallback — bab 26 -->
+      <noscript>
+        <p style="padding: 12px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; color: #92400e;">
+          JavaScript tidak aktif di browser kamu. Beberapa fitur interaktif seperti
+          toggle detail proyek dan perubahan tema tidak akan berfungsi.
+        </p>
+      </noscript>
+    </section>
 
-    <!-- footer: informasi penutup -->
-    <footer>
-      <small>
-        &copy; <time datetime="2026">2026</time> Budi Santoso.
-        Semua hak dilindungi undang-undang.
-      </small>
-    </footer>
+    <!-- aside: informasi tambahan / skill — bab 29 -->
+    <aside id="skill">
+      <h2>Keahlian</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git</li>
+      </ul>
+    </aside>
 
-  </div>
+  </main>
+
+  <!-- footer: kontak dan copyright — bab 29 -->
+  <!-- time: tanggal yang bisa dibaca mesin — bab 32 -->
+  <footer id="kontak">
+    <h2>Kontak</h2>
+    <p>Tertarik bekerja sama? Saya terbuka untuk proyek freelance dan kolaborasi.</p>
+    <p>Email: <a href="mailto:asis@abdasis.dev">asis@abdasis.dev</a></p>
+    <p>Abd. Asis - <time datetime="2026"><span id="tahun-aktif"></span></time></p>
+  </footer>
+
+  <!-- Inline script: mengisi tahun — bab 26 -->
+  <script>
+    document.getElementById("tahun-aktif").textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>

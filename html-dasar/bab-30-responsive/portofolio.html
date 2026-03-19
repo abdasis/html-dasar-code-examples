@@ -1,0 +1,163 @@
+<!-- Dikembangkan dari portofolio.html Bab 29 — layout semantik + desain responsif -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Encoding dan viewport — selalu paling awal -->
+  <meta charset="UTF-8">
+  <!-- viewport: instruksi ke browser mobile agar gunakan lebar layar sebenarnya — bab 30 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Judul halaman — wajib ada dan deskriptif -->
+  <title>Abd. Asis — Pengembang Web Frontend</title>
+
+  <!-- SEO metadata — bab 28 -->
+  <meta name="description" content="Portofolio Abd. Asis, pengembang web frontend yang fokus pada antarmuka yang cepat, responsif, dan aksesibel.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph untuk berbagi di media sosial — bab 28 -->
+  <meta property="og:title" content="Abd. Asis — Pengembang Web Frontend">
+  <meta property="og:description" content="Portofolio Abd. Asis, pengembang web frontend yang fokus pada antarmuka yang cepat, responsif, dan aksesibel.">
+  <meta property="og:image" content="https://portofolio.abdasis.dev/gambar/og-preview.jpg">
+  <meta property="og:url" content="https://portofolio.abdasis.dev">
+
+  <!-- Canonical URL: mencegah duplikasi konten — bab 28 -->
+  <link rel="canonical" href="https://portofolio.abdasis.dev">
+
+  <!-- Favicon — bab 16 -->
+  <link rel="icon" href="gambar/logo.png" type="image/png">
+
+  <!-- Preconnect ke Google Fonts untuk performa lebih baik — bab 28 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+
+  <!-- Stylesheet lokal — bab 27 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- CSS internal untuk override font — bab 28 -->
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+    }
+  </style>
+
+  <!-- Script deteksi tema dijalankan lebih awal (tanpa defer) — bab 28 -->
+  <script src="js/deteksi-tema.js"></script>
+
+  <!-- Script utama dieksekusi setelah HTML selesai diparse — bab 26 -->
+  <script defer src="js/portofolio.js"></script>
+</head>
+<body>
+
+  <!-- header halaman: nama, tagline, navigasi utama — bab 29 -->
+  <header>
+    <h1 id="judul-halaman">Abd. Asis</h1>
+    <p class="tagline">Pengembang Web Frontend</p>
+
+    <!-- nav: tautan navigasi utama — bab 29 -->
+    <nav>
+      <ul>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#skill">Skill</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <!-- JavaScript mengubah gaya elemen ini — bab 26 -->
+    <p id="status-ketersediaan">Mengecek status...</p>
+
+    <!-- Gambar responsif: max-width 100% agar tidak melebar keluar layar — bab 30 -->
+    <img
+      id="foto-profil"
+      src="gambar/foto-profil.jpg"
+      alt="Foto profil Abd. Asis"
+      width="120"
+      height="120"
+    >
+  </header>
+
+  <!-- main: konten utama halaman — bab 29 -->
+  <!-- layout dua kolom di desktop, satu kolom di mobile — bab 30 -->
+  <main>
+
+    <!-- section proyek: kumpulan proyek dalam article — bab 29 -->
+    <section id="proyek">
+      <h2>Proyek Terbaru</h2>
+
+      <!-- article: satu proyek mandiri — bab 29 -->
+      <article class="kartu-proyek" id="kartu-elearning">
+        <h3>Platform E-Learning</h3>
+        <p class="teks-singkat">
+          Sistem manajemen kursus online yang digunakan oleh lebih dari 10.000 pengguna aktif
+          di seluruh Indonesia. Dibangun dengan performa dan aksesibilitas sebagai prioritas utama.
+        </p>
+        <p class="detail" style="display: none;">
+          Sistem manajemen kursus online untuk 10.000+ pengguna aktif. Fitur: video streaming,
+          kuis interaktif, sertifikat otomatis, dan dashboard progres belajar.
+        </p>
+        <p>Teknologi: React, Node.js</p>
+        <a href="https://github.com/abdasis/e-learning">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-elearning">Lihat Selengkapnya</button>
+      </article>
+
+      <article class="kartu-proyek" id="kartu-dashboard">
+        <h3>Dashboard Admin</h3>
+        <p class="teks-singkat">Antarmuka admin untuk sistem manajemen konten internal.</p>
+        <p class="detail" style="display: none;">
+          Dashboard multi-role yang mendukung admin, editor, dan viewer. Dilengkapi ekspor
+          laporan ke PDF/Excel, filter data dinamis, dan grafik statistik real-time.
+        </p>
+        <p>Teknologi: React, Tailwind CSS</p>
+        <a href="https://github.com/abdasis/dashboard">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-dashboard">Lihat Selengkapnya</button>
+      </article>
+
+      <article class="kartu-proyek" id="kartu-portofolio">
+        <h3>Website Portofolio</h3>
+        <p class="teks-singkat">Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
+        <p class="detail" style="display: none;">
+          Website statis yang dibangun dengan HTML, CSS, dan JavaScript murni.
+          Menampilkan daftar proyek, tabel ringkasan, dan informasi kontak.
+        </p>
+        <p>Teknologi: HTML, CSS, JavaScript</p>
+        <a href="https://github.com/abdasis/portofolio">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-portofolio">Lihat Selengkapnya</button>
+      </article>
+
+      <!-- Fallback — bab 26 -->
+      <noscript>
+        <p style="padding: 12px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; color: #92400e;">
+          JavaScript tidak aktif di browser kamu. Beberapa fitur interaktif seperti
+          toggle detail proyek dan perubahan tema tidak akan berfungsi.
+        </p>
+      </noscript>
+    </section>
+
+    <!-- aside: informasi tambahan / skill — bab 29 -->
+    <aside id="skill">
+      <h2>Keahlian</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <!-- footer: kontak dan copyright — bab 29 -->
+  <footer id="kontak">
+    <h2>Kontak</h2>
+    <p>Tertarik bekerja sama? Saya terbuka untuk proyek freelance dan kolaborasi.</p>
+    <p>Email: <a href="mailto:asis@abdasis.dev">asis@abdasis.dev</a></p>
+    <p>Abd. Asis - <span id="tahun-aktif"></span></p>
+  </footer>
+
+  <!-- Inline script: mengisi tahun — bab 26 -->
+  <script>
+    document.getElementById("tahun-aktif").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

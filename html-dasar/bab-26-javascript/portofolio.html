@@ -1,3 +1,4 @@
+<!-- Dikembangkan dari portofolio.html Bab 25 — menambahkan JavaScript dengan script defer dan inline -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,45 +11,104 @@
       background-color: #f8fafc;
       color: #1e293b;
       margin: 0;
-      padding: 0;
-    }
-
-    nav {
-      background-color: #1e3a5f;
-      padding: 12px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    nav a {
-      color: #bfdbfe;
-      text-decoration: none;
-      margin-right: 20px;
-      font-weight: bold;
-    }
-
-    nav a:hover { color: #ffffff; }
-
-    .kontainer {
-      max-width: 900px;
-      margin: 0 auto;
       padding: 20px;
     }
 
-    h1, h2, h3 { color: #1e3a5f; }
-    section { margin-bottom: 60px; scroll-margin-top: 60px; }
+    /* Kontainer utama: terpusat dengan max-width — bab 21 */
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
+    h1, h2, h3 { color: #1e3a5f; }
+
+    /* Navigasi anchor link — bab 23 */
+    nav { margin-bottom: 24px; }
+    nav a { color: #2563eb; margin-right: 16px; }
+
+    /* tabel ringkasan dari bab 18 */
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    thead th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; border-bottom: none; }
+    td, tbody th { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+    tbody tr:nth-child(even) { background-color: #f1f5f9; }
+    tbody tr:hover { background-color: #dbeafe; }
+    caption { caption-side: top; padding: 6px 0; font-weight: bold; color: #555; text-align: left; }
+
+    /* ul daftar proyek dari bab 19 */
+    ul.daftar-proyek { list-style-type: disc; padding-left: 20px; }
+    ul.daftar-proyek li { margin-bottom: 10px; line-height: 1.6; }
+
+    /* kartu proyek dengan div — bab 20 */
     .kartu-proyek {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 16px;
       margin-bottom: 12px;
-      background-color: #ffffff;
     }
 
     .kartu-proyek h3 { margin: 0 0 8px; }
+    .kartu-proyek p  { margin: 0 0 8px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; }
+    .kartu-proyek a:hover { text-decoration: underline; }
 
+    /* Kartu unggulan: variasi dengan class kedua — bab 22 */
+    .kartu-unggulan {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+
+    /* Section proyek — bab 21 */
+    .bagian-proyek {
+      margin-bottom: 40px;
+    }
+
+    /* Section utama dengan padding vertikal — bab 22 */
+    .bagian-utama {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    /* Teks singkat: batasi dua baris — bab 22 */
+    .teks-singkat {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Tombol di kartu proyek — bab 24 */
+    .kartu-proyek button {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .kartu-proyek button:hover { background-color: #1e40af; }
+
+    /* Section kontak — bab 21 */
+    .bagian-kontak {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .bagian-kontak h2 { margin-top: 0; }
+    .bagian-kontak a  { color: #2563eb; }
+
+    /* Section lokasi dengan iframe — bab 25 */
+    .bagian-lokasi {
+      margin-bottom: 40px;
+    }
+
+    /* Status ketersediaan — bab 26 */
     .status-ketersediaan {
       display: inline-block;
       padding: 4px 12px;
@@ -63,47 +123,48 @@
       color: #166534;
     }
 
-    .daftar-proyek-loading {
-      padding: 16px;
-      background-color: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-radius: 8px;
-      color: #1d4ed8;
+    /* Tombol kembali ke atas — bab 24 */
+    #kembali-ke-atas {
+      display: block;
+      margin: 0 auto 40px;
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
     }
 
-    footer {
-      padding-top: 16px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.875rem;
-      color: #64748b;
-      margin-top: 40px;
-    }
+    #kembali-ke-atas:hover { background-color: #1e40af; }
 
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; }
     a { color: #2563eb; }
   </style>
-  <!-- Script dengan defer: dimuat paralel, dieksekusi setelah HTML selesai diparse -->
+  <!-- Script eksternal dengan defer: dimuat paralel, dieksekusi setelah HTML selesai — bab 26 -->
+  <script defer src="tema.js"></script>
   <script defer src="portofolio.js"></script>
 </head>
 <body>
 
-  <nav>
-    <a href="#tentang">Tentang</a>
-    <a href="#proyek">Proyek</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
-
   <div class="kontainer">
 
-    <!-- JavaScript mengubah teks elemen ini -->
-    <h1 id="judul-halaman">Memuat...</h1>
+    <!-- Navigasi dengan tautan anchor — bab 23 -->
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
+    <!-- JavaScript mengubah teks elemen ini via portofolio.js — bab 26 -->
+    <h1 id="judul-halaman">Portofolio</h1>
 
     <section id="tentang">
-      <h2>Tentang Saya</h2>
-
-      <!-- JavaScript mengubah gaya elemen ini -->
+      <!-- JavaScript mengubah gaya elemen ini — bab 26 -->
       <p id="status-ketersediaan">Mengecek status...</p>
 
-      <!-- JavaScript mengubah atribut src elemen ini -->
+      <!-- JavaScript mengubah atribut src elemen ini — bab 26 -->
       <img
         id="foto-profil"
         src="img/foto-placeholder.jpg"
@@ -114,41 +175,158 @@
       >
     </section>
 
-    <section id="proyek">
-      <h2>Proyek Terbaru</h2>
+    <!-- Section proyek dengan id — bab 23 -->
+    <section id="proyek" class="bagian-proyek bagian-utama">
 
-      <!-- JavaScript akan mengisi konten daftar proyek ini -->
-      <div id="daftar-proyek">
-        <p class="daftar-proyek-loading">Memuat daftar proyek...</p>
+      <!-- tabel ringkasan proyek dari bab 18 -->
+      <h2>Proyek Pilihan</h2>
+
+      <table>
+        <caption>Ringkasan Proyek</caption>
+        <thead>
+          <tr>
+            <th>Nama Proyek</th>
+            <th>Teknologi</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Platform E-Learning</td>
+            <td>React, Node.js</td>
+            <td>Selesai</td>
+          </tr>
+          <tr>
+            <td>Dashboard Admin</td>
+            <td>React, Tailwind CSS</td>
+            <td>Selesai</td>
+          </tr>
+          <tr>
+            <td>Aplikasi Catatan</td>
+            <td>HTML, CSS, JavaScript</td>
+            <td>Dalam pengerjaan</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Total: 3 proyek — 2 selesai, 1 dalam pengerjaan</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <!-- ul daftar proyek dari bab 19 -->
+      <h2>Daftar Proyek</h2>
+      <ul class="daftar-proyek">
+        <li>
+          <strong>Platform E-Learning</strong> — sistem manajemen kursus online
+          yang digunakan oleh lebih dari 10.000 pengguna aktif di seluruh Indonesia.
+        </li>
+        <li>
+          <strong>Dashboard Admin</strong> — antarmuka manajemen konten internal
+          berbasis React dan REST API dengan tampilan responsif.
+        </li>
+        <li>
+          <strong>Website Portofolio</strong> — website pribadi yang menampilkan
+          koleksi proyek, keahlian, dan informasi kontak.
+        </li>
+        <li>
+          <strong>Aplikasi Pencatatan</strong> — aplikasi pencatatan tugas harian
+          berbasis localStorage dengan fitur drag-and-drop.
+        </li>
+      </ul>
+
+      <!-- kartu proyek dengan tombol — bab 24 -->
+      <h2>Kartu Proyek</h2>
+
+      <!-- Navigasi preview proyek dengan iframe target — bab 25 -->
+      <p>
+        <a href="proyek-smt.html" target="panel-preview">Sistem Manajemen Tugas</a>
+      </p>
+
+      <iframe
+        name="panel-preview"
+        src="proyek-smt.html"
+        style="width: 100%; height: 300px; border: 1px solid #e2e8f0; border-radius: 8px;"
+        title="Preview detail proyek"
+      ></iframe>
+
+      <div class="kartu-proyek" id="kartu-portofolio">
+        <h3>Website Portofolio</h3>
+        <p class="teks-singkat">Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
+        <p class="detail" style="display: none;">
+          Website statis yang dibangun dengan HTML, CSS, dan JavaScript murni.
+          Menampilkan daftar proyek, tabel ringkasan, dan informasi kontak.
+        </p>
+        <button type="button" id="tombol-detail-portofolio">Lihat Selengkapnya</button>
       </div>
 
-      <!-- Fallback untuk pengguna tanpa JavaScript -->
+      <div class="kartu-proyek" id="kartu-dashboard">
+        <h3>Dashboard Admin</h3>
+        <p class="teks-singkat">Antarmuka admin untuk sistem manajemen konten internal.</p>
+        <p class="detail" style="display: none;">
+          Dashboard multi-role yang mendukung admin, editor, dan viewer. Dilengkapi ekspor
+          laporan ke PDF/Excel, filter data dinamis, dan grafik statistik real-time.
+        </p>
+        <button type="button" id="tombol-detail-dashboard">Lihat Selengkapnya</button>
+      </div>
+
+      <!-- Kartu unggulan: dua class sekaligus — bab 22 -->
+      <div class="kartu-proyek kartu-unggulan" id="kartu-elearning">
+        <h3>Platform E-Learning</h3>
+        <p class="teks-singkat">
+          Sistem manajemen kursus online yang digunakan oleh lebih dari 10.000 pengguna aktif
+          di seluruh Indonesia. Dibangun dengan performa dan aksesibilitas sebagai prioritas utama.
+        </p>
+        <p class="detail" style="display: none;">
+          Sistem manajemen kursus online untuk 10.000+ pengguna aktif. Fitur: video streaming,
+          kuis interaktif, sertifikat otomatis, dan dashboard progres belajar.
+        </p>
+        <button type="button" id="tombol-detail-elearning">Lihat Selengkapnya</button>
+      </div>
+
+      <!-- Fallback untuk pengguna tanpa JavaScript — bab 26 -->
       <noscript>
-        <p>JavaScript tidak aktif di browser kamu. Silakan aktifkan JavaScript untuk melihat daftar proyek secara lengkap.</p>
-        <div class="kartu-proyek">
-          <h3>Sistem Manajemen Tugas</h3>
-          <p>Aplikasi web untuk mengelola tugas harian.</p>
-        </div>
-        <div class="kartu-proyek">
-          <h3>Katalog Buku Digital</h3>
-          <p>Platform pencarian dan ulasan buku digital.</p>
-        </div>
+        <p style="padding: 12px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; color: #92400e;">
+          JavaScript tidak aktif di browser kamu. Beberapa fitur interaktif seperti
+          toggle detail proyek dan perubahan tema tidak akan berfungsi.
+        </p>
       </noscript>
+
     </section>
 
-    <section id="kontak">
-      <h2>Kontak</h2>
-      <p>
-        Hubungi saya di
-        <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a>
-      </p>
+    <!-- Section lokasi dengan iframe lazy — bab 25 -->
+    <section id="lokasi" class="bagian-lokasi">
+      <h2>Lokasi</h2>
+      <p>Saya berbasis di Makassar dan terbuka untuk kolaborasi jarak jauh.</p>
+      <iframe
+        src="peta-lokasi.html"
+        loading="lazy"
+        style="width: 100%; height: 250px; border: none;"
+        title="Peta lokasi"
+      ></iframe>
     </section>
+
+    <!-- Section kontak dengan id — bab 23 -->
+    <section id="kontak" class="bagian-kontak">
+      <h2>Hubungi Saya</h2>
+      <p>Tertarik bekerja sama? Saya terbuka untuk proyek freelance dan kolaborasi.</p>
+      <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a>
+    </section>
+
+    <!-- Tombol kembali ke atas — bab 24 -->
+    <button type="button" id="kembali-ke-atas">Kembali ke Atas</button>
 
     <footer>
-      <small>&copy; <span id="tahun-sekarang">2026</span> Abd. Asis.</small>
+      <!-- Latihan 1: tahun diisi oleh inline script di bawah -->
+      <small>&copy; <span id="tahun-aktif"></span> Abd. Asis.</small>
     </footer>
 
   </div>
+
+  <!-- Latihan 1: inline script mengisi tahun saat ini — bab 26 -->
+  <script>
+    document.getElementById("tahun-aktif").textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>

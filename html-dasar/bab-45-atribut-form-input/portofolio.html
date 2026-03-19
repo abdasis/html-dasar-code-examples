@@ -1,0 +1,337 @@
+<!-- Dikembangkan dari portofolio.html Bab 32 — ditambah form HTML (Bab 40-45) -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Encoding dan viewport — selalu paling awal -->
+  <meta charset="UTF-8">
+  <!-- viewport: instruksi ke browser mobile agar gunakan lebar layar sebenarnya — bab 30 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Judul halaman — wajib ada dan deskriptif -->
+  <title>Abd. Asis — Pengembang Web Frontend</title>
+
+  <!-- SEO metadata — bab 28 -->
+  <meta name="description" content="Portofolio Abd. Asis, pengembang web frontend yang fokus pada antarmuka yang cepat, responsif, dan aksesibel.">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph untuk berbagi di media sosial — bab 28 -->
+  <meta property="og:title" content="Abd. Asis — Pengembang Web Frontend">
+  <meta property="og:description" content="Portofolio Abd. Asis, pengembang web frontend yang fokus pada antarmuka yang cepat, responsif, dan aksesibel.">
+  <meta property="og:image" content="https://portofolio.abdasis.dev/gambar/og-preview.jpg">
+  <meta property="og:url" content="https://portofolio.abdasis.dev">
+
+  <!-- Canonical URL: mencegah duplikasi konten — bab 28 -->
+  <link rel="canonical" href="https://portofolio.abdasis.dev">
+
+  <!-- Favicon — bab 16 -->
+  <link rel="icon" href="gambar/logo.png" type="image/png">
+
+  <!-- Preconnect ke Google Fonts untuk performa lebih baik — bab 28 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+
+  <!-- Stylesheet lokal — bab 27 -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- CSS internal untuk override font — bab 28 -->
+  <style>
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+    }
+  </style>
+
+  <!-- Script deteksi tema dijalankan lebih awal (tanpa defer) — bab 28 -->
+  <script src="js/deteksi-tema.js"></script>
+
+  <!-- Script utama dieksekusi setelah HTML selesai diparse — bab 26 -->
+  <script defer src="js/portofolio.js"></script>
+</head>
+<body>
+
+  <!-- header halaman: nama, tagline, navigasi utama — bab 29 -->
+  <header>
+    <h1 id="judul-halaman">Abd. Asis</h1>
+    <p class="tagline">Pengembang Web Frontend</p>
+
+    <!-- nav: tautan navigasi utama — bab 29 -->
+    <nav>
+      <ul>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#skill">Skill</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </nav>
+
+    <!-- JavaScript mengubah gaya elemen ini — bab 26 -->
+    <p id="status-ketersediaan">Mengecek status...</p>
+
+    <!-- Gambar responsif: max-width 100% agar tidak melebar keluar layar — bab 30 -->
+    <img
+      id="foto-profil"
+      src="gambar/foto-profil.jpg"
+      alt="Foto profil Abd. Asis"
+      width="120"
+      height="120"
+    >
+  </header>
+
+  <!-- main: konten utama halaman — bab 29 -->
+  <!-- layout dua kolom di desktop, satu kolom di mobile — bab 30 -->
+  <main>
+
+    <!-- section proyek: kumpulan proyek dalam article — bab 29 -->
+    <section id="proyek">
+      <h2>Proyek Terbaru</h2>
+
+      <!-- article: satu proyek mandiri — bab 29 -->
+      <article class="kartu-proyek" id="kartu-elearning">
+        <h3>Platform E-Learning</h3>
+        <p class="teks-singkat">
+          Sistem manajemen kursus online yang digunakan oleh lebih dari 10.000 pengguna aktif
+          di seluruh Indonesia. Dibangun dengan performa dan aksesibilitas sebagai prioritas utama.
+        </p>
+        <p class="detail" style="display: none;">
+          Sistem manajemen kursus online untuk 10.000+ pengguna aktif. Fitur: video streaming,
+          kuis interaktif, sertifikat otomatis, dan dashboard progres belajar.
+        </p>
+        <p>Teknologi: React, Node.js</p>
+        <a href="https://github.com/abdasis/e-learning">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-elearning">Lihat Selengkapnya</button>
+      </article>
+
+      <article class="kartu-proyek" id="kartu-dashboard">
+        <h3>Dashboard Admin</h3>
+        <p class="teks-singkat">Antarmuka admin untuk sistem manajemen konten internal.</p>
+        <p class="detail" style="display: none;">
+          Dashboard multi-role yang mendukung admin, editor, dan viewer. Dilengkapi ekspor
+          laporan ke PDF/Excel, filter data dinamis, dan grafik statistik real-time.
+        </p>
+        <p>Teknologi: React, Tailwind CSS</p>
+        <a href="https://github.com/abdasis/dashboard">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-dashboard">Lihat Selengkapnya</button>
+      </article>
+
+      <article class="kartu-proyek" id="kartu-portofolio">
+        <h3>Website Portofolio</h3>
+        <p class="teks-singkat">Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
+        <p class="detail" style="display: none;">
+          Website statis yang dibangun dengan HTML, CSS, dan JavaScript murni.
+          Menampilkan daftar proyek, tabel ringkasan, dan informasi kontak.
+        </p>
+        <p>Teknologi: HTML, CSS, JavaScript</p>
+        <a href="https://github.com/abdasis/portofolio">Lihat di GitHub</a>
+        <button type="button" id="tombol-detail-portofolio">Lihat Selengkapnya</button>
+      </article>
+
+      <!-- Dokumentasi proyek dengan elemen kode komputer — bab 31 -->
+      <!-- Ditambah elemen semantik: figure, figcaption, mark, details, summary, time — bab 32 -->
+      <article class="kartu-proyek" id="kartu-task-app">
+        <h3>Aplikasi Manajemen Tugas</h3>
+        <!-- mark: menyorot teks yang relevan — bab 32 -->
+        <p>
+          Dibangun dengan <mark>vanilla JavaScript</mark> murni. State aplikasi
+          disimpan di <code>localStorage</code> sehingga tugas tidak hilang
+          saat halaman di-refresh.
+        </p>
+
+        <!-- figure + figcaption: gambar dengan keterangan — bab 32 -->
+        <figure>
+          <img
+            src="gambar/screenshot-task-app.jpg"
+            alt="Antarmuka aplikasi manajemen tugas dengan daftar tugas aktif"
+          >
+          <figcaption>Tampilan utama aplikasi dengan filter tugas aktif dan selesai.</figcaption>
+        </figure>
+
+        <!-- details + summary: konten tersembunyi tanpa JavaScript — bab 32 -->
+        <details>
+          <summary>Lihat detail teknis</summary>
+          <p>Contoh cara menyimpan tugas ke <code>localStorage</code>:</p>
+
+          <!-- figure untuk blok kode dengan label — bab 32 -->
+          <figure>
+            <!-- pre + code: blok kode multi-baris — bab 31 -->
+            <pre><code>function simpanTugas(daftarTugas) {
+  const data = JSON.stringify(daftarTugas);
+  localStorage.setItem('tugas', data);
+}
+
+function muatTugas() {
+  const data = localStorage.getItem('tugas');
+  return data ? JSON.parse(data) : [];
+}</code></pre>
+            <figcaption>Menyimpan dan memuat array tugas ke localStorage dalam format JSON.</figcaption>
+          </figure>
+
+          <!-- kbd: input keyboard — bab 31 -->
+          <p>
+            Tekan <kbd>Enter</kbd> untuk menambahkan tugas baru, atau
+            <kbd>Ctrl</kbd>+<kbd>Z</kbd> untuk membatalkan perubahan terakhir.
+          </p>
+
+          <!-- samp: output program — bab 31 -->
+          <p>
+            Jika berhasil, konsol menampilkan:
+            <samp>Tugas berhasil disimpan.</samp>
+          </p>
+
+          <!-- var: nama variabel — bab 31 -->
+          <p>
+            Jumlah tugas aktif disimpan di variabel <var>jumlahAktif</var>
+            dan diperbarui setiap kali pengguna mencentang tugas selesai.
+          </p>
+        </details>
+
+        <!-- time: tanggal yang bisa dibaca mesin — bab 32 -->
+        <p>
+          Diperbarui terakhir:
+          <time datetime="2026-03-01">1 Maret 2026</time>
+        </p>
+        <a href="https://github.com/abdasis/task-app">Lihat di GitHub</a>
+      </article>
+
+      <!-- Fallback — bab 26 -->
+      <noscript>
+        <p style="padding: 12px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; color: #92400e;">
+          JavaScript tidak aktif di browser kamu. Beberapa fitur interaktif seperti
+          toggle detail proyek dan perubahan tema tidak akan berfungsi.
+        </p>
+      </noscript>
+    </section>
+
+    <!-- aside: informasi tambahan / skill — bab 29 -->
+    <aside id="skill">
+      <h2>Keahlian</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git</li>
+      </ul>
+    </aside>
+
+  </main>
+
+  <!-- ============================================
+       Form Kontak — Bab 40-45: Form HTML
+       ============================================ -->
+  <section id="kontak" style="max-width: 900px; margin: 0 auto; padding: 24px 20px;">
+    <h2>Hubungi Saya</h2>
+    <p>Tertarik bekerja sama? Kirim pesan melalui form di bawah ini.</p>
+
+    <!-- form: action, method, name, autocomplete — bab 40, 41 -->
+    <!-- id pada form agar field di luar bisa terhubung via atribut form — bab 45 -->
+    <form
+      id="form-kontak"
+      name="form-kontak"
+      action="/kirim-pesan"
+      method="POST"
+      autocomplete="on"
+    >
+      <!-- fieldset: mengelompokkan field — bab 42 -->
+      <fieldset>
+        <legend>Informasi Pengirim</legend>
+
+        <!-- label + input text, required, placeholder, maxlength, autocomplete — bab 40, 44 -->
+        <label for="nama-pengirim">Nama Lengkap:</label>
+        <input
+          type="text"
+          id="nama-pengirim"
+          name="nama"
+          required
+          placeholder="Contoh: Siti Rahayu"
+          maxlength="100"
+          autocomplete="name"
+        />
+
+        <!-- input email, required — bab 40, 43, 44 -->
+        <label for="email-pengirim">Alamat Email:</label>
+        <input
+          type="email"
+          id="email-pengirim"
+          name="email"
+          required
+          placeholder="contoh@email.com"
+          autocomplete="email"
+        />
+
+        <!-- input tel, pattern — bab 43, 44 -->
+        <label for="telepon-pengirim">Nomor Telepon:</label>
+        <input
+          type="tel"
+          id="telepon-pengirim"
+          name="telepon"
+          pattern="^(\+62|08)[0-9]{8,12}$"
+          title="Format: +628xxxxxxxxx atau 08xxxxxxxxx"
+          placeholder="+628123456789"
+        />
+      </fieldset>
+
+      <fieldset>
+        <legend>Detail Pesan</legend>
+
+        <!-- select dengan optgroup — bab 42 -->
+        <label for="topik-pesan">Topik:</label>
+        <select id="topik-pesan" name="topik" required>
+          <option value="">-- Pilih Topik --</option>
+          <optgroup label="Pekerjaan">
+            <option value="kolaborasi">Kolaborasi Proyek</option>
+            <option value="freelance">Pekerjaan Freelance</option>
+          </optgroup>
+          <optgroup label="Umum">
+            <option value="mentoring">Sesi Mentoring</option>
+            <option value="lainnya">Lainnya</option>
+          </optgroup>
+        </select>
+
+        <!-- textarea, rows, required, minlength — bab 40, 42, 44 -->
+        <label for="isi-pesan">Pesan:</label>
+        <textarea
+          id="isi-pesan"
+          name="pesan"
+          rows="6"
+          required
+          placeholder="Tuliskan pesan kamu di sini..."
+          minlength="10"
+        ></textarea>
+      </fieldset>
+
+      <!-- hidden: data tidak terlihat tapi ikut terkirim — bab 43 -->
+      <input type="hidden" name="sumber_halaman" value="portofolio" />
+
+      <!-- tombol 1: kirim ke action default /kirim-pesan — bab 40 -->
+      <button type="submit">Kirim Pesan</button>
+
+      <!-- tombol 2: formaction override + formnovalidate bypass validasi — bab 45 -->
+      <button type="submit" formaction="/simpan-draft" formnovalidate>Simpan Draft</button>
+
+      <!-- tombol 3: formtarget buka preview di tab baru + formaction — bab 45 -->
+      <button type="submit" formaction="/preview-pesan" formtarget="_blank">Preview Pesan</button>
+    </form>
+
+    <!-- field DI LUAR form tapi terhubung via atribut form — bab 45 -->
+    <label for="catatan-tambahan">Catatan Tambahan (opsional):</label>
+    <textarea
+      id="catatan-tambahan"
+      name="catatan"
+      form="form-kontak"
+      rows="3"
+      placeholder="Informasi tambahan yang ingin disampaikan..."
+    ></textarea>
+  </section>
+
+  <!-- footer: copyright — bab 29 -->
+  <!-- time: tanggal yang bisa dibaca mesin — bab 32 -->
+  <footer>
+    <p>Email: <a href="mailto:asis@abdasis.dev">asis@abdasis.dev</a></p>
+    <p>Abd. Asis - <time datetime="2026"><span id="tahun-aktif"></span></time></p>
+  </footer>
+
+  <!-- Inline script: mengisi tahun — bab 26 -->
+  <script>
+    document.getElementById("tahun-aktif").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>

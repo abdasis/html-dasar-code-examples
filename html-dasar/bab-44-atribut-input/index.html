@@ -1,0 +1,182 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 44: Atribut Input HTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Atribut Input HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Placeholder dan Value -->
+  <h2>Contoh 1: Placeholder vs Value</h2>
+  <p class="label">Placeholder adalah contoh yang hilang saat diketik, value adalah konten nyata:</p>
+
+  <div class="demo">
+    <label for="demo-placeholder">Dengan placeholder:</label>
+    <input type="text" id="demo-placeholder" name="panggilan" placeholder="Contoh: Budi" />
+
+    <br><br>
+    <label for="demo-value">Dengan value:</label>
+    <input type="text" id="demo-value" name="kota" value="Jakarta" />
+  </div>
+
+  <!-- Contoh 2: Readonly dan Disabled -->
+  <h2>Contoh 2: Readonly vs Disabled</h2>
+  <p class="label">Readonly tetap dikirim ke server, disabled tidak:</p>
+
+  <div class="demo">
+    <label for="demo-readonly">readonly (nilai ikut terkirim):</label>
+    <input type="text" id="demo-readonly" name="nomor_reg" value="REG-2024-00142" readonly />
+
+    <br><br>
+    <label for="demo-disabled">disabled (nilai tidak terkirim):</label>
+    <input type="text" id="demo-disabled" name="referral" placeholder="Fitur belum tersedia" disabled />
+  </div>
+
+  <!-- Contoh 3: Required -->
+  <h2>Contoh 3: Validasi dengan required</h2>
+  <p class="label">Browser menolak submit jika field required masih kosong:</p>
+
+  <div class="demo">
+    <form action="#" method="POST">
+      <label for="demo-required">Subjek (wajib diisi):</label>
+      <input type="text" id="demo-required" name="subjek" required />
+
+      <br><br>
+      <label for="demo-email-req">Email (wajib, format dicek):</label>
+      <input type="email" id="demo-email-req" name="email" required />
+
+      <br><br>
+      <button type="submit">Coba Submit</button>
+    </form>
+  </div>
+
+  <!-- Contoh 4: Pattern -->
+  <h2>Contoh 4: Validasi dengan pattern</h2>
+  <p class="label">Memvalidasi input menggunakan ekspresi reguler:</p>
+
+  <div class="hasil">
+    <pre>&lt;input
+  type="tel"
+  id="nomor-wa"
+  name="nomor_wa"
+  pattern="^(\+62|08)[0-9]{8,12}$"
+  title="Format: +628xxxxxxxxx atau 08xxxxxxxxx"
+  placeholder="+628123456789"
+/&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <form action="#" method="POST">
+      <label for="demo-pattern">Nomor WhatsApp:</label>
+      <input
+        type="tel"
+        id="demo-pattern"
+        name="nomor_wa"
+        pattern="^(\+62|08)[0-9]{8,12}$"
+        title="Format: +628xxxxxxxxx atau 08xxxxxxxxx"
+        placeholder="+628123456789"
+      />
+      <br><br>
+      <button type="submit">Coba Submit</button>
+    </form>
+  </div>
+
+  <!-- Contoh 5: Maxlength dan Minlength -->
+  <h2>Contoh 5: Pembatasan Panjang (maxlength, minlength)</h2>
+  <p class="label">maxlength menghentikan input saat batas tercapai, minlength dicek saat submit:</p>
+
+  <div class="demo">
+    <form action="#" method="POST">
+      <label for="demo-maxlength">Bio Singkat (maks 160 karakter):</label>
+      <input type="text" id="demo-maxlength" name="bio" maxlength="160" placeholder="Deskripsikan dirimu dalam 160 karakter" />
+
+      <br><br>
+      <label for="demo-minlength">Username (min 3 karakter):</label>
+      <input type="text" id="demo-minlength" name="username" minlength="3" placeholder="Minimal 3 karakter" />
+
+      <br><br>
+      <button type="submit">Coba Submit</button>
+    </form>
+  </div>
+
+  <!-- Contoh 6: Min, Max, Step untuk number -->
+  <h2>Contoh 6: Min, Max, dan Step</h2>
+  <p class="label">Membatasi rentang dan kelipatan nilai pada input number:</p>
+
+  <div class="demo">
+    <label for="demo-step">Tarif per Jam (kelipatan 25.000):</label>
+    <input type="number" id="demo-step" name="tarif" min="25000" max="5000000" step="25000" value="250000" />
+  </div>
+
+  <!-- Contoh 7: Autofocus -->
+  <h2>Contoh 7: Autofocus</h2>
+  <p class="label">Field ini otomatis fokus saat halaman dimuat (contoh kode saja, tidak diaktifkan di halaman ini):</p>
+
+  <div class="hasil">
+    <pre>&lt;input
+  type="search"
+  id="kata-kunci"
+  name="q"
+  autofocus
+  placeholder="Nama proyek atau teknologi..."
+/&gt;</pre>
+  </div>
+
+  <!-- Contoh 8: Autocomplete per field -->
+  <h2>Contoh 8: Autocomplete per Field</h2>
+  <p class="label">Nilai autocomplete spesifik membantu browser mengisi data yang tepat:</p>
+
+  <div class="demo">
+    <label for="demo-ac-name">Nama (autocomplete="name"):</label>
+    <input type="text" id="demo-ac-name" name="nama" autocomplete="name" />
+
+    <br><br>
+    <label for="demo-ac-email">Email (autocomplete="email"):</label>
+    <input type="email" id="demo-ac-email" name="email" autocomplete="email" />
+
+    <br><br>
+    <label for="demo-ac-off">Kode Akses (autocomplete="off"):</label>
+    <input type="text" id="demo-ac-off" name="kode" autocomplete="off" />
+  </div>
+
+  <!-- Contoh 9: List dan Datalist -->
+  <h2>Contoh 9: Atribut list dengan datalist</h2>
+  <p class="label">Menghubungkan input ke daftar saran tanpa membatasi pilihan:</p>
+
+  <div class="demo">
+    <label for="demo-list">Teknologi Utama:</label>
+    <input type="text" id="demo-list" name="teknologi" list="daftar-teknologi" placeholder="Pilih atau ketik sendiri" />
+    <datalist id="daftar-teknologi">
+      <option value="HTML"></option>
+      <option value="CSS"></option>
+      <option value="JavaScript"></option>
+      <option value="TypeScript"></option>
+      <option value="React"></option>
+      <option value="Vue"></option>
+      <option value="Python"></option>
+      <option value="Go"></option>
+    </datalist>
+  </div>
+
+  <!-- Contoh 10: Size -->
+  <h2>Contoh 10: Atribut size</h2>
+  <p class="label">Mengatur lebar visual field dalam satuan karakter:</p>
+
+  <div class="demo">
+    <label for="demo-size">Kode Pos (size="7", maxlength="5"):</label>
+    <input type="text" id="demo-size" name="kode_pos" size="7" maxlength="5" />
+  </div>
+
+</body>
+</html>

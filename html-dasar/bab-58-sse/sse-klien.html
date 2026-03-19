@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Server-Sent Events</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; }
+    button { padding: 10px 20px; margin: 4px; }
+    #log {
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      min-height: 150px;
+      max-height: 400px;
+      overflow-y: auto;
+    }
+    .pesan { margin: 4px 0; padding: 4px 0; border-bottom: 1px solid #e2e8f0; }
+    .status { font-weight: bold; }
+    .terbuka { color: #16a34a; }
+    .tertutup { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>Menerima Event dari Server</h1>
+  <button id="sambung">Sambungkan</button>
+  <button id="putus">Putuskan</button>
+  <p class="status" id="status">Status: belum tersambung</p>
+  <div id="log"></div>
+
+  <script>
+    var log = document.getElementById("log");
+    var statusEl = document.getElementById("status");
+    var sumberEvent = null;
+
+    function tambahLog(teks) {
+      var p = document.createElement("p");
+      p.className = "pesan";
+      p.textContent = new Date().toLocaleTimeString("id-ID") + " - " + teks;
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    document.getElementById("sambung").addEventListener("click", function() {
+      if (sumberEvent) {
+        tambahLog("Sudah tersambung.");
+        return;
+      }
+
+      sumberEvent = new EventSource("stream.php");
+
+      sumberEvent.addEventListener("open", function() {
+        statusEl.textContent = "Status: tersambung";
+        statusEl.className = "status terbuka";
+        tambahLog("Koneksi terbuka.");
+      });
+
+      sumberEvent.addEventListener("message", function(e) {
+        tambahLog("Data: " + e.data);
+      });
+
+      sumberEvent.addEventListener("error", function() {
+        if (sumberEvent.readyState === EventSource.CLOSED) {
+          statusEl.textContent = "Status: terputus";
+          statusEl.className = "status tertutup";
+          tambahLog("Koneksi ditutup oleh server.");
+        } else {
+          tambahLog("Koneksi bermasalah, mencoba menyambung ulang...");
+        }
+      });
+    });
+
+    document.getElementById("putus").addEventListener("click", function() {
+      if (sumberEvent) {
+        sumberEvent.close();
+        sumberEvent = null;
+        statusEl.textContent = "Status: terputus";
+        statusEl.className = "status tertutup";
+        tambahLog("Koneksi diputus oleh pengguna.");
+      }
+    });
+  </script>
+</body>
+</html>

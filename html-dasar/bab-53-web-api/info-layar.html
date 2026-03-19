@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info Layar</title>
+</head>
+<body>
+  <h1>Informasi Layar</h1>
+  <p id="info"></p>
+
+  <script>
+    var lebar = screen.width;
+    var tinggi = screen.height;
+    var kedalaman = screen.colorDepth;
+
+    document.getElementById("info").innerHTML =
+      "Resolusi: " + lebar + " x " + tinggi + " piksel<br>" +
+      "Kedalaman warna: " + kedalaman + " bit";
+  </script>
+</body>
+</html>

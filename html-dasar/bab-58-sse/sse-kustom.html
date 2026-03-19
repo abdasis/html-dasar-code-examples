@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event Kustom SSE</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; }
+    .notifikasi {
+      padding: 10px;
+      margin: 6px 0;
+      border-radius: 6px;
+      border-left: 4px solid;
+    }
+    .tipe-notifikasi { border-color: #3b82f6; background: #eff6ff; }
+    .tipe-harga { border-color: #f59e0b; background: #fffbeb; }
+    .tipe-umum { border-color: #6b7280; background: #f9fafb; }
+  </style>
+</head>
+<body>
+  <h1>Event Kustom SSE</h1>
+  <div id="wadah"></div>
+
+  <script>
+    var wadah = document.getElementById("wadah");
+    var sumber = new EventSource("stream-kustom.php");
+
+    function tampilkan(teks, kelas) {
+      var div = document.createElement("div");
+      div.className = "notifikasi " + kelas;
+      div.textContent = teks;
+      wadah.insertBefore(div, wadah.firstChild);
+    }
+
+    // Tangkap event bernama "notifikasi"
+    sumber.addEventListener("notifikasi", function(e) {
+      tampilkan("Notifikasi: " + e.data, "tipe-notifikasi");
+    });
+
+    // Tangkap event bernama "harga"
+    sumber.addEventListener("harga", function(e) {
+      var data = JSON.parse(e.data);
+      tampilkan("Harga " + data.saham + ": Rp " + data.harga, "tipe-harga");
+    });
+
+    // Tangkap event tanpa nama (message default)
+    sumber.addEventListener("message", function(e) {
+      tampilkan(e.data, "tipe-umum");
+    });
+  </script>
+</body>
+</html>

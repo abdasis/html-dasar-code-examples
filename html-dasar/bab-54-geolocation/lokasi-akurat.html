@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lokasi Akurat</title>
+</head>
+<body>
+  <h1>Lokasi dengan Akurasi Tinggi</h1>
+  <p id="hasil">Meminta lokasi akurat...</p>
+
+  <script>
+    var opsi = {
+      enableHighAccuracy: true,
+      timeout: 10000,
+      maximumAge: 0
+    };
+
+    navigator.geolocation.getCurrentPosition(
+      function(posisi) {
+        document.getElementById("hasil").innerHTML =
+          "Latitude: " + posisi.coords.latitude + "<br>" +
+          "Longitude: " + posisi.coords.longitude + "<br>" +
+          "Akurasi: " + posisi.coords.accuracy + " meter";
+      },
+      function(error) {
+        document.getElementById("hasil").textContent = "Error: " + error.message;
+      },
+      opsi
+    );
+  </script>
+</body>
+</html>

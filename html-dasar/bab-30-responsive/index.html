@@ -1,0 +1,191 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 30: Desain Responsif -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Desain Responsif</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+    img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: viewport meta tag -->
+  <h2>Contoh 1: Viewport Meta Tag</h2>
+  <p class="label">Instruksi ke browser mobile agar menggunakan lebar layar sebenarnya:</p>
+
+  <div class="hasil">
+    <pre>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Abd. Asis — Pengembang Web Frontend&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">width=device-width: lebar viewport mengikuti layar fisik. initial-scale=1.0: zoom awal 100%.</p>
+  </div>
+
+  <!-- Contoh 2: tanpa viewport -->
+  <h2>Contoh 2: Tanpa Viewport (Masalah)</h2>
+  <p class="label">Tanpa viewport meta, browser mobile merender halaman selebar 980px lalu mengecilkan:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- JANGAN lakukan ini — halaman akan terlalu kecil di mobile --&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;!-- viewport meta tag tidak ada --&gt;
+  &lt;title&gt;Halaman Tanpa Viewport&lt;/title&gt;
+&lt;/head&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Tanpa viewport, teks sangat kecil dan pengguna harus zoom manual untuk membaca.</p>
+  </div>
+
+  <!-- Contoh 3: gambar responsif max-width -->
+  <h2>Contoh 3: Gambar Responsif dengan max-width</h2>
+  <p class="label">Gambar tidak akan lebih lebar dari containernya, tapi bisa mengecil di layar sempit:</p>
+
+  <div class="hasil">
+    <pre>&lt;img src="foto-proyek.jpg"
+     alt="Screenshot aplikasi manajemen tugas"
+     style="max-width: 100%;"&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Solusi paling sederhana: satu baris CSS membuat gambar menyesuaikan lebar container.</p>
+  </div>
+
+  <!-- Contoh 4: elemen picture -->
+  <h2>Contoh 4: Elemen picture untuk Gambar Berbeda per Layar</h2>
+  <p class="label">Memberikan file gambar berbeda untuk layar mobile dan desktop:</p>
+
+  <div class="hasil">
+    <pre>&lt;picture&gt;
+  &lt;source media="(max-width: 600px)" srcset="foto-proyek-kecil.jpg"&gt;
+  &lt;source media="(min-width: 601px)" srcset="foto-proyek-besar.jpg"&gt;
+  &lt;img src="foto-proyek-besar.jpg" alt="Screenshot aplikasi manajemen tugas"&gt;
+&lt;/picture&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Layar kecil mendapat gambar yang lebih ringan. img di akhir adalah fallback.</p>
+  </div>
+
+  <!-- Contoh 5: teks responsif dengan vw -->
+  <h2>Contoh 5: Teks Responsif dengan Unit vw</h2>
+  <p class="label">Ukuran font yang menyesuaikan lebar viewport:</p>
+
+  <div class="hasil">
+    <pre>&lt;header&gt;
+  &lt;h1 style="font-size: 5vw;"&gt;Abd. Asis&lt;/h1&gt;
+&lt;/header&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">5vw = 5% dari lebar viewport. Di 1000px = 50px. Di 400px = 20px.</p>
+  </div>
+
+  <!-- Demo teks vw -->
+  <h3 style="font-size: 5vw; color: #2563eb; margin: 16px 0;">Teks ini menggunakan 5vw</h3>
+  <p class="label">Coba resize browser untuk melihat perubahan ukuran teks di atas.</p>
+
+  <!-- Contoh 6: media query desktop-first -->
+  <h2>Contoh 6: Media Query (Desktop-First)</h2>
+  <p class="label">Menulis CSS untuk desktop terlebih dahulu, lalu menyesuaikan untuk mobile:</p>
+
+  <div class="hasil">
+    <pre>/* Layout default: dua kolom untuk layar lebar */
+main {
+  display: flex;
+  gap: 2rem;
+}
+
+#proyek {
+  flex: 3;
+}
+
+#skill {
+  flex: 1;
+}
+
+/* Jika lebar layar 768px atau lebih kecil: satu kolom */
+@media (max-width: 768px) {
+  main {
+    flex-direction: column;
+  }
+}</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">@media (max-width: 768px) hanya aktif saat layar 768px atau lebih kecil.</p>
+  </div>
+
+  <!-- Contoh 7: media query mobile-first -->
+  <h2>Contoh 7: Media Query (Mobile-First)</h2>
+  <p class="label">Pendekatan yang lebih direkomendasikan — menulis CSS untuk mobile dulu:</p>
+
+  <div class="hasil">
+    <pre>/* Default: satu kolom (untuk mobile) */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* Jika lebar layar 769px atau lebih: dua kolom */
+@media (min-width: 769px) {
+  main {
+    flex-direction: row;
+  }
+
+  #proyek {
+    flex: 3;
+  }
+
+  #skill {
+    flex: 1;
+  }
+}</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Mobile-first: mulai dari yang sederhana, lalu tambahkan kompleksitas untuk layar besar.</p>
+  </div>
+
+  <!-- Contoh 8: visualisasi layout -->
+  <h2>Contoh 8: Visualisasi Perubahan Layout</h2>
+  <p class="label">Bagaimana layout berubah antara desktop dan mobile:</p>
+
+  <div class="hasil">
+    <pre>Layar lebar (&gt; 768px):
++---------------------------+----------+
+|  #proyek                  | #skill   |
+|  (flex: 3)                | (flex: 1)|
++---------------------------+----------+
+
+Layar sempit (&lt;= 768px):
++------------------------------------+
+|  #proyek                           |
++------------------------------------+
+|  #skill                            |
++------------------------------------+</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Sidebar skill berpindah ke bawah konten utama saat layar menyempit.</p>
+  </div>
+
+  <!-- Contoh 9: viewport yang salah -->
+  <h2>Contoh 9: Hal yang Harus Dihindari</h2>
+  <p class="label">Jangan gunakan maximum-scale atau user-scalable=no:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- JANGAN lakukan ini — menghalangi aksesibilitas --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no"&gt;
+
+&lt;!-- Yang benar — biarkan pengguna bebas zoom --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">maximum-scale dan user-scalable=no mencegah zoom manual, menghambat pengguna dengan gangguan penglihatan.</p>
+  </div>
+
+  <!-- Contoh 10: CSS responsif gambar -->
+  <h2>Contoh 10: CSS untuk Semua Gambar Responsif</h2>
+  <p class="label">Satu aturan CSS yang membuat semua gambar responsif secara default:</p>
+
+  <div class="hasil">
+    <pre>/* Di style.css — terapkan ke semua gambar */
+img {
+  max-width: 100%;
+  height: auto;
+}</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">height: auto menjaga rasio aspek gambar saat lebar berubah.</p>
+  </div>
+
+</body>
+</html>

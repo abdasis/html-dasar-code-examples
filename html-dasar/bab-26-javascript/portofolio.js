@@ -1,47 +1,40 @@
-// portofolio.js — script utama halaman portofolio Abd. Asis
+// portofolio.js — script eksternal halaman portofolio (dimuat dengan defer)
 
-// 1. Mengubah teks elemen
-document.getElementById('judul-halaman').textContent = 'Abd. Asis';
+// 1. Mengubah teks elemen (innerHTML)
+document.getElementById("judul-halaman").innerHTML = "Portofolio <em>Abd. Asis</em>";
 
 // 2. Mengubah gaya elemen
-var statusEl = document.getElementById('status-ketersediaan');
-statusEl.textContent = 'Tersedia untuk proyek baru';
-statusEl.className = 'status-ketersediaan status-tersedia';
+var statusEl = document.getElementById("status-ketersediaan");
+statusEl.textContent = "Tersedia untuk proyek baru";
+statusEl.className = "status-ketersediaan status-tersedia";
 
 // 3. Mengubah atribut elemen
-document.getElementById('foto-profil').src = 'img/foto-abdasis.jpg';
+document.getElementById("foto-profil").src = "img/foto-abdasis.jpg";
 
-// 4. Mengisi konten secara dinamis
-var daftarProyek = [
-  {
-    judul: 'Sistem Manajemen Tugas',
-    deskripsi: 'Aplikasi web untuk mengelola tugas harian dengan fitur drag-and-drop dan pengingat otomatis.',
-    url: 'https://github.com/abdasis/task-app'
-  },
-  {
-    judul: 'Katalog Buku Digital',
-    deskripsi: 'Platform pencarian dan ulasan buku digital dengan integrasi API Open Library.',
-    url: 'https://github.com/abdasis/katalog-buku'
-  },
-  {
-    judul: 'Kalkulator Anggaran',
-    deskripsi: 'Alat bantu perencanaan keuangan pribadi dengan fitur ekspor ke CSV.',
-    url: 'https://github.com/abdasis/kalkulator-anggaran'
-  }
-];
+// 4. Toggle detail kartu proyek (dari bab 24, sekarang di file terpisah)
+function buatToggle(idTombol, idKartu) {
+  var tombol = document.getElementById(idTombol);
+  var detail = document.querySelector("#" + idKartu + " .detail");
+  var ringkasan = document.querySelector("#" + idKartu + " .teks-singkat");
 
-var kontainerProyek = document.getElementById('daftar-proyek');
-kontainerProyek.innerHTML = '';
+  tombol.addEventListener("click", function() {
+    if (detail.style.display === "none") {
+      detail.style.display = "block";
+      ringkasan.style.display = "none";
+      tombol.textContent = "Sembunyikan";
+    } else {
+      detail.style.display = "none";
+      ringkasan.style.display = "block";
+      tombol.textContent = "Lihat Selengkapnya";
+    }
+  });
+}
 
-daftarProyek.forEach(function (proyek) {
-  var kartu = document.createElement('div');
-  kartu.className = 'kartu-proyek';
-  kartu.innerHTML =
-    '<h3>' + proyek.judul + '</h3>' +
-    '<p>' + proyek.deskripsi + '</p>' +
-    '<a href="' + proyek.url + '" target="_blank" rel="noopener noreferrer">Lihat di GitHub</a>';
-  kontainerProyek.appendChild(kartu);
+buatToggle("tombol-detail-portofolio", "kartu-portofolio");
+buatToggle("tombol-detail-dashboard", "kartu-dashboard");
+buatToggle("tombol-detail-elearning", "kartu-elearning");
+
+// 5. Tombol kembali ke atas (dari bab 24, sekarang di file terpisah)
+document.getElementById("kembali-ke-atas").addEventListener("click", function() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
-
-// 5. Perbarui tahun secara otomatis
-document.getElementById('tahun-sekarang').textContent = new Date().getFullYear();

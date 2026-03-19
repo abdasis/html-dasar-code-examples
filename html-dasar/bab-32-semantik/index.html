@@ -1,0 +1,254 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 32: Semantik HTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Semantik HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+    img { max-width: 100%; height: auto; }
+    figure { margin: 12px 0; }
+    figcaption { font-size: 0.85rem; color: #6b7280; margin-top: 6px; }
+    kbd { background-color: #f1f5f9; border: 1px solid #999; border-radius: 3px; padding: 2px 6px; font-size: 0.85rem; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: non-semantik vs semantik -->
+  <h2>Contoh 1: Non-Semantik vs Semantik</h2>
+  <p class="label">Dua markup yang tampil sama di browser, tapi beda makna bagi mesin:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Pendekatan non-semantik --&gt;
+&lt;div class="artikel-berita"&gt;
+  &lt;div class="judul-artikel"&gt;Dashboard Cuaca Raih 1000 Pengguna&lt;/div&gt;
+  &lt;div class="isi-artikel"&gt;
+    Aplikasi cuaca sederhana yang dibangun menggunakan Fetch API
+    kini telah digunakan lebih dari 1000 orang...
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Pendekatan semantik --&gt;
+&lt;article&gt;
+  &lt;h2&gt;Dashboard Cuaca Raih 1000 Pengguna&lt;/h2&gt;
+  &lt;p&gt;
+    Aplikasi cuaca sederhana yang dibangun menggunakan Fetch API
+    kini telah digunakan lebih dari 1000 orang...
+  &lt;/p&gt;
+&lt;/article&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Mesin pencari dan screen reader bisa memahami versi semantik, tapi hanya melihat div bersarang di versi non-semantik.</p>
+  </div>
+
+  <!-- Contoh 2: figure + figcaption untuk gambar -->
+  <h2>Contoh 2: Elemen figure dan figcaption (Gambar)</h2>
+  <p class="label">Membungkus gambar dengan keterangan yang secara semantik terhubung:</p>
+
+  <div class="hasil">
+    <pre>&lt;article class="kartu-proyek"&gt;
+  &lt;h3&gt;Dashboard Cuaca&lt;/h3&gt;
+  &lt;figure&gt;
+    &lt;img
+      src="img/screenshot-weather.jpg"
+      alt="Tampilan dashboard cuaca menunjukkan suhu Jakarta 32 derajat"
+    &gt;
+    &lt;figcaption&gt;Dashboard cuaca menampilkan data real-time dari OpenWeatherMap API.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+&lt;/article&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <figure>
+      <img
+        src="gambar/foto-profil.jpg"
+        alt="Contoh gambar dalam figure"
+        width="200"
+      >
+      <figcaption>Contoh figcaption: keterangan yang menjelaskan konteks gambar.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Contoh 3: figure + figcaption untuk blok kode -->
+  <h2>Contoh 3: Elemen figure untuk Blok Kode</h2>
+  <p class="label">figure juga bisa membungkus blok kode yang ingin diberi label:</p>
+
+  <div class="hasil">
+    <pre>&lt;figure&gt;
+  &lt;pre&gt;&lt;code&gt;localStorage.setItem('tugas', JSON.stringify(daftarTugas));&lt;/code&gt;&lt;/pre&gt;
+  &lt;figcaption&gt;Menyimpan array tugas ke localStorage dalam format JSON.&lt;/figcaption&gt;
+&lt;/figure&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <figure>
+      <pre style="background-color: #1e293b; color: #e2e8f0; padding: 12px; border-radius: 6px;"><code style="background: transparent; color: inherit;">localStorage.setItem('tugas', JSON.stringify(daftarTugas));</code></pre>
+      <figcaption>Menyimpan array tugas ke localStorage dalam format JSON.</figcaption>
+    </figure>
+  </div>
+
+  <!-- Contoh 4: time -->
+  <h2>Contoh 4: Elemen time</h2>
+  <p class="label">Menandai tanggal/waktu yang bisa dibaca mesin dengan atribut datetime:</p>
+
+  <div class="hasil">
+    <pre>&lt;footer&gt;
+  &lt;p&gt;Abd. Asis &amp;copy; &lt;time datetime="2026"&gt;2026&lt;/time&gt;&lt;/p&gt;
+  &lt;p&gt;
+    Proyek terakhir diperbarui:
+    &lt;time datetime="2026-03-15"&gt;15 Maret 2026&lt;/time&gt;
+  &lt;/p&gt;
+&lt;/footer&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">datetime menggunakan format ISO 8601. Konten antara tag bisa ditulis dalam format apapun yang nyaman dibaca manusia.</p>
+  </div>
+
+  <div class="demo">
+    <p>Abd. Asis &copy; <time datetime="2026">2026</time></p>
+    <p>Proyek terakhir diperbarui: <time datetime="2026-03-15">15 Maret 2026</time></p>
+  </div>
+
+  <!-- Contoh 5: mark -->
+  <h2>Contoh 5: Elemen mark</h2>
+  <p class="label">Menyorot teks yang relevan dalam konteks — bukan penekanan seperti strong/em:</p>
+
+  <div class="hasil">
+    <pre>&lt;article class="kartu-proyek"&gt;
+  &lt;h3&gt;Aplikasi Manajemen Tugas&lt;/h3&gt;
+  &lt;p&gt;
+    Aplikasi ini dibangun menggunakan teknologi web modern tanpa framework:
+    &lt;mark&gt;vanilla JavaScript&lt;/mark&gt; untuk logika, CSS Grid untuk layout,
+    dan localStorage untuk persistensi data.
+  &lt;/p&gt;
+&lt;/article&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">strong = penting. em = penekanan. mark = relevansi/sorotan dalam konteks tertentu.</p>
+  </div>
+
+  <div class="demo">
+    <p>
+      Aplikasi ini dibangun menggunakan teknologi web modern tanpa framework:
+      <mark>vanilla JavaScript</mark> untuk logika, CSS Grid untuk layout,
+      dan localStorage untuk persistensi data.
+    </p>
+  </div>
+
+  <!-- Contoh 6: details + summary -->
+  <h2>Contoh 6: Elemen details dan summary</h2>
+  <p class="label">Widget disclosure native — konten tersembunyi yang bisa dibuka tanpa JavaScript:</p>
+
+  <div class="hasil">
+    <pre>&lt;article class="kartu-proyek"&gt;
+  &lt;h3&gt;Aplikasi Manajemen Tugas&lt;/h3&gt;
+  &lt;p&gt;Dibangun dengan HTML, CSS, dan JavaScript murni.&lt;/p&gt;
+
+  &lt;details&gt;
+    &lt;summary&gt;Lihat detail teknis&lt;/summary&gt;
+    &lt;p&gt;
+      State aplikasi disimpan di &lt;code&gt;localStorage&lt;/code&gt; menggunakan
+      &lt;code&gt;JSON.stringify()&lt;/code&gt;. Tidak ada dependensi eksternal.
+    &lt;/p&gt;
+    &lt;pre&gt;&lt;code&gt;function simpanTugas(daftarTugas) {
+  localStorage.setItem('tugas', JSON.stringify(daftarTugas));
+}&lt;/code&gt;&lt;/pre&gt;
+  &lt;/details&gt;
+&lt;/article&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Browser menangani toggle show/hide secara otomatis tanpa JavaScript.</p>
+  </div>
+
+  <div class="demo">
+    <p>Dibangun dengan HTML, CSS, dan JavaScript murni.</p>
+    <details>
+      <summary>Lihat detail teknis</summary>
+      <p>
+        State aplikasi disimpan di <code>localStorage</code> menggunakan
+        <code>JSON.stringify()</code>. Tidak ada dependensi eksternal.
+      </p>
+      <pre style="background-color: #1e293b; color: #e2e8f0; padding: 12px; border-radius: 6px;"><code style="background: transparent; color: inherit;">function simpanTugas(daftarTugas) {
+  localStorage.setItem('tugas', JSON.stringify(daftarTugas));
+}</code></pre>
+    </details>
+  </div>
+
+  <!-- Contoh 7: kapan div vs semantik -->
+  <h2>Contoh 7: Kapan div vs Elemen Semantik</h2>
+  <p class="label">Panduan memilih elemen yang tepat:</p>
+
+  <div class="demo">
+    <table style="width: 100%; border-collapse: collapse;">
+      <thead>
+        <tr>
+          <th style="background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left;">Konteks</th>
+          <th style="background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left;">Elemen</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;">Konten mandiri (posting, kartu proyek)</td>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;"><code>&lt;article&gt;</code></td>
+        </tr>
+        <tr style="background-color: #f1f5f9;">
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;">Blok navigasi utama</td>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;"><code>&lt;nav&gt;</code></td>
+        </tr>
+        <tr>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;">Gambar/diagram dengan keterangan</td>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;"><code>&lt;figure&gt;</code> + <code>&lt;figcaption&gt;</code></td>
+        </tr>
+        <tr style="background-color: #f1f5f9;">
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;">Tanggal/waktu</td>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;"><code>&lt;time&gt;</code></td>
+        </tr>
+        <tr>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;">Detail yang bisa disembunyikan</td>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;"><code>&lt;details&gt;</code> + <code>&lt;summary&gt;</code></td>
+        </tr>
+        <tr style="background-color: #f1f5f9;">
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;">Wadah untuk styling/JS tanpa makna</td>
+          <td style="border-bottom: 1px solid #e2e8f0; padding: 10px 14px;"><code>&lt;div&gt;</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contoh 8: semua elemen semantik bab 32 digabung -->
+  <h2>Contoh 8: Semua Elemen Bab 32 dalam Satu Proyek</h2>
+  <p class="label">Menggabungkan figure, time, mark, details, dan summary:</p>
+
+  <div class="hasil">
+    <pre>&lt;article class="kartu-proyek"&gt;
+  &lt;h3&gt;Aplikasi Manajemen Tugas&lt;/h3&gt;
+  &lt;p&gt;
+    Dibangun dengan &lt;mark&gt;vanilla JavaScript&lt;/mark&gt; murni.
+    Data disimpan di &lt;code&gt;localStorage&lt;/code&gt;.
+  &lt;/p&gt;
+
+  &lt;figure&gt;
+    &lt;img
+      src="img/screenshot-task-app.jpg"
+      alt="Antarmuka aplikasi manajemen tugas"
+    &gt;
+    &lt;figcaption&gt;Tampilan utama aplikasi dengan filter tugas.&lt;/figcaption&gt;
+  &lt;/figure&gt;
+
+  &lt;details&gt;
+    &lt;summary&gt;Detail teknis&lt;/summary&gt;
+    &lt;p&gt;
+      Semua state dikelola di memori dan disinkronkan ke
+      &lt;code&gt;localStorage&lt;/code&gt; setiap kali ada perubahan.
+      Tekan &lt;kbd&gt;Enter&lt;/kbd&gt; untuk menambah tugas baru.
+    &lt;/p&gt;
+  &lt;/details&gt;
+
+  &lt;p&gt;
+    Diperbarui terakhir:
+    &lt;time datetime="2026-03-01"&gt;1 Maret 2026&lt;/time&gt;
+  &lt;/p&gt;
+&lt;/article&gt;</pre>
+  </div>
+
+</body>
+</html>

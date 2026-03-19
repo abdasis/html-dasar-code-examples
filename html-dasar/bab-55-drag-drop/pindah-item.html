@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pindah Item</title>
+  <style>
+    .kontainer {
+      display: flex;
+      gap: 20px;
+      font-family: sans-serif;
+    }
+
+    .kolom {
+      width: 200px;
+      min-height: 250px;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .kolom h3 {
+      margin-top: 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .item {
+      padding: 8px 12px;
+      margin: 6px 0;
+      background-color: #f1f5f9;
+      border-radius: 4px;
+      cursor: grab;
+    }
+
+    .item:active {
+      cursor: grabbing;
+    }
+
+    .kolom.sorot {
+      background-color: #f0fdf4;
+      border-color: #22c55e;
+    }
+  </style>
+</head>
+<body>
+  <h1>Kategori Tugas</h1>
+  <div class="kontainer">
+    <div class="kolom" id="belum">
+      <h3>Belum Dikerjakan</h3>
+      <div class="item" draggable="true" id="tugas-1">Buat halaman kontak</div>
+      <div class="item" draggable="true" id="tugas-2">Perbaiki navigasi</div>
+      <div class="item" draggable="true" id="tugas-3">Tambah gambar profil</div>
+    </div>
+    <div class="kolom" id="selesai">
+      <h3>Selesai</h3>
+    </div>
+  </div>
+
+  <script>
+    var semuaItem = document.querySelectorAll(".item");
+    var semuaKolom = document.querySelectorAll(".kolom");
+
+    for (var i = 0; i < semuaItem.length; i++) {
+      semuaItem[i].addEventListener("dragstart", function(e) {
+        e.dataTransfer.setData("text/plain", e.target.id);
+      });
+    }
+
+    for (var j = 0; j < semuaKolom.length; j++) {
+      semuaKolom[j].addEventListener("dragover", function(e) {
+        e.preventDefault();
+        this.classList.add("sorot");
+      });
+
+      semuaKolom[j].addEventListener("dragleave", function() {
+        this.classList.remove("sorot");
+      });
+
+      semuaKolom[j].addEventListener("drop", function(e) {
+        e.preventDefault();
+        this.classList.remove("sorot");
+        var idItem = e.dataTransfer.getData("text/plain");
+        var item = document.getElementById(idItem);
+        this.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>

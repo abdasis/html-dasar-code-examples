@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesan Worker</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; }
+    button { padding: 8px 16px; margin: 4px; }
+    #log { background: #f1f5f9; padding: 12px; border-radius: 8px; min-height: 100px; }
+    .pesan { margin: 4px 0; }
+    .dari-worker { color: #16a34a; }
+    .dari-utama { color: #2563eb; }
+  </style>
+</head>
+<body>
+  <h1>Komunikasi dengan Worker</h1>
+  <button id="kirim-teks">Kirim Teks</button>
+  <button id="kirim-objek">Kirim Objek</button>
+  <button id="hentikan">Hentikan Worker</button>
+  <div id="log"></div>
+
+  <script>
+    var log = document.getElementById("log");
+    var worker = new Worker("proses-pesan.js");
+
+    function tambahLog(teks, kelas) {
+      var p = document.createElement("p");
+      p.className = "pesan " + kelas;
+      p.textContent = teks;
+      log.appendChild(p);
+    }
+
+    worker.addEventListener("message", function(e) {
+      tambahLog("Worker: " + JSON.stringify(e.data), "dari-worker");
+    });
+
+    document.getElementById("kirim-teks").addEventListener("click", function() {
+      var pesan = "Halo dari halaman utama!";
+      worker.postMessage(pesan);
+      tambahLog("Utama: " + pesan, "dari-utama");
+    });
+
+    document.getElementById("kirim-objek").addEventListener("click", function() {
+      var data = { aksi: "proses", nilai: [10, 20, 30] };
+      worker.postMessage(data);
+      tambahLog("Utama: " + JSON.stringify(data), "dari-utama");
+    });
+
+    document.getElementById("hentikan").addEventListener("click", function() {
+      worker.terminate();
+      tambahLog("Worker dihentikan.", "dari-utama");
+    });
+  </script>
+</body>
+</html>

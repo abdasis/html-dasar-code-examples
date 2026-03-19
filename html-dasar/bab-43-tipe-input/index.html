@@ -1,0 +1,157 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 43: Tipe Input HTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Tipe Input HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Tipe teks dasar -->
+  <h2>Contoh 1: Tipe Teks Dasar</h2>
+  <p class="label">text, email, password, dan search — tampil mirip tapi berperilaku berbeda:</p>
+
+  <div class="demo">
+    <label for="demo-text">text:</label>
+    <input type="text" id="demo-text" name="nama" placeholder="Contoh: Budi Santoso" />
+
+    <br><br>
+    <label for="demo-email">email:</label>
+    <input type="email" id="demo-email" name="email" placeholder="contoh@email.com" />
+
+    <br><br>
+    <label for="demo-password">password:</label>
+    <input type="password" id="demo-password" name="sandi" placeholder="Karakter disembunyikan" />
+
+    <br><br>
+    <label for="demo-search">search:</label>
+    <input type="search" id="demo-search" name="cari" placeholder="Cari sesuatu..." />
+  </div>
+
+  <!-- Contoh 2: Tipe url dan tel -->
+  <h2>Contoh 2: Tipe url dan tel</h2>
+  <p class="label">url memvalidasi format URL, tel memunculkan keyboard numerik di mobile:</p>
+
+  <div class="demo">
+    <label for="demo-url">url:</label>
+    <input type="url" id="demo-url" name="website" placeholder="https://contoh.com" />
+
+    <br><br>
+    <label for="demo-tel">tel:</label>
+    <input type="tel" id="demo-tel" name="telepon" placeholder="+628123456789" />
+  </div>
+
+  <!-- Contoh 3: Tipe number -->
+  <h2>Contoh 3: Tipe number</h2>
+  <p class="label">Input angka dengan spinner dan pembatasan rentang:</p>
+
+  <div class="demo">
+    <label for="demo-number">Tahun Pengalaman (0-50):</label>
+    <input type="number" id="demo-number" name="pengalaman" min="0" max="50" value="0" />
+  </div>
+
+  <!-- Contoh 4: Tipe range -->
+  <h2>Contoh 4: Tipe range (Slider)</h2>
+  <p class="label">Slider untuk memilih nilai perkiraan:</p>
+
+  <div class="demo">
+    <label for="demo-range">Keahlian CSS (1-10):</label>
+    <input type="range" id="demo-range" name="keahlian_css" min="1" max="10" value="5" />
+  </div>
+
+  <!-- Contoh 5: Tipe tanggal dan waktu -->
+  <h2>Contoh 5: Tipe Tanggal dan Waktu</h2>
+  <p class="label">Berbagai tipe input temporal HTML5:</p>
+
+  <div class="demo">
+    <label for="demo-date">date:</label>
+    <input type="date" id="demo-date" name="tanggal" />
+
+    <br><br>
+    <label for="demo-time">time:</label>
+    <input type="time" id="demo-time" name="jam" min="08:00" max="20:00" />
+
+    <br><br>
+    <label for="demo-datetime">datetime-local:</label>
+    <input type="datetime-local" id="demo-datetime" name="jadwal" />
+
+    <br><br>
+    <label for="demo-month">month:</label>
+    <input type="month" id="demo-month" name="bulan" />
+
+    <br><br>
+    <label for="demo-week">week:</label>
+    <input type="week" id="demo-week" name="minggu" />
+  </div>
+
+  <!-- Contoh 6: Checkbox -->
+  <h2>Contoh 6: Checkbox (Pilihan Ganda Independen)</h2>
+  <p class="label">Setiap checkbox independen, pengguna bisa memilih beberapa sekaligus:</p>
+
+  <div class="demo">
+    <p>Layanan yang tersedia:</p>
+    <label>
+      <input type="checkbox" name="layanan" value="web" /> Pengembangan Web
+    </label><br>
+    <label>
+      <input type="checkbox" name="layanan" value="desain" /> Desain UI/UX
+    </label><br>
+    <label>
+      <input type="checkbox" name="layanan" value="konsultasi" /> Konsultasi Teknis
+    </label>
+  </div>
+
+  <!-- Contoh 7: Radio -->
+  <h2>Contoh 7: Radio (Pilihan Eksklusif)</h2>
+  <p class="label">Radio dalam satu grup saling eksklusif (name yang sama):</p>
+
+  <div class="demo">
+    <p>Preferensi komunikasi:</p>
+    <label>
+      <input type="radio" name="komunikasi" value="email" checked /> Email
+    </label><br>
+    <label>
+      <input type="radio" name="komunikasi" value="whatsapp" /> WhatsApp
+    </label><br>
+    <label>
+      <input type="radio" name="komunikasi" value="zoom" /> Zoom
+    </label>
+  </div>
+
+  <!-- Contoh 8: File, Color, Hidden -->
+  <h2>Contoh 8: File, Color, dan Hidden</h2>
+  <p class="label">Upload file, pemilih warna, dan field tersembunyi:</p>
+
+  <div class="demo">
+    <label for="demo-file">Upload Foto (file):</label>
+    <input type="file" id="demo-file" name="foto" accept="image/jpeg,image/png,image/webp" />
+
+    <br><br>
+    <label for="demo-color">Warna Tema (color):</label>
+    <input type="color" id="demo-color" name="warna" value="#3b82f6" />
+
+    <p><code>&lt;input type="hidden"&gt;</code> menyimpan data yang tidak terlihat pengguna tapi ikut terkirim bersama form.</p>
+  </div>
+
+  <!-- Contoh 9: Tombol berbasis input -->
+  <h2>Contoh 9: Tombol Berbasis Input</h2>
+  <p class="label">Tiga tipe input yang menghasilkan tombol:</p>
+
+  <div class="demo">
+    <input type="submit" value="Kirim Pesan (submit)" />
+    <input type="reset" value="Bersihkan Form (reset)" />
+    <input type="button" value="Preview (button)" />
+  </div>
+
+</body>
+</html>

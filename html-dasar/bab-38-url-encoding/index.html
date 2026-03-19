@@ -1,0 +1,126 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 38: URL Encoding -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — URL Encoding</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+    tr:nth-child(even) { background-color: #f1f5f9; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Mengapa URL Tidak Bisa Sembarangan -->
+  <h2>Contoh 1: Mengapa URL Tidak Bisa Sembarangan</h2>
+  <p class="label">Karakter &amp; di tengah nilai akan diinterpretasi sebagai pemisah parameter:</p>
+
+  <div class="hasil">
+    <pre>https://toko.contoh/cari?nama=Abd. Asis &amp; Rekan</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Server menerima dua parameter terpisah alih-alih satu nilai yang utuh.</p>
+  </div>
+
+  <!-- Contoh 2: Format Percent-Encoding — Spasi -->
+  <h2>Contoh 2: Format Percent-Encoding — Spasi</h2>
+  <p class="label">Setiap karakter yang perlu di-encode diganti dengan %XX:</p>
+
+  <div class="hasil">
+    <pre>Sebelum: Abd. Asis
+Sesudah: Abd.%20Asis</pre>
+  </div>
+
+  <!-- Contoh 3: Format Percent-Encoding — Ampersand -->
+  <h2>Contoh 3: Format Percent-Encoding — Ampersand</h2>
+  <p class="label">Karakter &amp; memiliki nilai ASCII 38, atau 26 dalam heksadesimal:</p>
+
+  <div class="hasil">
+    <pre>Sebelum: Abd. Asis &amp; Rekan
+Sesudah: Abd.%20Asis%20%26%20Rekan</pre>
+  </div>
+
+  <!-- Contoh 4: URL yang sudah di-encode -->
+  <h2>Contoh 4: URL yang Sudah Di-encode</h2>
+  <p class="label">URL yang sebelumnya bermasalah menjadi aman setelah percent-encoding:</p>
+
+  <div class="hasil">
+    <pre>https://toko.contoh/cari?nama=Abd.%20Asis%20%26%20Rekan</pre>
+  </div>
+
+  <!-- Contoh 5: Karakter yang Perlu Di-Encode — Tabel -->
+  <h2>Contoh 5: Karakter yang Perlu Di-Encode</h2>
+  <p class="label">Karakter-karakter yang paling sering ditemui dan harus di-encode:</p>
+
+  <div class="demo">
+    <table>
+      <thead>
+        <tr>
+          <th>Karakter</th>
+          <th>Encoding</th>
+          <th>Keterangan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Spasi</td><td><code>%20</code></td><td>Tidak boleh ada di URL</td></tr>
+        <tr><td><code>#</code></td><td><code>%23</code></td><td>Dipakai untuk fragment identifier</td></tr>
+        <tr><td><code>%</code></td><td><code>%25</code></td><td>Karakter encoding itu sendiri</td></tr>
+        <tr><td><code>&amp;</code></td><td><code>%26</code></td><td>Pemisah parameter query string</td></tr>
+        <tr><td><code>+</code></td><td><code>%2B</code></td><td>Di beberapa konteks berarti spasi</td></tr>
+        <tr><td><code>/</code></td><td><code>%2F</code></td><td>Pemisah path segment</td></tr>
+        <tr><td><code>=</code></td><td><code>%3D</code></td><td>Pemisah nama dan nilai parameter</td></tr>
+        <tr><td><code>?</code></td><td><code>%3F</code></td><td>Menandai awal query string</td></tr>
+        <tr><td><code>@</code></td><td><code>%40</code></td><td>Dipakai dalam URL dengan kredensial</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Contoh 6: Encoding Karakter Non-ASCII -->
+  <h2>Contoh 6: Encoding Karakter Non-ASCII</h2>
+  <p class="label">Karakter non-ASCII dikonversi ke byte UTF-8, lalu setiap byte di-encode:</p>
+
+  <div class="hasil">
+    <pre>Karakter: &copy;
+UTF-8 bytes: C2 A9
+URL encoded: %C2%A9</pre>
+  </div>
+
+  <!-- Contoh 7: URL Encoding di Atribut HTML -->
+  <h2>Contoh 7: URL Encoding di Atribut HTML</h2>
+  <p class="label">Karakter &amp; dalam query string di HTML harus ditulis sebagai &amp;amp;:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;!-- Salah: &amp; mentah di dalam atribut HTML --&gt;
+&lt;a href="/cari?kategori=desain&amp;halaman=2"&gt;Desain&lt;/a&gt;
+
+&lt;!-- Benar: &amp; ditulis sebagai entitas HTML --&gt;
+&lt;a href="/cari?kategori=desain&amp;amp;halaman=2"&gt;Desain&lt;/a&gt;</pre>
+  </div>
+
+  <!-- Contoh 8: URL Encoding di JavaScript -->
+  <h2>Contoh 8: URL Encoding di JavaScript</h2>
+  <p class="label">Menggunakan encodeURIComponent() untuk mengamankan nilai dari input pengguna:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;script&gt;
+  // Menyusun URL pencarian dari input pengguna
+  const kata = "Abd. Asis &amp; Rekan";
+  const url = "/cari?nama=" + encodeURIComponent(kata);
+  // Hasil: /cari?nama=Abd.%20Asis%20%26%20Rekan
+
+  window.location.href = url;
+&lt;/script&gt;</pre>
+  </div>
+
+</body>
+</html>

@@ -1,80 +1,201 @@
+<!-- Dikembangkan dari portofolio.html Bab 26 — CSS dipindah ke css/style.css, gambar ke gambar/ -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portofolio — Budi Santoso</title>
+  <title>Portofolio — Abd. Asis Dev</title>
   <!-- Path relatif: stylesheet di subfolder css/ -->
   <link rel="stylesheet" href="css/style.css">
+  <!-- Path relatif: favicon di subfolder gambar/ -->
+  <link rel="icon" href="gambar/logo.png" type="image/png">
+  <!-- Path relatif: script di folder yang sama -->
+  <script defer src="tema.js"></script>
+  <script defer src="portofolio.js"></script>
 </head>
 <body>
 
-  <nav>
-    <a href="portofolio.html">Beranda</a>
-    <a href="halaman/tentang.html">Tentang</a>
-    <a href="halaman/kontak.html">Kontak</a>
-  </nav>
-
   <div class="kontainer">
 
-    <header>
-      <!-- Path relatif: gambar di subfolder img/ -->
+    <!-- Navigasi dengan tautan anchor — bab 23 -->
+    <!-- Ditambahkan tautan ke halaman/tentang.html — bab 27 -->
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#kontak">Kontak</a>
+      <a href="halaman/tentang.html">Tentang Saya</a>
+    </nav>
+
+    <!-- JavaScript mengubah teks elemen ini via portofolio.js — bab 26 -->
+    <h1 id="judul-halaman">Portofolio</h1>
+
+    <section id="tentang">
+      <!-- JavaScript mengubah gaya elemen ini — bab 26 -->
+      <p id="status-ketersediaan">Mengecek status...</p>
+
+      <!-- Path relatif: gambar di subfolder gambar/ -->
       <img
-        src="img/foto-budi.jpg"
-        alt="Foto profil Budi Santoso"
-        width="100"
-        height="100"
+        id="foto-profil"
+        src="gambar/foto-profil.jpg"
+        alt="Foto profil Abd. Asis"
+        width="120"
+        height="120"
+        style="border-radius: 50%; border: 3px solid #e2e8f0;"
       >
-      <div>
-        <h1>Budi Santoso</h1>
-        <p>Pengembang Web Frontend</p>
+    </section>
+
+    <!-- Section proyek dengan id — bab 23 -->
+    <section id="proyek" class="bagian-proyek bagian-utama">
+
+      <!-- tabel ringkasan proyek dari bab 18 -->
+      <h2>Proyek Pilihan</h2>
+
+      <table>
+        <caption>Ringkasan Proyek</caption>
+        <thead>
+          <tr>
+            <th>Nama Proyek</th>
+            <th>Teknologi</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Platform E-Learning</td>
+            <td>React, Node.js</td>
+            <td>Selesai</td>
+          </tr>
+          <tr>
+            <td>Dashboard Admin</td>
+            <td>React, Tailwind CSS</td>
+            <td>Selesai</td>
+          </tr>
+          <tr>
+            <td>Aplikasi Catatan</td>
+            <td>HTML, CSS, JavaScript</td>
+            <td>Dalam pengerjaan</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Total: 3 proyek — 2 selesai, 1 dalam pengerjaan</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <!-- ul daftar proyek dari bab 19 -->
+      <h2>Daftar Proyek</h2>
+      <ul class="daftar-proyek">
+        <li>
+          <strong>Platform E-Learning</strong> — sistem manajemen kursus online
+          yang digunakan oleh lebih dari 10.000 pengguna aktif di seluruh Indonesia.
+        </li>
+        <li>
+          <strong>Dashboard Admin</strong> — antarmuka manajemen konten internal
+          berbasis React dan REST API dengan tampilan responsif.
+        </li>
+        <li>
+          <strong>Website Portofolio</strong> — website pribadi yang menampilkan
+          koleksi proyek, keahlian, dan informasi kontak.
+        </li>
+        <li>
+          <strong>Aplikasi Pencatatan</strong> — aplikasi pencatatan tugas harian
+          berbasis localStorage dengan fitur drag-and-drop.
+        </li>
+      </ul>
+
+      <!-- kartu proyek dengan tombol — bab 24 -->
+      <h2>Kartu Proyek</h2>
+
+      <!-- Navigasi preview proyek dengan iframe target — bab 25 -->
+      <p>
+        <a href="proyek-smt.html" target="panel-preview">Sistem Manajemen Tugas</a>
+      </p>
+
+      <iframe
+        name="panel-preview"
+        src="proyek-smt.html"
+        style="width: 100%; height: 300px; border: 1px solid #e2e8f0; border-radius: 8px;"
+        title="Preview detail proyek"
+      ></iframe>
+
+      <div class="kartu-proyek" id="kartu-portofolio">
+        <h3>Website Portofolio</h3>
+        <p class="teks-singkat">Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
+        <p class="detail" style="display: none;">
+          Website statis yang dibangun dengan HTML, CSS, dan JavaScript murni.
+          Menampilkan daftar proyek, tabel ringkasan, dan informasi kontak.
+        </p>
+        <button type="button" id="tombol-detail-portofolio">Lihat Selengkapnya</button>
       </div>
-    </header>
 
-    <main>
-      <section id="proyek">
-        <h2>Proyek Terbaru</h2>
+      <div class="kartu-proyek" id="kartu-dashboard">
+        <h3>Dashboard Admin</h3>
+        <p class="teks-singkat">Antarmuka admin untuk sistem manajemen konten internal.</p>
+        <p class="detail" style="display: none;">
+          Dashboard multi-role yang mendukung admin, editor, dan viewer. Dilengkapi ekspor
+          laporan ke PDF/Excel, filter data dinamis, dan grafik statistik real-time.
+        </p>
+        <button type="button" id="tombol-detail-dashboard">Lihat Selengkapnya</button>
+      </div>
 
-        <article class="kartu-proyek">
-          <h3>Sistem Manajemen Tugas</h3>
-          <!-- Path relatif: gambar di subfolder img/ -->
-          <img
-            src="img/screenshot-task-app.jpg"
-            alt="Screenshot aplikasi manajemen tugas"
-            width="400"
-            height="225"
-          >
-          <p>Aplikasi web untuk mengelola tugas harian.</p>
-          <!-- Path absolut: tautan ke repositori eksternal -->
-          <a href="https://github.com/budisantoso/task-app" target="_blank">
-            Lihat di GitHub
-          </a>
-        </article>
+      <!-- Kartu unggulan: dua class sekaligus — bab 22 -->
+      <div class="kartu-proyek kartu-unggulan" id="kartu-elearning">
+        <h3>Platform E-Learning</h3>
+        <p class="teks-singkat">
+          Sistem manajemen kursus online yang digunakan oleh lebih dari 10.000 pengguna aktif
+          di seluruh Indonesia. Dibangun dengan performa dan aksesibilitas sebagai prioritas utama.
+        </p>
+        <p class="detail" style="display: none;">
+          Sistem manajemen kursus online untuk 10.000+ pengguna aktif. Fitur: video streaming,
+          kuis interaktif, sertifikat otomatis, dan dashboard progres belajar.
+        </p>
+        <button type="button" id="tombol-detail-elearning">Lihat Selengkapnya</button>
+      </div>
 
-        <article class="kartu-proyek">
-          <h3>Dashboard Cuaca</h3>
-          <img
-            src="img/screenshot-cuaca.jpg"
-            alt="Screenshot dashboard cuaca"
-            width="400"
-            height="225"
-          >
-          <p>Dashboard cuaca real-time menggunakan Fetch API.</p>
-          <a href="https://github.com/budisantoso/weather-dashboard" target="_blank">
-            Lihat di GitHub
-          </a>
-        </article>
-      </section>
-    </main>
+      <!-- Fallback untuk pengguna tanpa JavaScript — bab 26 -->
+      <noscript>
+        <p style="padding: 12px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; color: #92400e;">
+          JavaScript tidak aktif di browser kamu. Beberapa fitur interaktif seperti
+          toggle detail proyek dan perubahan tema tidak akan berfungsi.
+        </p>
+      </noscript>
+
+    </section>
+
+    <!-- Section lokasi dengan iframe lazy — bab 25 -->
+    <section id="lokasi" class="bagian-lokasi">
+      <h2>Lokasi</h2>
+      <p>Saya berbasis di Makassar dan terbuka untuk kolaborasi jarak jauh.</p>
+      <iframe
+        src="peta-lokasi.html"
+        loading="lazy"
+        style="width: 100%; height: 250px; border: none;"
+        title="Peta lokasi"
+      ></iframe>
+    </section>
+
+    <!-- Section kontak dengan id — bab 23 -->
+    <section id="kontak" class="bagian-kontak">
+      <h2>Hubungi Saya</h2>
+      <p>Tertarik bekerja sama? Saya terbuka untuk proyek freelance dan kolaborasi.</p>
+      <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a>
+    </section>
+
+    <!-- Tombol kembali ke atas — bab 24 -->
+    <button type="button" id="kembali-ke-atas">Kembali ke Atas</button>
 
     <footer>
-      <small>&copy; 2026 Budi Santoso.</small>
+      <small>&copy; <span id="tahun-aktif"></span> Abd. Asis.</small>
     </footer>
 
   </div>
 
-  <!-- Path relatif: script di subfolder js/ -->
-  <script defer src="js/portofolio.js"></script>
+  <!-- Inline script: mengisi tahun saat ini — bab 26 -->
+  <script>
+    document.getElementById("tahun-aktif").textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>

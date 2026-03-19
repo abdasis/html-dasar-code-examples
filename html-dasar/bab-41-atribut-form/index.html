@@ -1,0 +1,138 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 41: Atribut Form -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Atribut Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Atribut action -->
+  <h2>Contoh 1: Atribut action</h2>
+  <p class="label">Menentukan ke mana data form dikirimkan:</p>
+
+  <div class="hasil">
+    <pre>&lt;form action="/kirim-pesan" method="POST"&gt;
+  &lt;!-- elemen form --&gt;
+&lt;/form&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Jika action tidak diisi, form mengirim data ke URL halaman itu sendiri.</p>
+  </div>
+
+  <!-- Contoh 2: Atribut enctype -->
+  <h2>Contoh 2: Atribut enctype</h2>
+  <p class="label">Menentukan encoding data saat dikirim (hanya untuk POST):</p>
+
+  <div class="hasil">
+    <pre>&lt;form action="/kirim-pesan" method="POST" enctype="multipart/form-data"&gt;
+  &lt;label for="nama-pengirim"&gt;Nama Lengkap:&lt;/label&gt;
+  &lt;input type="text" id="nama-pengirim" name="nama" /&gt;
+
+  &lt;label for="lampiran"&gt;Lampiran (opsional):&lt;/label&gt;
+  &lt;input type="file" id="lampiran" name="lampiran" /&gt;
+
+  &lt;button type="submit"&gt;Kirim Pesan&lt;/button&gt;
+&lt;/form&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Form dengan upload file wajib menggunakan <code>enctype="multipart/form-data"</code>.</p>
+  </div>
+
+  <!-- Contoh 3: Atribut target -->
+  <h2>Contoh 3: Atribut target</h2>
+  <p class="label">Menentukan di mana response server ditampilkan:</p>
+
+  <div class="hasil">
+    <pre>&lt;form action="/cari" method="GET" target="_blank"&gt;
+  &lt;input type="text" name="kata" /&gt;
+  &lt;button type="submit"&gt;Cari&lt;/button&gt;
+&lt;/form&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <form action="#" method="GET" target="_blank">
+      <label for="demo-cari">Kata Kunci:</label>
+      <input type="text" id="demo-cari" name="kata" placeholder="Ketik sesuatu..." />
+      <button type="submit">Cari (buka di tab baru)</button>
+    </form>
+  </div>
+
+  <!-- Contoh 4: Atribut autocomplete -->
+  <h2>Contoh 4: Atribut autocomplete</h2>
+  <p class="label">Mengontrol apakah browser boleh menawarkan saran autofill:</p>
+
+  <div class="hasil">
+    <pre>&lt;form action="/masuk" method="POST" autocomplete="off"&gt;
+  &lt;label for="kata-sandi"&gt;Kata Sandi:&lt;/label&gt;
+  &lt;input type="password" id="kata-sandi" name="kata_sandi" /&gt;
+  &lt;button type="submit"&gt;Masuk&lt;/button&gt;
+&lt;/form&gt;</pre>
+  </div>
+
+  <!-- Contoh 5: Atribut novalidate -->
+  <h2>Contoh 5: Atribut novalidate</h2>
+  <p class="label">Menonaktifkan validasi bawaan browser saat form di-submit:</p>
+
+  <div class="hasil">
+    <pre>&lt;form action="/kirim-pesan" method="POST" novalidate&gt;
+  &lt;label for="email-pengirim"&gt;Email:&lt;/label&gt;
+  &lt;input type="email" id="email-pengirim" name="email" required /&gt;
+  &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+&lt;/form&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <p class="label">Form ini tidak memvalidasi format email (novalidate aktif):</p>
+    <form action="#" method="POST" novalidate>
+      <label for="demo-email-nv">Email:</label>
+      <input type="email" id="demo-email-nv" name="email" required placeholder="Coba isi format yang salah" />
+      <button type="submit">Kirim (tanpa validasi)</button>
+    </form>
+  </div>
+
+  <!-- Contoh 6: Atribut name pada form -->
+  <h2>Contoh 6: Atribut name pada Form</h2>
+  <p class="label">Memberi nama form agar bisa diakses via JavaScript:</p>
+
+  <div class="hasil">
+    <pre>&lt;form name="form-kontak" action="/kirim-pesan" method="POST"&gt;
+  &lt;!-- elemen form --&gt;
+&lt;/form&gt;
+
+&lt;script&gt;
+  const form = document.forms['form-kontak'];
+  console.log(form.method); // "post"
+&lt;/script&gt;</pre>
+  </div>
+
+  <!-- Contoh 7: Form kontak lengkap dengan semua atribut -->
+  <h2>Contoh 7: Form Kontak dengan Semua Atribut</h2>
+  <p class="label">Menggabungkan name, action, method, dan autocomplete:</p>
+
+  <div class="demo">
+    <form name="form-kontak" action="#" method="POST" autocomplete="on">
+      <label for="nama-pengirim">Nama Lengkap:</label>
+      <input type="text" id="nama-pengirim" name="nama" />
+
+      <label for="email-pengirim">Alamat Email:</label>
+      <input type="email" id="email-pengirim" name="email" />
+
+      <label for="subjek-pesan">Subjek:</label>
+      <input type="text" id="subjek-pesan" name="subjek" />
+
+      <label for="isi-pesan">Pesan:</label>
+      <textarea id="isi-pesan" name="pesan"></textarea>
+
+      <button type="submit">Kirim Pesan</button>
+    </form>
+  </div>
+
+</body>
+</html>

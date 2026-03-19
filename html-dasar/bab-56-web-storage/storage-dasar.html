@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Storage Dasar</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; }
+    input, button { padding: 8px 12px; font-size: 14px; }
+    input { width: 250px; }
+    #daftar { margin-top: 15px; }
+    .item-data { padding: 6px 0; border-bottom: 1px solid #e2e8f0; }
+  </style>
+</head>
+<body>
+  <h1>Simpan Data di Browser</h1>
+  <div>
+    <input type="text" id="input-kunci" placeholder="Kunci">
+    <input type="text" id="input-nilai" placeholder="Nilai">
+    <button id="tombol-simpan">Simpan</button>
+  </div>
+  <div id="daftar"></div>
+
+  <script>
+    var inputKunci = document.getElementById("input-kunci");
+    var inputNilai = document.getElementById("input-nilai");
+    var daftar = document.getElementById("daftar");
+
+    function tampilkanData() {
+      daftar.innerHTML = "<h3>Data Tersimpan:</h3>";
+      if (localStorage.length === 0) {
+        daftar.innerHTML += "<p>Belum ada data.</p>";
+        return;
+      }
+      for (var i = 0; i < localStorage.length; i++) {
+        var kunci = localStorage.key(i);
+        var nilai = localStorage.getItem(kunci);
+        var div = document.createElement("div");
+        div.className = "item-data";
+        div.textContent = kunci + ": " + nilai;
+        daftar.appendChild(div);
+      }
+    }
+
+    document.getElementById("tombol-simpan").addEventListener("click", function() {
+      var kunci = inputKunci.value.trim();
+      var nilai = inputNilai.value.trim();
+      if (kunci && nilai) {
+        localStorage.setItem(kunci, nilai);
+        inputKunci.value = "";
+        inputNilai.value = "";
+        tampilkanData();
+      }
+    });
+
+    tampilkanData();
+  </script>
+</body>
+</html>

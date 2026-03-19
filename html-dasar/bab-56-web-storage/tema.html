@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaturan Tema</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 500px;
+      margin: 40px auto;
+      padding: 20px;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    body.gelap {
+      background-color: #1e293b;
+      color: #e2e8f0;
+    }
+
+    body.terang {
+      background-color: #ffffff;
+      color: #1e293b;
+    }
+
+    .tombol-tema {
+      padding: 10px 20px;
+      border: 2px solid currentColor;
+      background: transparent;
+      color: inherit;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pengaturan Tema</h1>
+  <p>Pilih tema dan refresh halaman — pilihan kamu tetap tersimpan.</p>
+  <button class="tombol-tema" id="tombol-ganti">Ganti Tema</button>
+  <p id="info-tema"></p>
+
+  <script>
+    var body = document.body;
+    var tombol = document.getElementById("tombol-ganti");
+    var info = document.getElementById("info-tema");
+
+    function terapkanTema(tema) {
+      body.className = tema;
+      info.textContent = "Tema aktif: " + tema;
+      localStorage.setItem("tema", tema);
+    }
+
+    // Muat tema tersimpan saat halaman dibuka
+    var temaTersimpan = localStorage.getItem("tema");
+    if (temaTersimpan) {
+      terapkanTema(temaTersimpan);
+    } else {
+      terapkanTema("terang");
+    }
+
+    tombol.addEventListener("click", function() {
+      var temaBaru = body.className === "terang" ? "gelap" : "terang";
+      terapkanTema(temaBaru);
+    });
+  </script>
+</body>
+</html>

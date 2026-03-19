@@ -1,0 +1,177 @@
+/* style.css — stylesheet utama portofolio Abd. Asis */
+/* Bab 30: desain responsif dengan pendekatan mobile-first */
+
+body {
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 { color: #1e3a5f; }
+
+/* Gambar responsif: tidak pernah lebih lebar dari container — bab 30 */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Foto profil — bab 27 */
+#foto-profil {
+  border-radius: 50%;
+  border: 3px solid #e2e8f0;
+}
+
+/* header halaman — bab 29 */
+header {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* nav di dalam header — bab 29 */
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  gap: 16px;
+}
+
+nav a { color: #2563eb; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+/* main: konten utama — mobile-first, default satu kolom — bab 30 */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+/* section proyek — bab 29 */
+section { margin-bottom: 0; }
+
+/* article: kartu proyek mandiri — bab 29 */
+.kartu-proyek {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+.kartu-proyek h3 { margin: 0 0 8px; }
+.kartu-proyek p  { margin: 0 0 8px; }
+.kartu-proyek a  { color: #2563eb; text-decoration: none; }
+.kartu-proyek a:hover { text-decoration: underline; }
+
+/* Teks singkat — bab 22 */
+.teks-singkat {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Tombol di kartu proyek — bab 24 */
+.kartu-proyek button {
+  background-color: #1e3a5f;
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.kartu-proyek button:hover { background-color: #1e40af; }
+
+/* aside: sidebar keahlian — bab 29 */
+aside {
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+aside ul {
+  list-style-type: disc;
+  padding-left: 20px;
+}
+
+aside li { margin-bottom: 6px; }
+
+/* footer halaman — bab 29 */
+footer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+footer h2 { font-size: 1.1rem; }
+footer a { color: #2563eb; }
+
+/* Status ketersediaan — bab 26 */
+.status-ketersediaan {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.status-tersedia {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+a { color: #2563eb; }
+
+/* ============================================
+   Media query: layar lebar (769px ke atas)
+   Pendekatan mobile-first — bab 30
+   ============================================ */
+@media (min-width: 769px) {
+  /* Dua kolom: proyek (3/4) dan skill (1/4) berdampingan */
+  main {
+    flex-direction: row;
+  }
+
+  #proyek {
+    flex: 3;
+  }
+
+  #skill {
+    flex: 1;
+  }
+
+  /* Header h1 lebih besar di desktop */
+  header h1 {
+    font-size: 2rem;
+  }
+}
+
+/* Media query: layar sangat kecil (di bawah 480px) — bab 30 */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.25rem;
+  }
+
+  .tagline {
+    font-size: 0.875rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 8px;
+  }
+}

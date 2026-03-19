@@ -1,0 +1,141 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 40: Form HTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Form HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Struktur dasar form -->
+  <h2>Contoh 1: Struktur Dasar Form</h2>
+  <p class="label">Elemen form dengan atribut action dan method:</p>
+
+  <div class="hasil">
+    <pre>&lt;form action="/kirim-pesan" method="POST"&gt;
+  &lt;!-- elemen input di sini --&gt;
+&lt;/form&gt;</pre>
+  </div>
+
+  <!-- Contoh 2: GET vs POST -->
+  <h2>Contoh 2: Perbedaan GET dan POST</h2>
+  <p class="label">GET menambahkan data ke URL, POST mengirim di body request:</p>
+
+  <div class="hasil">
+    <pre>GET:  /cari?kata=budi+santoso&amp;kategori=portofolio
+POST: data dikirim di body request, URL tetap bersih</pre>
+  </div>
+
+  <!-- Contoh 3: Label dan Input -->
+  <h2>Contoh 3: Label dan Input</h2>
+  <p class="label">Menghubungkan label dengan input menggunakan atribut for dan id:</p>
+
+  <div class="hasil">
+    <pre>&lt;label for="nama-pengirim"&gt;Nama:&lt;/label&gt;
+&lt;input type="text" id="nama-pengirim" name="nama" /&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <form action="#" method="POST">
+      <label for="demo-nama">Nama:</label>
+      <input type="text" id="demo-nama" name="nama" />
+    </form>
+  </div>
+
+  <!-- Contoh 4: Textarea -->
+  <h2>Contoh 4: Textarea untuk Teks Panjang</h2>
+  <p class="label">Textarea mendukung banyak baris dan ukurannya bisa diubah:</p>
+
+  <div class="hasil">
+    <pre>&lt;label for="isi-pesan"&gt;Pesan:&lt;/label&gt;
+&lt;textarea id="isi-pesan" name="pesan"&gt;Tulis pesanmu di sini...&lt;/textarea&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <form action="#" method="POST">
+      <label for="demo-pesan">Pesan:</label>
+      <textarea id="demo-pesan" name="pesan">Tulis pesanmu di sini...</textarea>
+    </form>
+  </div>
+
+  <!-- Contoh 5: Tombol Submit -->
+  <h2>Contoh 5: Tombol Submit</h2>
+  <p class="label">Dua cara membuat tombol submit:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Cara 1: elemen button --&gt;
+&lt;button type="submit"&gt;Kirim Pesan&lt;/button&gt;
+
+&lt;!-- Cara 2: input type submit --&gt;
+&lt;input type="submit" value="Kirim Pesan" /&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <button type="submit">Kirim Pesan (button)</button>
+    <input type="submit" value="Kirim Pesan (input)" />
+  </div>
+
+  <!-- Contoh 6: Form kontak lengkap -->
+  <h2>Contoh 6: Form Kontak Portofolio</h2>
+  <p class="label">Gabungan semua elemen: label, input, textarea, dan tombol submit:</p>
+
+  <div class="hasil">
+    <pre>&lt;form action="/kirim-pesan" method="POST"&gt;
+  &lt;label for="nama-pengirim"&gt;Nama Lengkap:&lt;/label&gt;
+  &lt;input type="text" id="nama-pengirim" name="nama" /&gt;
+
+  &lt;label for="email-pengirim"&gt;Alamat Email:&lt;/label&gt;
+  &lt;input type="email" id="email-pengirim" name="email" /&gt;
+
+  &lt;label for="subjek-pesan"&gt;Subjek:&lt;/label&gt;
+  &lt;input type="text" id="subjek-pesan" name="subjek" /&gt;
+
+  &lt;label for="isi-pesan"&gt;Pesan:&lt;/label&gt;
+  &lt;textarea id="isi-pesan" name="pesan"&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Kirim Pesan&lt;/button&gt;
+&lt;/form&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <form action="#" method="POST">
+      <label for="nama-pengirim">Nama Lengkap:</label>
+      <input type="text" id="nama-pengirim" name="nama" />
+
+      <label for="email-pengirim">Alamat Email:</label>
+      <input type="email" id="email-pengirim" name="email" />
+
+      <label for="subjek-pesan">Subjek:</label>
+      <input type="text" id="subjek-pesan" name="subjek" />
+
+      <label for="isi-pesan">Pesan:</label>
+      <textarea id="isi-pesan" name="pesan"></textarea>
+
+      <button type="submit">Kirim Pesan</button>
+    </form>
+  </div>
+
+  <!-- Contoh 7: Bagaimana data terkirim -->
+  <h2>Contoh 7: Data yang Dikirim ke Server</h2>
+  <p class="label">Browser mengumpulkan nilai dari semua field yang memiliki atribut name:</p>
+
+  <div class="hasil">
+    <pre>nama=Siti Rahayu
+email=siti@email.com
+subjek=Proyek Website
+pesan=Halo Budi, saya ingin mendiskusikan sebuah proyek...</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Field tanpa atribut <code>name</code> tidak akan ikut terkirim.</p>
+  </div>
+
+</body>
+</html>

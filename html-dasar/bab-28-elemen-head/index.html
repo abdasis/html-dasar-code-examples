@@ -1,0 +1,189 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 28: Elemen Head -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Elemen Head</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: charset -->
+  <h2>Contoh 1: Meta Charset</h2>
+  <p class="label">Selalu baris pertama di head — memberi tahu browser encoding karakter dokumen:</p>
+
+  <div class="hasil">
+    <pre>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Abd. Asis — Pengembang Web Frontend&lt;/title&gt;
+&lt;/head&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Letakkan charset sebelum title agar karakter non-ASCII di title terbaca benar.</p>
+  </div>
+
+  <!-- Contoh 2: viewport -->
+  <h2>Contoh 2: Meta Viewport</h2>
+  <p class="label">Penting untuk tampilan di perangkat mobile:</p>
+
+  <div class="hasil">
+    <pre>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Tanpa ini, browser mobile merender halaman selebar desktop lalu mengecilkan tampilan.</p>
+  </div>
+
+  <!-- Contoh 3: description -->
+  <h2>Contoh 3: Meta Description</h2>
+  <p class="label">Deskripsi yang muncul di bawah judul di hasil mesin pencari:</p>
+
+  <div class="hasil">
+    <pre>&lt;meta name="description" content="Portofolio Abd. Asis, pengembang web frontend yang fokus pada antarmuka yang cepat, responsif, dan aksesibel."&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Panjang ideal: 150-160 karakter.</p>
+  </div>
+
+  <!-- Contoh 4: robots -->
+  <h2>Contoh 4: Meta Robots</h2>
+  <p class="label">Instruksi untuk crawler mesin pencari:</p>
+
+  <div class="hasil">
+    <pre>&lt;meta name="robots" content="index, follow"&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">index = izinkan masuk indeks. follow = izinkan crawler ikuti tautan. Keduanya default.</p>
+  </div>
+
+  <!-- Contoh 5: Open Graph -->
+  <h2>Contoh 5: Open Graph</h2>
+  <p class="label">Mengontrol preview saat URL dibagikan di media sosial:</p>
+
+  <div class="hasil">
+    <pre>&lt;meta property="og:title" content="Abd. Asis — Pengembang Web Frontend"&gt;
+&lt;meta property="og:description" content="Portofolio Abd. Asis, pengembang web frontend yang fokus pada antarmuka yang cepat, responsif, dan aksesibel."&gt;
+&lt;meta property="og:image" content="https://portofolio.abdasis.dev/gambar/og-preview.jpg"&gt;
+&lt;meta property="og:url" content="https://portofolio.abdasis.dev"&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Open Graph menggunakan atribut property, bukan name. og:image harus URL absolut.</p>
+  </div>
+
+  <!-- Contoh 6: link stylesheet -->
+  <h2>Contoh 6: Link Stylesheet</h2>
+  <p class="label">Menghubungkan file CSS eksternal:</p>
+
+  <div class="hasil">
+    <pre>&lt;link rel="stylesheet" href="css/style.css"&gt;</pre>
+  </div>
+
+  <!-- Contoh 7: favicon -->
+  <h2>Contoh 7: Favicon</h2>
+  <p class="label">Ikon kecil di tab browser:</p>
+
+  <div class="hasil">
+    <pre>&lt;link rel="icon" href="gambar/logo.png" type="image/png"&gt;</pre>
+  </div>
+
+  <!-- Contoh 8: Google Fonts dengan preconnect -->
+  <h2>Contoh 8: Font dari Google Fonts</h2>
+  <p class="label">Preconnect mempercepat waktu muat font:</p>
+
+  <div class="hasil">
+    <pre>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+&lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap"&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">preconnect membuka koneksi ke server lebih awal sebelum resource benar-benar dibutuhkan.</p>
+  </div>
+
+  <!-- Contoh 9: canonical -->
+  <h2>Contoh 9: Canonical URL</h2>
+  <p class="label">Mencegah masalah konten duplikat di mesin pencari:</p>
+
+  <div class="hasil">
+    <pre>&lt;link rel="canonical" href="https://portofolio.abdasis.dev"&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Memberi tahu mesin pencari URL mana yang "resmi" untuk konten ini.</p>
+  </div>
+
+  <!-- Contoh 10: style internal -->
+  <h2>Contoh 10: Style Internal</h2>
+  <p class="label">CSS langsung di dalam dokumen tanpa file eksternal:</p>
+
+  <div class="hasil">
+    <pre>&lt;style&gt;
+  body {
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+&lt;/style&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Cocok untuk override kecil. Untuk proyek multi-halaman, gunakan file CSS eksternal.</p>
+  </div>
+
+  <!-- Contoh 11: script di head -->
+  <h2>Contoh 11: Script di Head</h2>
+  <p class="label">Script tanpa defer berjalan segera, script dengan defer ditunda sampai HTML selesai:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- berjalan segera, sebelum konten dimuat --&gt;
+&lt;script src="js/deteksi-tema.js"&gt;&lt;/script&gt;
+
+&lt;!-- ditunda sampai HTML selesai diparse --&gt;
+&lt;script defer src="js/portofolio.js"&gt;&lt;/script&gt;</pre>
+  </div>
+
+  <!-- Contoh 12: noscript di head -->
+  <h2>Contoh 12: Noscript</h2>
+  <p class="label">Konten alternatif saat JavaScript dinonaktifkan:</p>
+
+  <noscript>
+    <p style="padding: 12px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; color: #92400e;">
+      JavaScript tidak aktif. Aktifkan JavaScript untuk melihat fitur interaktif.
+    </p>
+  </noscript>
+
+  <p>Jika kamu melihat teks ini tanpa pesan peringatan di atas, JavaScript aktif di browser kamu.</p>
+
+  <!-- Contoh 13: head lengkap -->
+  <h2>Contoh 13: Head yang Lengkap</h2>
+  <p class="label">Urutan yang direkomendasikan untuk elemen di dalam head:</p>
+
+  <div class="hasil">
+    <pre>&lt;head&gt;
+  &lt;!-- 1. Encoding dan viewport — paling awal --&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+
+  &lt;!-- 2. Judul halaman --&gt;
+  &lt;title&gt;Abd. Asis — Pengembang Web Frontend&lt;/title&gt;
+
+  &lt;!-- 3. SEO metadata --&gt;
+  &lt;meta name="description" content="Portofolio Abd. Asis..."&gt;
+  &lt;meta name="robots" content="index, follow"&gt;
+
+  &lt;!-- 4. Open Graph --&gt;
+  &lt;meta property="og:title" content="Abd. Asis — Pengembang Web Frontend"&gt;
+  &lt;meta property="og:description" content="Portofolio Abd. Asis..."&gt;
+  &lt;meta property="og:image" content="https://portofolio.abdasis.dev/gambar/og-preview.jpg"&gt;
+  &lt;meta property="og:url" content="https://portofolio.abdasis.dev"&gt;
+
+  &lt;!-- 5. Canonical --&gt;
+  &lt;link rel="canonical" href="https://portofolio.abdasis.dev"&gt;
+
+  &lt;!-- 6. Favicon --&gt;
+  &lt;link rel="icon" href="gambar/logo.png" type="image/png"&gt;
+
+  &lt;!-- 7. Font --&gt;
+  &lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;
+  &lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;
+  &lt;link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap"&gt;
+
+  &lt;!-- 8. Stylesheet lokal --&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+
+  &lt;!-- 9. JavaScript --&gt;
+  &lt;script src="js/deteksi-tema.js"&gt;&lt;/script&gt;
+  &lt;script defer src="js/portofolio.js"&gt;&lt;/script&gt;
+&lt;/head&gt;</pre>
+  </div>
+
+</body>
+</html>

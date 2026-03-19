@@ -1,0 +1,200 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 33: Panduan Gaya -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Panduan Gaya</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Selalu Mulai dengan DOCTYPE -->
+  <h2>Contoh 1: Selalu Mulai dengan DOCTYPE</h2>
+  <p class="label">Deklarasi DOCTYPE harus ada di baris pertama setiap file HTML:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Abd. Asis — Pengembang Web Frontend&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- konten halaman --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <!-- Contoh 2: Huruf Kecil untuk Nama dan Atribut -->
+  <h2>Contoh 2: Huruf Kecil untuk Nama dan Atribut</h2>
+  <p class="label">Konvensi: selalu gunakan huruf kecil untuk nama elemen dan atribut.</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Buruk --&gt;
+&lt;DIV CLASS="kartu-proyek"&gt;
+  &lt;H3&gt;Aplikasi Manajemen Tugas&lt;/H3&gt;
+&lt;/DIV&gt;
+
+&lt;!-- Baik --&gt;
+&lt;div class="kartu-proyek"&gt;
+  &lt;h3&gt;Aplikasi Manajemen Tugas&lt;/h3&gt;
+&lt;/div&gt;</pre>
+  </div>
+
+  <!-- Contoh 3: Nilai Atribut Selalu Dikutip -->
+  <h2>Contoh 3: Nilai Atribut Selalu Dikutip</h2>
+  <p class="label">Selalu gunakan tanda kutip ganda untuk nilai atribut:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Rentan error --&gt;
+&lt;img src=foto proyek.jpg alt=Screenshot aplikasi&gt;
+
+&lt;!-- Aman dan konsisten --&gt;
+&lt;img src="foto-proyek.jpg" alt="Screenshot aplikasi manajemen tugas"&gt;</pre>
+  </div>
+
+  <!-- Contoh 4: Indentasi dan Struktur Hierarki -->
+  <h2>Contoh 4: Indentasi dan Struktur Hierarki</h2>
+  <p class="label">Indentasi dua spasi memperlihatkan hierarki dokumen secara visual:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;main&gt;
+  &lt;section id="proyek"&gt;
+    &lt;h2&gt;Proyek Terbaru&lt;/h2&gt;
+
+    &lt;article class="kartu-proyek"&gt;
+      &lt;h3&gt;Dashboard Cuaca&lt;/h3&gt;
+      &lt;p&gt;Dibangun menggunakan Fetch API.&lt;/p&gt;
+      &lt;figure&gt;
+        &lt;img src="img/screenshot-weather.jpg" alt="Dashboard cuaca"&gt;
+        &lt;figcaption&gt;Tampilan real-time dari OpenWeatherMap API.&lt;/figcaption&gt;
+      &lt;/figure&gt;
+    &lt;/article&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</pre>
+  </div>
+
+  <!-- Contoh 5: Tutup Semua Elemen -->
+  <h2>Contoh 5: Tutup Semua Elemen</h2>
+  <p class="label">Selalu tutup elemen untuk kejelasan, meskipun HTML5 memperbolehkan beberapa tidak ditutup:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Diperbolehkan tapi tidak disarankan --&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML &amp; CSS
+  &lt;li&gt;JavaScript
+  &lt;li&gt;React
+&lt;/ul&gt;
+
+&lt;!-- Lebih jelas dan konsisten --&gt;
+&lt;ul&gt;
+  &lt;li&gt;HTML &amp; CSS&lt;/li&gt;
+  &lt;li&gt;JavaScript&lt;/li&gt;
+  &lt;li&gt;React&lt;/li&gt;
+&lt;/ul&gt;</pre>
+  </div>
+
+  <!-- Contoh 6: Atribut alt, width, dan height pada Gambar -->
+  <h2>Contoh 6: Atribut alt, width, dan height pada Gambar</h2>
+  <p class="label">Setiap img harus punya alt, dan sebaiknya juga width dan height:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;!-- Buruk: tanpa alt --&gt;
+&lt;img src="img/screenshot-task-app.jpg"&gt;
+
+&lt;!-- Baik: dengan alt deskriptif --&gt;
+&lt;img
+  src="img/screenshot-task-app.jpg"
+  alt="Antarmuka aplikasi manajemen tugas dengan daftar tugas aktif"
+  width="800"
+  height="450"
+&gt;</pre>
+  </div>
+
+  <!-- Contoh 7: Nama File dengan Huruf Kecil -->
+  <h2>Contoh 7: Nama File dengan Huruf Kecil</h2>
+  <p class="label">Gunakan huruf kecil dan tanda hubung untuk nama file:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Bermasalah di server Linux (case-sensitive) --&gt;
+&lt;link rel="stylesheet" href="css/Style.css"&gt;
+&lt;img src="img/Screenshot-Task-App.JPG" alt="..."&gt;
+
+&lt;!-- Aman di semua server --&gt;
+&lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;img src="img/screenshot-task-app.jpg" alt="..."&gt;</pre>
+  </div>
+
+  <!-- Contoh 8: Elemen title Wajib Ada -->
+  <h2>Contoh 8: Elemen title Wajib Ada</h2>
+  <p class="label">Title muncul di tab browser, hasil pencarian Google, dan bookmark:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html --&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Abd. Asis — Pengembang Web Frontend&lt;/title&gt;
+&lt;/head&gt;</pre>
+  </div>
+
+  <!-- Contoh 9: Atribut lang pada html -->
+  <h2>Contoh 9: Atribut lang pada html</h2>
+  <p class="label">Memberitahu browser dan screen reader bahasa konten halaman:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Untuk halaman berbahasa Indonesia --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+
+&lt;!-- Untuk halaman berbahasa Inggris --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;</pre>
+  </div>
+
+  <!-- Contoh 10: Ringkasan Konvensi — Template Lengkap -->
+  <h2>Contoh 10: Ringkasan Konvensi — Template Lengkap</h2>
+  <p class="label">Template dasar yang mengaplikasikan semua konvensi bab ini:</p>
+
+  <div class="hasil">
+    <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;title&gt;Judul Halaman yang Deskriptif&lt;/title&gt;
+  &lt;link rel="stylesheet" href="css/style.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+  &lt;header&gt;
+    &lt;!-- navigasi dan identitas situs --&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;!-- konten utama halaman --&gt;
+  &lt;/main&gt;
+
+  &lt;footer&gt;
+    &lt;!-- informasi penutup --&gt;
+  &lt;/footer&gt;
+
+  &lt;script src="js/portofolio.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+</body>
+</html>

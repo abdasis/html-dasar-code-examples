@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tanpa Worker</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; }
+    button { padding: 10px 20px; margin: 5px; }
+    .animasi {
+      width: 50px;
+      height: 50px;
+      background-color: #3b82f6;
+      border-radius: 50%;
+      animation: gerak 1s infinite alternate;
+      margin: 15px 0;
+    }
+    @keyframes gerak {
+      from { transform: translateX(0); }
+      to { transform: translateX(200px); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Tanpa Web Worker</h1>
+  <div class="animasi"></div>
+  <button id="tombol-hitung">Hitung Bilangan Prima (berat)</button>
+  <p id="hasil"></p>
+
+  <script>
+    document.getElementById("tombol-hitung").addEventListener("click", function() {
+      document.getElementById("hasil").textContent = "Menghitung...";
+
+      // Fungsi berat: cari bilangan prima ke-N
+      var jumlah = 0;
+      var angka = 2;
+      var target = 50000;
+
+      while (jumlah < target) {
+        var prima = true;
+        for (var i = 2; i <= Math.sqrt(angka); i++) {
+          if (angka % i === 0) {
+            prima = false;
+            break;
+          }
+        }
+        if (prima) jumlah++;
+        if (jumlah < target) angka++;
+      }
+
+      document.getElementById("hasil").textContent =
+        "Bilangan prima ke-" + target + " adalah " + angka;
+    });
+  </script>
+</body>
+</html>

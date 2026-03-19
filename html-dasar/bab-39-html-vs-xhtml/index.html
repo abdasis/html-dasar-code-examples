@@ -1,0 +1,170 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 39: HTML vs XHTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — HTML vs XHTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; }
+    td { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+    tr:nth-child(even) { background-color: #f1f5f9; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Content-Type HTML vs XHTML -->
+  <h2>Contoh 1: Perbedaan Content-Type</h2>
+  <p class="label">Perbedaan paling fundamental antara HTML dan XHTML:</p>
+
+  <div class="hasil">
+    <pre>HTML biasa:
+  Content-Type: text/html
+  Parser: HTML parser (toleran kesalahan)
+
+XHTML sejati:
+  Content-Type: application/xhtml+xml
+  Parser: XML parser (gagal saat ada error)</pre>
+  </div>
+
+  <!-- Contoh 2: Semua Elemen Harus Ditutup -->
+  <h2>Contoh 2: Semua Elemen Harus Ditutup</h2>
+  <p class="label">Dalam XHTML, setiap elemen wajib ditutup — termasuk void elements:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- HTML5: keduanya valid --&gt;
+&lt;br&gt;
+&lt;img src="foto.jpg" alt="Foto Abd. Asis"&gt;
+
+&lt;!-- XHTML: wajib self-closing untuk void elements --&gt;
+&lt;br /&gt;
+&lt;img src="foto.jpg" alt="Foto Abd. Asis" /&gt;</pre>
+  </div>
+
+  <!-- Contoh 3: Tag dan Atribut Huruf Kecil -->
+  <h2>Contoh 3: Tag dan Atribut Huruf Kecil</h2>
+  <p class="label">XHTML mengharuskan semua tag dan atribut huruf kecil:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- HTML5: valid meskipun tidak disarankan --&gt;
+&lt;P&gt;Halo dunia&lt;/P&gt;
+
+&lt;!-- XHTML: wajib huruf kecil --&gt;
+&lt;p&gt;Halo dunia&lt;/p&gt;</pre>
+  </div>
+
+  <!-- Contoh 4: Nilai Atribut Harus Diapit Tanda Kutip -->
+  <h2>Contoh 4: Nilai Atribut Harus Diapit Tanda Kutip</h2>
+  <p class="label">Tanda kutip wajib di XHTML:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- HTML5: ini valid --&gt;
+&lt;input type=text name=nama&gt;
+
+&lt;!-- XHTML: tanda kutip wajib --&gt;
+&lt;input type="text" name="nama" /&gt;</pre>
+  </div>
+
+  <!-- Contoh 5: Atribut Boolean -->
+  <h2>Contoh 5: Atribut Boolean Harus Ditulis Eksplisit</h2>
+  <p class="label">Di XHTML, atribut boolean harus ditulis dengan nilai yang sama dengan namanya:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- HTML5: valid --&gt;
+&lt;input type="checkbox" checked&gt;
+
+&lt;!-- XHTML: nilai atribut harus eksplisit --&gt;
+&lt;input type="checkbox" checked="checked" /&gt;</pre>
+  </div>
+
+  <!-- Contoh 6: Nesting yang Benar -->
+  <h2>Contoh 6: Elemen Tidak Boleh Saling Bertabrakan</h2>
+  <p class="label">Urutan penutupan elemen harus tepat di XHTML:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- HTML5: browser mengoreksi sendiri --&gt;
+&lt;b&gt;&lt;i&gt;teks tebal miring&lt;/b&gt;&lt;/i&gt;
+
+&lt;!-- XHTML: urutan penutupan harus tepat --&gt;
+&lt;b&gt;&lt;i&gt;teks tebal miring&lt;/i&gt;&lt;/b&gt;</pre>
+  </div>
+
+  <!-- Contoh 7: Struktur Dokumen XHTML -->
+  <h2>Contoh 7: Struktur Dokumen XHTML</h2>
+  <p class="label">Dokumen XHTML memiliki deklarasi XML dan atribut xmlns:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html versi XHTML --&gt;
+&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"&gt;
+&lt;html xmlns="http://www.w3.org/1999/xhtml" xml:lang="id" lang="id"&gt;
+  &lt;head&gt;
+    &lt;meta http-equiv="Content-Type" content="application/xhtml+xml; charset=UTF-8" /&gt;
+    &lt;title&gt;Portofolio Abd. Asis&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Selamat datang&lt;/h1&gt;
+    &lt;p&gt;Ini adalah halaman portofolio saya.&lt;/p&gt;
+    &lt;img src="foto.jpg" alt="Foto profil Abd. Asis" /&gt;
+    &lt;br /&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <!-- Contoh 8: Struktur Dokumen HTML5 -->
+  <h2>Contoh 8: Struktur Dokumen HTML5 (Perbandingan)</h2>
+  <p class="label">HTML5 yang jauh lebih ringkas:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- portofolio.html versi HTML5 --&gt;
+&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8" /&gt;
+    &lt;title&gt;Portofolio Abd. Asis&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Selamat datang&lt;/h1&gt;
+    &lt;p&gt;Ini adalah halaman portofolio saya.&lt;/p&gt;
+    &lt;img src="foto.jpg" alt="Foto profil Abd. Asis" /&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+  </div>
+
+  <!-- Contoh 9: Perbandingan Ringkas — Tabel -->
+  <h2>Contoh 9: Perbandingan Ringkas</h2>
+  <p class="label">Perbedaan utama antara HTML5 dan XHTML:</p>
+
+  <div class="demo">
+    <table>
+      <thead>
+        <tr>
+          <th>Aspek</th>
+          <th>HTML5</th>
+          <th>XHTML</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Tag penutup</td><td>Opsional untuk void elements</td><td>Wajib (self-closing)</td></tr>
+        <tr><td>Huruf besar/kecil</td><td>Tidak sensitif</td><td>Wajib huruf kecil</td></tr>
+        <tr><td>Tanda kutip atribut</td><td>Opsional</td><td>Wajib</td></tr>
+        <tr><td>Atribut boolean</td><td><code>checked</code> saja</td><td><code>checked="checked"</code></td></tr>
+        <tr><td>Content-Type</td><td><code>text/html</code></td><td><code>application/xhtml+xml</code></td></tr>
+        <tr><td>Error handling</td><td>Toleran, browser koreksi sendiri</td><td>Gagal total jika ada error</td></tr>
+        <tr><td>DOCTYPE</td><td><code>&lt;!DOCTYPE html&gt;</code></td><td>DOCTYPE panjang dengan DTD URL</td></tr>
+        <tr><td>Namespace xmlns</td><td>Tidak diperlukan</td><td>Wajib di elemen <code>&lt;html&gt;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

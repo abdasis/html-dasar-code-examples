@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error Worker</title>
+  <style>
+    body { font-family: sans-serif; max-width: 500px; margin: 20px auto; }
+    button { padding: 10px 20px; }
+    #output { margin-top: 15px; padding: 12px; border-radius: 8px; }
+    .error { background-color: #fef2f2; color: #dc2626; }
+    .sukses { background-color: #f0fdf4; color: #16a34a; }
+  </style>
+</head>
+<body>
+  <h1>Error Handling Worker</h1>
+  <button id="mulai">Mulai Worker</button>
+  <div id="output"></div>
+
+  <script>
+    var output = document.getElementById("output");
+
+    document.getElementById("mulai").addEventListener("click", function() {
+      var worker = new Worker("worker-error.js");
+
+      worker.addEventListener("message", function(e) {
+        output.className = "sukses";
+        output.textContent = "Hasil: " + e.data;
+      });
+
+      worker.addEventListener("error", function(e) {
+        output.className = "error";
+        output.textContent = "Error di worker: " + e.message +
+          " (baris " + e.lineno + " di " + e.filename + ")";
+      });
+
+      worker.postMessage("mulai");
+    });
+  </script>
+</body>
+</html>

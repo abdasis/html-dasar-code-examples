@@ -1,0 +1,185 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 42: Elemen Form -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Elemen Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    .demo { padding: 16px; background-color: #fff; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: Label — dua cara menghubungkan -->
+  <h2>Contoh 1: Dua Cara Menghubungkan Label</h2>
+  <p class="label">Cara 1: atribut for/id. Cara 2: membungkus input di dalam label:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- Cara 1: atribut for dan id --&gt;
+&lt;label for="nama-pengirim"&gt;Nama Lengkap:&lt;/label&gt;
+&lt;input type="text" id="nama-pengirim" name="nama" /&gt;
+
+&lt;!-- Cara 2: label membungkus input --&gt;
+&lt;label&gt;
+  Nama Lengkap:
+  &lt;input type="text" name="nama" /&gt;
+&lt;/label&gt;</pre>
+  </div>
+
+  <div class="demo">
+    <label for="demo-nama-1">Cara 1 (for/id):</label>
+    <input type="text" id="demo-nama-1" name="nama1" placeholder="Klik label untuk fokus" />
+
+    <br><br>
+
+    <label>
+      Cara 2 (membungkus):
+      <input type="text" name="nama2" placeholder="Klik label untuk fokus" />
+    </label>
+  </div>
+
+  <!-- Contoh 2: Select -->
+  <h2>Contoh 2: Elemen select (Dropdown)</h2>
+  <p class="label">Memungkinkan pengguna memilih satu opsi dari daftar:</p>
+
+  <div class="demo">
+    <label for="demo-topik">Topik Pesan:</label>
+    <select id="demo-topik" name="topik">
+      <option value="">-- Pilih Topik --</option>
+      <option value="kolaborasi">Kolaborasi Proyek</option>
+      <option value="freelance">Pekerjaan Freelance</option>
+      <option value="mentoring">Sesi Mentoring</option>
+      <option value="lainnya">Lainnya</option>
+    </select>
+  </div>
+
+  <!-- Contoh 3: Optgroup -->
+  <h2>Contoh 3: Pengelompokan Opsi dengan optgroup</h2>
+  <p class="label">Mengelompokkan opsi dropdown ke dalam kategori:</p>
+
+  <div class="demo">
+    <label for="demo-layanan">Jenis Layanan:</label>
+    <select id="demo-layanan" name="layanan">
+      <option value="">-- Pilih Layanan --</option>
+      <optgroup label="Pengembangan Web">
+        <option value="web-frontend">Frontend Development</option>
+        <option value="web-backend">Backend Development</option>
+        <option value="web-fullstack">Fullstack Development</option>
+      </optgroup>
+      <optgroup label="Desain">
+        <option value="desain-ui">UI Design</option>
+        <option value="desain-branding">Brand Identity</option>
+      </optgroup>
+    </select>
+  </div>
+
+  <!-- Contoh 4: Select multiple -->
+  <h2>Contoh 4: Select dengan Pilihan Ganda</h2>
+  <p class="label">Atribut multiple mengubah dropdown menjadi list box (tahan Ctrl untuk memilih beberapa):</p>
+
+  <div class="demo">
+    <label for="demo-keahlian">Keahlian:</label>
+    <select id="demo-keahlian" name="keahlian" multiple size="4">
+      <option value="html">HTML</option>
+      <option value="css">CSS</option>
+      <option value="javascript">JavaScript</option>
+      <option value="python">Python</option>
+    </select>
+  </div>
+
+  <!-- Contoh 5: Textarea -->
+  <h2>Contoh 5: Textarea dengan rows dan cols</h2>
+  <p class="label">Area teks multi-baris untuk pesan atau deskripsi panjang:</p>
+
+  <div class="demo">
+    <label for="demo-pesan">Pesan:</label>
+    <textarea id="demo-pesan" name="pesan" rows="6" cols="50" placeholder="Tuliskan pesan kamu di sini..."></textarea>
+  </div>
+
+  <!-- Contoh 6: Fieldset dan Legend -->
+  <h2>Contoh 6: Fieldset dan Legend</h2>
+  <p class="label">Mengelompokkan field yang berkaitan secara logis:</p>
+
+  <div class="demo">
+    <form action="#" method="POST">
+      <fieldset>
+        <legend>Informasi Pengirim</legend>
+        <label for="demo-nama-fs">Nama Lengkap:</label>
+        <input type="text" id="demo-nama-fs" name="nama" />
+        <label for="demo-email-fs">Alamat Email:</label>
+        <input type="email" id="demo-email-fs" name="email" />
+      </fieldset>
+
+      <fieldset>
+        <legend>Detail Pesan</legend>
+        <label for="demo-topik-fs">Topik:</label>
+        <select id="demo-topik-fs" name="topik">
+          <option value="">-- Pilih Topik --</option>
+          <option value="kolaborasi">Kolaborasi Proyek</option>
+          <option value="freelance">Pekerjaan Freelance</option>
+        </select>
+        <label for="demo-pesan-fs">Pesan:</label>
+        <textarea id="demo-pesan-fs" name="pesan" rows="4"></textarea>
+      </fieldset>
+
+      <button type="submit">Kirim Pesan</button>
+    </form>
+  </div>
+
+  <!-- Contoh 7: Fieldset disabled -->
+  <h2>Contoh 7: Fieldset disabled</h2>
+  <p class="label">Menonaktifkan semua elemen di dalam fieldset sekaligus:</p>
+
+  <div class="demo">
+    <fieldset disabled>
+      <legend>Fitur Premium (Segera Hadir)</legend>
+      <label for="demo-fitur-a">Fitur A:</label>
+      <input type="text" id="demo-fitur-a" name="fitur_a" placeholder="Belum tersedia" />
+      <label for="demo-fitur-b">Fitur B:</label>
+      <input type="text" id="demo-fitur-b" name="fitur_b" placeholder="Belum tersedia" />
+    </fieldset>
+  </div>
+
+  <!-- Contoh 8: Datalist -->
+  <h2>Contoh 8: Elemen datalist (Saran Otomatis)</h2>
+  <p class="label">Saran muncul saat mengetik, tapi pengguna tetap bisa mengetik bebas:</p>
+
+  <div class="demo">
+    <label for="demo-kota">Kota Asal:</label>
+    <input type="text" id="demo-kota" name="kota" list="daftar-kota" placeholder="Ketik nama kota..." />
+
+    <datalist id="daftar-kota">
+      <option value="Jakarta"></option>
+      <option value="Surabaya"></option>
+      <option value="Bandung"></option>
+      <option value="Medan"></option>
+      <option value="Makassar"></option>
+      <option value="Yogyakarta"></option>
+    </datalist>
+  </div>
+
+  <!-- Contoh 9: Output -->
+  <h2>Contoh 9: Elemen output (Hasil Kalkulasi)</h2>
+  <p class="label">Menampilkan hasil kalkulasi form secara real-time:</p>
+
+  <div class="demo">
+    <form oninput="hasil.value = parseInt(jam.value) * parseInt(tarif.value)">
+      <label for="demo-jam">Estimasi Jam Kerja:</label>
+      <input type="number" id="demo-jam" name="jam" value="0" min="0" />
+
+      <label for="demo-tarif">Tarif per Jam (Rp):</label>
+      <input type="number" id="demo-tarif" name="tarif" value="0" min="0" />
+
+      <p>Total Estimasi: <output name="hasil" for="demo-jam demo-tarif">0</output></p>
+    </form>
+  </div>
+
+</body>
+</html>

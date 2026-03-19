@@ -1,34 +1,42 @@
-// portofolio.js — script utama halaman portofolio Budi Santoso
+// portofolio.js — script utama halaman portofolio
 // Menggunakan defer: dieksekusi setelah seluruh HTML selesai diparse
 
-var daftarProyek = [
-  {
-    judul: 'Sistem Manajemen Tugas',
-    deskripsi: 'Aplikasi web untuk mengelola tugas harian dengan localStorage.',
-    url: 'https://github.com/budisantoso/task-app'
-  },
-  {
-    judul: 'Dashboard Cuaca',
-    deskripsi: 'Dashboard cuaca real-time menggunakan Fetch API.',
-    url: 'https://github.com/budisantoso/weather-dashboard'
-  },
-  {
-    judul: 'Kalkulator Anggaran',
-    deskripsi: 'Alat bantu perencanaan keuangan pribadi dengan ekspor CSV.',
-    url: 'https://github.com/budisantoso/budget-calc'
-  }
-];
+// 1. Mengubah teks elemen — bab 26
+document.getElementById("judul-halaman").innerHTML = "Portofolio <em>Abd. Asis</em>";
 
-var kontainer = document.getElementById('daftar-proyek');
-if (kontainer) {
-  kontainer.innerHTML = '';
-  daftarProyek.forEach(function (proyek) {
-    var kartu = document.createElement('div');
-    kartu.className = 'kartu-proyek';
-    kartu.innerHTML =
-      '<h3>' + proyek.judul + '</h3>' +
-      '<p>' + proyek.deskripsi + '</p>' +
-      '<a href="' + proyek.url + '" target="_blank">Lihat di GitHub</a>';
-    kontainer.appendChild(kartu);
+// 2. Mengubah gaya elemen — bab 26
+var statusEl = document.getElementById("status-ketersediaan");
+statusEl.textContent = "Tersedia untuk proyek baru";
+statusEl.className = "status-ketersediaan status-tersedia";
+
+// 3. Mengubah atribut elemen — bab 26
+document.getElementById("foto-profil").src = "gambar/foto-profil.jpg";
+
+// 4. Toggle detail kartu proyek — bab 24
+function buatToggle(idTombol, idKartu) {
+  var tombol = document.getElementById(idTombol);
+  if (!tombol) return;
+  var detail = document.querySelector("#" + idKartu + " .detail");
+  var ringkasan = document.querySelector("#" + idKartu + " .teks-singkat");
+
+  tombol.addEventListener("click", function() {
+    if (detail.style.display === "none") {
+      detail.style.display = "block";
+      ringkasan.style.display = "none";
+      tombol.textContent = "Sembunyikan";
+    } else {
+      detail.style.display = "none";
+      ringkasan.style.display = "block";
+      tombol.textContent = "Lihat Selengkapnya";
+    }
   });
 }
+
+buatToggle("tombol-detail-portofolio", "kartu-portofolio");
+buatToggle("tombol-detail-dashboard", "kartu-dashboard");
+buatToggle("tombol-detail-elearning", "kartu-elearning");
+
+// 5. Tombol kembali ke atas — bab 24
+document.getElementById("kembali-ke-atas").addEventListener("click", function() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});

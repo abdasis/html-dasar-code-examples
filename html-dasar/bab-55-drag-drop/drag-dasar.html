@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drag Dasar</title>
+  <style>
+    .kotak {
+      width: 100px;
+      height: 100px;
+      background-color: #3b82f6;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      border-radius: 8px;
+      font-family: sans-serif;
+    }
+
+    .area-drop {
+      width: 300px;
+      height: 200px;
+      border: 2px dashed #94a3b8;
+      border-radius: 8px;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: sans-serif;
+      color: #94a3b8;
+    }
+
+    .area-drop.aktif {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+  </style>
+</head>
+<body>
+  <h1>Drag and Drop Dasar</h1>
+  <div class="kotak" draggable="true" id="kotak-biru">Seret saya</div>
+  <div class="area-drop" id="area-tujuan">Jatuhkan di sini</div>
+
+  <script>
+    var kotak = document.getElementById("kotak-biru");
+    var areaTujuan = document.getElementById("area-tujuan");
+
+    kotak.addEventListener("dragstart", function(e) {
+      e.dataTransfer.setData("text/plain", e.target.id);
+    });
+
+    areaTujuan.addEventListener("dragover", function(e) {
+      e.preventDefault();
+      areaTujuan.classList.add("aktif");
+    });
+
+    areaTujuan.addEventListener("dragleave", function() {
+      areaTujuan.classList.remove("aktif");
+    });
+
+    areaTujuan.addEventListener("drop", function(e) {
+      e.preventDefault();
+      areaTujuan.classList.remove("aktif");
+      var idElemen = e.dataTransfer.getData("text/plain");
+      var elemen = document.getElementById(idElemen);
+      areaTujuan.textContent = "";
+      areaTujuan.appendChild(elemen);
+    });
+  </script>
+</body>
+</html>

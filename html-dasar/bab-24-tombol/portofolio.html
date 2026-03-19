@@ -1,3 +1,4 @@
+<!-- Dikembangkan dari portofolio.html Bab 23 — menambahkan tombol di kartu proyek dan tombol kembali ke atas -->
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -10,93 +11,242 @@
       background-color: #f8fafc;
       color: #1e293b;
       margin: 0;
-      padding: 0;
-    }
-
-    nav {
-      background-color: #1e3a5f;
-      padding: 12px 24px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    nav a {
-      color: #bfdbfe;
-      text-decoration: none;
-      margin-right: 20px;
-      font-weight: bold;
-    }
-
-    nav a:hover { color: #ffffff; }
-
-    .kontainer {
-      max-width: 900px;
-      margin: 0 auto;
       padding: 20px;
     }
 
-    h1, h2, h3 { color: #1e3a5f; }
-    section { scroll-margin-top: 60px; margin-bottom: 60px; }
+    /* Kontainer utama: terpusat dengan max-width — bab 21 */
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
 
+    h1, h2, h3 { color: #1e3a5f; }
+
+    /* Navigasi anchor link — bab 23 */
+    nav { margin-bottom: 24px; }
+    nav a { color: #2563eb; margin-right: 16px; }
+
+    /* tabel ringkasan dari bab 18 */
+    table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+    thead th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; border-bottom: none; }
+    td, tbody th { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+    tbody tr:nth-child(even) { background-color: #f1f5f9; }
+    tbody tr:hover { background-color: #dbeafe; }
+    caption { caption-side: top; padding: 6px 0; font-weight: bold; color: #555; text-align: left; }
+
+    /* ul daftar proyek dari bab 19 */
+    ul.daftar-proyek { list-style-type: disc; padding-left: 20px; }
+    ul.daftar-proyek li { margin-bottom: 10px; line-height: 1.6; }
+
+    /* kartu proyek dengan div — bab 20 */
     .kartu-proyek {
       border: 1px solid #e2e8f0;
       border-radius: 8px;
       padding: 16px;
       margin-bottom: 12px;
-      background-color: #ffffff;
     }
 
     .kartu-proyek h3 { margin: 0 0 8px; }
     .kartu-proyek p  { margin: 0 0 8px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; }
+    .kartu-proyek a:hover { text-decoration: underline; }
 
-    footer { padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; margin-top: 40px; }
+    /* Kartu unggulan: variasi dengan class kedua — bab 22 */
+    .kartu-unggulan {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+
+    /* Section proyek — bab 21 */
+    .bagian-proyek {
+      margin-bottom: 40px;
+    }
+
+    /* Section utama dengan padding vertikal — bab 22 */
+    .bagian-utama {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    /* Teks singkat: batasi dua baris — bab 22 */
+    .teks-singkat {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Tombol di kartu proyek — bab 24 */
+    .kartu-proyek button {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .kartu-proyek button:hover { background-color: #1e40af; }
+
+    /* Section kontak — bab 21 */
+    .bagian-kontak {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .bagian-kontak h2 { margin-top: 0; }
+    .bagian-kontak a  { color: #2563eb; }
+
+    /* Tombol kembali ke atas — bab 24 */
+    #kembali-ke-atas {
+      display: block;
+      margin: 0 auto 40px;
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #kembali-ke-atas:hover { background-color: #1e40af; }
+
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; }
     a { color: #2563eb; }
   </style>
 </head>
 <body>
 
-  <nav>
-    <a href="#tentang">Tentang</a>
-    <a href="#proyek">Proyek</a>
-    <a href="#kontak">Kontak</a>
-  </nav>
-
   <div class="kontainer">
 
-    <section id="tentang">
-      <h1>Abd. Asis</h1>
-      <p>Web developer berbasis di Makassar. Saya membangun antarmuka yang cepat dan aksesibel.</p>
-    </section>
+    <!-- Navigasi dengan tautan anchor — bab 23 -->
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
 
-    <section id="proyek">
-      <h2>Proyek</h2>
-      <div class="kartu-proyek" id="kartu-smt">
-        <h3>Sistem Manajemen Tugas</h3>
-        <p class="ringkasan">Aplikasi web untuk mengelola tugas tim secara kolaboratif.</p>
+    <h1 id="tentang">Portofolio</h1>
+
+    <!-- Section proyek dengan id — bab 23 -->
+    <section id="proyek" class="bagian-proyek bagian-utama">
+
+      <p>
+        Tersedia untuk proyek <span style="color: green; font-weight: bold;">freelance</span> mulai
+        <span style="font-weight: bold;">April 2026</span>.
+      </p>
+
+      <!-- tabel ringkasan proyek dari bab 18 -->
+      <h2>Proyek Pilihan</h2>
+
+      <table>
+        <caption>Ringkasan Proyek</caption>
+        <thead>
+          <tr>
+            <th>Nama Proyek</th>
+            <th>Teknologi</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Platform E-Learning</td>
+            <td>React, Node.js</td>
+            <td>Selesai</td>
+          </tr>
+          <tr>
+            <td>Dashboard Admin</td>
+            <td>React, Tailwind CSS</td>
+            <td>Selesai</td>
+          </tr>
+          <tr>
+            <td>Aplikasi Catatan</td>
+            <td>HTML, CSS, JavaScript</td>
+            <td>Dalam pengerjaan</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td colspan="3">Total: 3 proyek — 2 selesai, 1 dalam pengerjaan</td>
+          </tr>
+        </tfoot>
+      </table>
+
+      <!-- ul daftar proyek dari bab 19 -->
+      <h2>Daftar Proyek</h2>
+      <ul class="daftar-proyek">
+        <li>
+          <strong>Platform E-Learning</strong> — sistem manajemen kursus online
+          yang digunakan oleh lebih dari 10.000 pengguna aktif di seluruh Indonesia.
+        </li>
+        <li>
+          <strong>Dashboard Admin</strong> — antarmuka manajemen konten internal
+          berbasis React dan REST API dengan tampilan responsif.
+        </li>
+        <li>
+          <strong>Website Portofolio</strong> — website pribadi yang menampilkan
+          koleksi proyek, keahlian, dan informasi kontak.
+        </li>
+        <li>
+          <strong>Aplikasi Pencatatan</strong> — aplikasi pencatatan tugas harian
+          berbasis localStorage dengan fitur drag-and-drop.
+        </li>
+      </ul>
+
+      <!-- kartu proyek dengan tombol — bab 24 -->
+      <h2>Kartu Proyek</h2>
+
+      <div class="kartu-proyek" id="kartu-portofolio">
+        <h3>Website Portofolio</h3>
+        <p class="teks-singkat">Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
         <p class="detail" style="display: none;">
-          Dibangun dengan React dan Node.js. Fitur: papan Kanban, penugasan anggota,
-          notifikasi real-time, dan laporan mingguan otomatis.
+          Website statis yang dibangun dengan HTML, CSS, dan JavaScript murni.
+          Menampilkan daftar proyek, tabel ringkasan, dan informasi kontak.
         </p>
-        <button type="button" id="tombol-detail-smt">Lihat Selengkapnya</button>
+        <button type="button" id="tombol-detail-portofolio">Lihat Selengkapnya</button>
       </div>
 
       <div class="kartu-proyek" id="kartu-dashboard">
         <h3>Dashboard Admin</h3>
-        <p class="ringkasan">Antarmuka manajemen konten berbasis React dan REST API.</p>
+        <p class="teks-singkat">Antarmuka admin untuk sistem manajemen konten internal.</p>
         <p class="detail" style="display: none;">
           Dashboard multi-role yang mendukung admin, editor, dan viewer. Dilengkapi ekspor
           laporan ke PDF/Excel, filter data dinamis, dan grafik statistik real-time.
         </p>
         <button type="button" id="tombol-detail-dashboard">Lihat Selengkapnya</button>
       </div>
+
+      <!-- Kartu unggulan: dua class sekaligus — bab 22 -->
+      <div class="kartu-proyek kartu-unggulan" id="kartu-elearning">
+        <h3>Platform E-Learning</h3>
+        <p class="teks-singkat">
+          Sistem manajemen kursus online yang digunakan oleh lebih dari 10.000 pengguna aktif
+          di seluruh Indonesia. Dibangun dengan performa dan aksesibilitas sebagai prioritas utama.
+        </p>
+        <p class="detail" style="display: none;">
+          Sistem manajemen kursus online untuk 10.000+ pengguna aktif. Fitur: video streaming,
+          kuis interaktif, sertifikat otomatis, dan dashboard progres belajar.
+        </p>
+        <button type="button" id="tombol-detail-elearning">Lihat Selengkapnya</button>
+      </div>
+
     </section>
 
-    <section id="kontak">
-      <h2>Kontak</h2>
-      <p>Kirim pesan dan saya akan membalas dalam 1-2 hari kerja.</p>
+    <!-- Section kontak dengan id — bab 23 -->
+    <section id="kontak" class="bagian-kontak">
+      <h2>Hubungi Saya</h2>
+      <p>Tertarik bekerja sama? Saya terbuka untuk proyek freelance dan kolaborasi.</p>
+      <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a>
     </section>
 
+    <!-- Tombol kembali ke atas — bab 24 -->
     <button type="button" id="kembali-ke-atas">Kembali ke Atas</button>
 
     <footer>
@@ -106,38 +256,30 @@
   </div>
 
   <script>
-    var tombolSmt = document.getElementById("tombol-detail-smt");
-    var detailSmt = document.querySelector("#kartu-smt .detail");
-    var ringkasanSmt = document.querySelector("#kartu-smt .ringkasan");
+    // Fungsi toggle detail untuk setiap kartu
+    function buatToggle(idTombol, idKartu) {
+      var tombol = document.getElementById(idTombol);
+      var detail = document.querySelector("#" + idKartu + " .detail");
+      var ringkasan = document.querySelector("#" + idKartu + " .teks-singkat");
 
-    tombolSmt.addEventListener("click", function() {
-      if (detailSmt.style.display === "none") {
-        detailSmt.style.display = "block";
-        ringkasanSmt.style.display = "none";
-        tombolSmt.textContent = "Sembunyikan";
-      } else {
-        detailSmt.style.display = "none";
-        ringkasanSmt.style.display = "block";
-        tombolSmt.textContent = "Lihat Selengkapnya";
-      }
-    });
+      tombol.addEventListener("click", function() {
+        if (detail.style.display === "none") {
+          detail.style.display = "block";
+          ringkasan.style.display = "none";
+          tombol.textContent = "Sembunyikan";
+        } else {
+          detail.style.display = "none";
+          ringkasan.style.display = "block";
+          tombol.textContent = "Lihat Selengkapnya";
+        }
+      });
+    }
 
-    var tombolDashboard = document.getElementById("tombol-detail-dashboard");
-    var detailDashboard = document.querySelector("#kartu-dashboard .detail");
-    var ringkasanDashboard = document.querySelector("#kartu-dashboard .ringkasan");
+    buatToggle("tombol-detail-portofolio", "kartu-portofolio");
+    buatToggle("tombol-detail-dashboard", "kartu-dashboard");
+    buatToggle("tombol-detail-elearning", "kartu-elearning");
 
-    tombolDashboard.addEventListener("click", function() {
-      if (detailDashboard.style.display === "none") {
-        detailDashboard.style.display = "block";
-        ringkasanDashboard.style.display = "none";
-        tombolDashboard.textContent = "Sembunyikan";
-      } else {
-        detailDashboard.style.display = "none";
-        ringkasanDashboard.style.display = "block";
-        tombolDashboard.textContent = "Lihat Selengkapnya";
-      }
-    });
-
+    // Tombol kembali ke atas
     document.getElementById("kembali-ke-atas").addEventListener("click", function() {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });

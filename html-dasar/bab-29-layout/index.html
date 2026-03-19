@@ -1,0 +1,241 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 29: Layout Halaman -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Layout Halaman</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
+    pre { margin: 0; font-size: 0.85rem; line-height: 1.6; overflow-x: auto; }
+    code { background-color: #e2e8f0; padding: 2px 6px; border-radius: 3px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: header -->
+  <h2>Contoh 1: Elemen header</h2>
+  <p class="label">Konten pengantar halaman — berisi nama situs, tagline, dan navigasi utama:</p>
+
+  <div class="hasil">
+    <pre>&lt;header&gt;
+  &lt;h1&gt;Abd. Asis&lt;/h1&gt;
+  &lt;p&gt;Pengembang Web Frontend&lt;/p&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;&lt;a href="#proyek"&gt;Proyek&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#skill"&gt;Skill&lt;/a&gt;&lt;/li&gt;
+      &lt;li&gt;&lt;a href="#kontak"&gt;Kontak&lt;/a&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">header bisa digunakan lebih dari sekali — article pun bisa punya header sendiri.</p>
+  </div>
+
+  <!-- Contoh 2: nav -->
+  <h2>Contoh 2: Elemen nav</h2>
+  <p class="label">Menandai sekumpulan tautan navigasi yang signifikan:</p>
+
+  <div class="hasil">
+    <pre>&lt;nav&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="#proyek"&gt;Proyek&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#skill"&gt;Skill&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="#kontak"&gt;Kontak&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/nav&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Gunakan nav hanya untuk blok navigasi utama, bukan setiap tautan di halaman.</p>
+  </div>
+
+  <!-- Contoh 3: main -->
+  <h2>Contoh 3: Elemen main</h2>
+  <p class="label">Membungkus konten utama halaman — hanya boleh satu per halaman:</p>
+
+  <div class="hasil">
+    <pre>&lt;main&gt;
+  &lt;!-- konten portofolio: proyek, skill, tentang saya --&gt;
+&lt;/main&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Yang tidak boleh masuk main: navigasi berulang, header situs, footer, sidebar iklan.</p>
+  </div>
+
+  <!-- Contoh 4: section -->
+  <h2>Contoh 4: Elemen section</h2>
+  <p class="label">Mengelompokkan konten yang berkaitan secara tematik:</p>
+
+  <div class="hasil">
+    <pre>&lt;main&gt;
+  &lt;section id="proyek"&gt;
+    &lt;h2&gt;Proyek Terbaru&lt;/h2&gt;
+    &lt;!-- kartu-kartu proyek di sini --&gt;
+  &lt;/section&gt;
+
+  &lt;section id="skill"&gt;
+    &lt;h2&gt;Keahlian&lt;/h2&gt;
+    &lt;!-- daftar skill di sini --&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Jika hanya butuh wadah untuk styling tanpa makna semantik, gunakan div.</p>
+  </div>
+
+  <!-- Contoh 5: article -->
+  <h2>Contoh 5: Elemen article</h2>
+  <p class="label">Konten mandiri yang bisa berdiri sendiri — posting blog, kartu proyek, komentar:</p>
+
+  <div class="hasil">
+    <pre>&lt;section id="proyek"&gt;
+  &lt;h2&gt;Proyek Terbaru&lt;/h2&gt;
+
+  &lt;article class="kartu-proyek"&gt;
+    &lt;h3&gt;Aplikasi Manajemen Tugas&lt;/h3&gt;
+    &lt;p&gt;Aplikasi web untuk mengelola tugas harian dengan fitur pengingat otomatis.&lt;/p&gt;
+    &lt;p&gt;Teknologi: HTML, CSS, JavaScript&lt;/p&gt;
+    &lt;a href="https://github.com/abdasis/task-app"&gt;Lihat di GitHub&lt;/a&gt;
+  &lt;/article&gt;
+
+  &lt;article class="kartu-proyek"&gt;
+    &lt;h3&gt;Kalkulator Online&lt;/h3&gt;
+    &lt;p&gt;Kalkulator sederhana yang berjalan di browser tanpa perlu instalasi.&lt;/p&gt;
+    &lt;p&gt;Teknologi: HTML, CSS, JavaScript&lt;/p&gt;
+    &lt;a href="https://github.com/abdasis/kalkulator"&gt;Lihat di GitHub&lt;/a&gt;
+  &lt;/article&gt;
+&lt;/section&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Jika konten bisa disindikasi atau dibagikan ke tempat lain dan tetap masuk akal, gunakan article.</p>
+  </div>
+
+  <!-- Contoh 6: aside -->
+  <h2>Contoh 6: Elemen aside</h2>
+  <p class="label">Konten yang berkaitan secara tidak langsung — sidebar, catatan tambahan:</p>
+
+  <div class="hasil">
+    <pre>&lt;main&gt;
+  &lt;section id="proyek"&gt;
+    &lt;!-- proyek-proyek --&gt;
+  &lt;/section&gt;
+
+  &lt;aside id="skill"&gt;
+    &lt;h2&gt;Keahlian&lt;/h2&gt;
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+      &lt;li&gt;JavaScript&lt;/li&gt;
+      &lt;li&gt;Git&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/aside&gt;
+&lt;/main&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Di level halaman berfungsi sebagai sidebar. Di dalam article bisa berupa catatan tambahan.</p>
+  </div>
+
+  <!-- Contoh 7: footer -->
+  <h2>Contoh 7: Elemen footer</h2>
+  <p class="label">Informasi penutup halaman — copyright, kontak, tautan tambahan:</p>
+
+  <div class="hasil">
+    <pre>&lt;footer id="kontak"&gt;
+  &lt;h2&gt;Kontak&lt;/h2&gt;
+  &lt;p&gt;Abd. Asis - 2026&lt;/p&gt;
+  &lt;p&gt;Email: &lt;a href="mailto:asis@abdasis.dev"&gt;asis@abdasis.dev&lt;/a&gt;&lt;/p&gt;
+&lt;/footer&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Seperti header, footer juga bisa ada di dalam article untuk metadata seperti tanggal publikasi.</p>
+  </div>
+
+  <!-- Contoh 8: perbedaan header vs head -->
+  <h2>Contoh 8: header vs head</h2>
+  <p class="label">Dua elemen berbeda yang sering tertukar:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- head: metadata tidak terlihat, di luar body --&gt;
+&lt;head&gt;
+  &lt;title&gt;Judul Halaman&lt;/title&gt;
+  &lt;meta name="description" content="..."&gt;
+&lt;/head&gt;
+
+&lt;!-- header: konten terlihat, di dalam body --&gt;
+&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Nama Situs&lt;/h1&gt;
+    &lt;nav&gt;...&lt;/nav&gt;
+  &lt;/header&gt;
+&lt;/body&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">head berisi metadata untuk browser/mesin pencari. header berisi konten yang tampak di layar.</p>
+  </div>
+
+  <!-- Contoh 9: perbedaan article vs section -->
+  <h2>Contoh 9: article vs section</h2>
+  <p class="label">Cara membedakan kapan menggunakan article dan kapan section:</p>
+
+  <div class="hasil">
+    <pre>&lt;!-- article: konten mandiri, bisa dibagikan ke tempat lain --&gt;
+&lt;article&gt;
+  &lt;h3&gt;Platform E-Learning&lt;/h3&gt;
+  &lt;p&gt;Sistem kursus online untuk 10.000+ pengguna aktif.&lt;/p&gt;
+&lt;/article&gt;
+
+&lt;!-- section: pengelompokan tematik, bermakna hanya dalam konteks halaman --&gt;
+&lt;section id="proyek"&gt;
+  &lt;h2&gt;Proyek Terbaru&lt;/h2&gt;
+  &lt;!-- kumpulan article proyek --&gt;
+&lt;/section&gt;</pre>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">article = mandiri. section = pengelompokan tematik dalam halaman.</p>
+  </div>
+
+  <!-- Contoh 10: struktur lengkap -->
+  <h2>Contoh 10: Struktur Lengkap Layout Semantik</h2>
+  <p class="label">Menggabungkan semua elemen layout dalam satu halaman:</p>
+
+  <div class="hasil">
+    <pre>&lt;body&gt;
+  &lt;header&gt;
+    &lt;h1&gt;Abd. Asis&lt;/h1&gt;
+    &lt;p&gt;Pengembang Web Frontend&lt;/p&gt;
+    &lt;nav&gt;
+      &lt;ul&gt;
+        &lt;li&gt;&lt;a href="#proyek"&gt;Proyek&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#skill"&gt;Skill&lt;/a&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;a href="#kontak"&gt;Kontak&lt;/a&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/nav&gt;
+  &lt;/header&gt;
+
+  &lt;main&gt;
+    &lt;section id="proyek"&gt;
+      &lt;h2&gt;Proyek Terbaru&lt;/h2&gt;
+
+      &lt;article class="kartu-proyek"&gt;
+        &lt;h3&gt;Aplikasi Manajemen Tugas&lt;/h3&gt;
+        &lt;p&gt;Aplikasi web untuk mengelola tugas harian.&lt;/p&gt;
+        &lt;p&gt;Teknologi: HTML, CSS, JavaScript&lt;/p&gt;
+        &lt;a href="https://github.com/abdasis/task-app"&gt;Lihat di GitHub&lt;/a&gt;
+      &lt;/article&gt;
+
+      &lt;article class="kartu-proyek"&gt;
+        &lt;h3&gt;Kalkulator Online&lt;/h3&gt;
+        &lt;p&gt;Kalkulator sederhana yang berjalan di browser.&lt;/p&gt;
+        &lt;p&gt;Teknologi: HTML, CSS, JavaScript&lt;/p&gt;
+        &lt;a href="https://github.com/abdasis/kalkulator"&gt;Lihat di GitHub&lt;/a&gt;
+      &lt;/article&gt;
+    &lt;/section&gt;
+
+    &lt;aside id="skill"&gt;
+      &lt;h2&gt;Keahlian&lt;/h2&gt;
+      &lt;ul&gt;
+        &lt;li&gt;HTML&lt;/li&gt;
+        &lt;li&gt;CSS&lt;/li&gt;
+        &lt;li&gt;JavaScript&lt;/li&gt;
+        &lt;li&gt;Git&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/aside&gt;
+  &lt;/main&gt;
+
+  &lt;footer id="kontak"&gt;
+    &lt;h2&gt;Kontak&lt;/h2&gt;
+    &lt;p&gt;Abd. Asis - 2026&lt;/p&gt;
+    &lt;p&gt;Email: &lt;a href="mailto:asis@abdasis.dev"&gt;asis@abdasis.dev&lt;/a&gt;&lt;/p&gt;
+  &lt;/footer&gt;
+&lt;/body&gt;</pre>
+  </div>
+
+</body>
+</html>

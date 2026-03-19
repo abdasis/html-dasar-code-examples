@@ -9,42 +9,35 @@
     body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
     h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
     .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+    .hasil { padding: 12px; background-color: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 6px; margin-top: 8px; }
   </style>
 </head>
 <body>
 
-  <!-- Contoh 1: inline script -->
+  <!-- Contoh 1: inline script mengubah teks elemen -->
   <h2>Contoh 1: Inline Script</h2>
   <p class="label">Script langsung di dalam elemen script — dieksekusi saat browser mencapai tag ini:</p>
 
-  <!-- portofolio.html -->
+  <p id="nama-penulis">Memuat nama...</p>
+
   <script>
     document.getElementById("nama-penulis").textContent = "Abd. Asis";
   </script>
 
-  <!-- Contoh 2: script eksternal -->
-  <h2>Contoh 2: Script Eksternal</h2>
-  <p class="label">JavaScript di file terpisah, dihubungkan via atribut src:</p>
-
-  <!-- portofolio.html -->
-  <script src="portofolio.js"></script>
-
-  <!-- Contoh 3: mengubah isi elemen -->
-  <h2>Contoh 3: Mengubah Isi Elemen</h2>
+  <!-- Contoh 2: mengubah isi elemen dengan innerHTML -->
+  <h2>Contoh 2: Mengubah Isi Elemen</h2>
   <p class="label">innerHTML mengganti konten elemen termasuk tag HTML di dalamnya:</p>
 
-  <!-- portofolio.html -->
-  <h1 id="judul-halaman">Portofolio</h1>
+  <h3 id="judul-halaman">Portofolio</h3>
 
   <script>
     document.getElementById("judul-halaman").innerHTML = "Portofolio <em>Abd. Asis</em>";
   </script>
 
-  <!-- Contoh 4: mengubah gaya elemen -->
-  <h2>Contoh 4: Mengubah Gaya Elemen</h2>
+  <!-- Contoh 3: mengubah gaya elemen -->
+  <h2>Contoh 3: Mengubah Gaya Elemen</h2>
   <p class="label">style.color dan style.fontWeight mengubah tampilan elemen via JavaScript:</p>
 
-  <!-- portofolio.html -->
   <p id="catatan-status">Sedang tersedia untuk proyek baru</p>
 
   <script>
@@ -52,59 +45,65 @@
     document.getElementById("catatan-status").style.fontWeight = "600";
   </script>
 
-  <!-- Contoh 5: mengubah nilai atribut -->
-  <h2>Contoh 5: Mengubah Nilai Atribut</h2>
+  <!-- Contoh 4: mengubah nilai atribut -->
+  <h2>Contoh 4: Mengubah Nilai Atribut</h2>
   <p class="label">Atribut src gambar diubah via JavaScript setelah halaman dimuat:</p>
 
-  <!-- portofolio.html -->
-  <img id="foto-profil" src="foto-lama.jpg" alt="Foto profil">
+  <img id="foto-profil" src="img/foto-placeholder.jpg" alt="Foto profil" width="120" height="120" style="border-radius: 50%; border: 3px solid #e2e8f0;">
 
   <script>
-    document.getElementById("foto-profil").src = "foto-baru.jpg";
+    document.getElementById("foto-profil").src = "img/foto-abdasis.jpg";
   </script>
 
-  <!-- Contoh 6: penempatan script yang bermasalah -->
-  <h2>Contoh 6: Penempatan Script — Bermasalah vs Benar</h2>
-  <p class="label">Script di head tanpa defer akan error karena elemen belum ada di DOM saat script berjalan. Gunakan defer atau letakkan script di akhir body:</p>
+  <!-- Contoh 5: penempatan script — defer -->
+  <h2>Contoh 5: Penempatan Script dengan Defer</h2>
+  <p class="label">Script dengan defer diletakkan di head tapi baru dieksekusi setelah seluruh HTML selesai diproses. Cara yang direkomendasikan:</p>
 
-  <!-- portofolio.html — cara yang direkomendasikan -->
-  <!-- (ditampilkan sebagai komentar agar tidak mengganggu halaman ini) -->
-  <!--
-  <head>
-    <meta charset="UTF-8">
-    <title>Portofolio Abd. Asis</title>
-    <script defer src="portofolio.js"></script>
-  </head>
-  <body>
-    <h1 id="judul-halaman">Portofolio</h1>
-    <p id="deskripsi">Developer web berbasis di Makassar.</p>
-  </body>
-  -->
+  <div class="hasil">
+    <code>&lt;head&gt;<br>
+    &nbsp;&nbsp;&lt;script defer src="portofolio.js"&gt;&lt;/script&gt;<br>
+    &lt;/head&gt;</code>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Script mulai diunduh sejak head diproses, tapi eksekusi ditunda sampai seluruh dokumen selesai. Ini lebih cepat daripada meletakkan script di akhir body.</p>
+  </div>
+
+  <!-- Contoh 6: perbandingan async vs defer -->
+  <h2>Contoh 6: Async vs Defer</h2>
+  <p class="label">Perbedaan perilaku loading script:</p>
+
+  <div class="hasil">
+    <pre style="margin: 0; font-size: 0.85rem; line-height: 1.6;">
+Tanpa keduanya:
+[Parsing HTML] -> BERHENTI -> [Unduh + Jalankan script] -> [Lanjut parsing]
+
+async:
+[Parsing HTML sekaligus Unduh] -> BERHENTI saat siap -> [Jalankan] -> [Lanjut]
+
+defer:
+[Parsing HTML sekaligus Unduh] -> [Parsing selesai] -> [Jalankan script]</pre>
+  </div>
 
   <!-- Contoh 7: elemen noscript -->
   <h2>Contoh 7: Elemen Noscript</h2>
   <p class="label">noscript hanya ditampilkan jika JavaScript tidak aktif di browser:</p>
 
-  <!-- portofolio.html -->
   <div id="daftar-proyek">
-    <!-- konten akan dimuat oleh JavaScript -->
+    <p style="color: #16a34a;">Daftar proyek berhasil dimuat oleh JavaScript.</p>
   </div>
 
   <noscript>
-    <p>JavaScript tidak aktif di browser kamu. Silakan aktifkan JavaScript untuk melihat daftar proyek secara lengkap.</p>
+    <p style="padding: 12px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 8px; color: #92400e;">
+      JavaScript tidak aktif di browser kamu. Silakan aktifkan JavaScript untuk melihat daftar proyek secara lengkap.
+    </p>
   </noscript>
-
-  <script defer src="muat-proyek.js"></script>
 
   <!-- Contoh 8: type="module" -->
   <h2>Contoh 8: Script untuk Modul</h2>
   <p class="label">type="module" mengaktifkan sistem modul ES6 — otomatis berperilaku seperti defer:</p>
 
-  <!-- portofolio.html -->
-  <!-- (ditampilkan sebagai komentar karena file app.js tidak tersedia) -->
-  <!--
-  <script type="module" src="app.js"></script>
-  -->
+  <div class="hasil">
+    <code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code>
+    <p style="margin: 8px 0 0; font-size: 0.85rem; color: #6b7280;">Modul berjalan dalam strict mode, memiliki scope sendiri, dan tidak mencemari scope global.</p>
+  </div>
 
 </body>
 </html>
