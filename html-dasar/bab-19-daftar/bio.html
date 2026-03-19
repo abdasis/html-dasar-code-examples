@@ -1,0 +1,101 @@
+<!-- Dikembangkan dari bio.html Bab 18 — menambahkan daftar ordered dan description list -->
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil — Abd. Asis Dev</title>
+    <style>
+      body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 760px; margin: 0 auto; padding: 20px; }
+      h1, h2 { color: #1e3a5f; }
+      footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; }
+      a { color: #2563eb; }
+      /* tabel keahlian dari bab 18 */
+      table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+      thead th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; border-bottom: none; }
+      td { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+      tbody tr:nth-child(even) { background-color: #f1f5f9; }
+      tbody tr:hover { background-color: #dbeafe; }
+      /* daftar ordered dan description list — bab 19 */
+      ol[type="A"] { padding-left: 24px; }
+      ol[type="A"] li { margin-bottom: 8px; line-height: 1.6; }
+      dl { margin-top: 12px; }
+      dt { font-weight: bold; color: #1e3a5f; margin-top: 16px; }
+      dd { margin-left: 0; margin-top: 4px; padding-left: 14px; border-left: 3px solid #bfdbfe; line-height: 1.7; color: #374151; }
+    </style>
+  </head>
+  <body>
+
+    <h1>Abd. Asis</h1>
+    <p>Web developer yang suka kopi dan open source.</p>
+
+    <h2>Tentang Saya</h2>
+    <p>Nama saya Abd. Asis, web developer berbasis di Makassar.</p>
+
+    <!-- tabel keahlian sudah ada sejak bab 18 -->
+    <h2>Keahlian</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Teknologi</th>
+          <th>Level</th>
+          <th>Tahun Pengalaman</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>HTML &amp; CSS</td>
+          <td>Mahir</td>
+          <td>5 tahun</td>
+        </tr>
+        <tr>
+          <td>JavaScript</td>
+          <td>Menengah-Mahir</td>
+          <td>4 tahun</td>
+        </tr>
+        <tr>
+          <td>React</td>
+          <td>Menengah</td>
+          <td>3 tahun</td>
+        </tr>
+        <tr>
+          <td>Node.js</td>
+          <td>Dasar</td>
+          <td>2 tahun</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- section baru bab 19: ordered list -->
+    <h2>Cara Memesan Layanan</h2>
+    <ol type="A">
+      <li>Isi formulir kontak dengan nama, email, dan deskripsi proyek kamu.</li>
+      <li>Saya akan membalas dalam 1–2 hari kerja dengan penawaran awal dan estimasi waktu.</li>
+      <li>Setelah sepakat, kita tandatangani perjanjian kerja dan kamu melakukan pembayaran uang muka 50%.</li>
+      <li>Proses pengerjaan dimulai. Kamu akan mendapat update progress setiap minggu.</li>
+      <li>Setelah proyek selesai dan disetujui, pelunasan 50% sisanya dan file diserahkan.</li>
+    </ol>
+
+    <!-- section baru bab 19: description list -->
+    <h2>Detail Layanan</h2>
+    <dl>
+      <dt>Waktu Pengerjaan</dt>
+      <dd>2–4 minggu untuk proyek website standar</dd>
+
+      <dt>Revisi</dt>
+      <dd>Maksimal 3 kali revisi desain termasuk dalam paket</dd>
+
+      <dt>Format Deliverable</dt>
+      <dd>File HTML/CSS/JS yang siap deploy, beserta dokumentasi</dd>
+
+      <dt>Dukungan Pasca-Launch</dt>
+      <dd>30 hari dukungan teknis gratis setelah peluncuran</dd>
+    </dl>
+
+    <footer>
+      <address>Hubungi saya via <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a> atau temukan saya di <a href="https://github.com/abdasis" target="_blank" rel="noopener noreferrer">GitHub</a>.</address>
+      <small>&copy; 2026 Abd. Asis. Semua hak dilindungi undang-undang.</small>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,38 @@
+/* style.css — stylesheet bersama untuk bio.html dan portofolio.html */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9fafb;
+  color: #344054;
+  margin: 0;
+}
+
+header {
+  background-color: #1a1a2e;
+  color: #ffffff;
+  padding: 24px;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.8em;
+}
+
+header p {
+  margin: 4px 0 0;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+section {
+  padding: 24px;
+}
+
+h2 {
+  color: #2d6a9f;
+}
+
+footer {
+  background-color: #1a1a2e;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 20px 24px;
+}

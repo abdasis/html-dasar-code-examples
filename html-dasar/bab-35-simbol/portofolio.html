@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budi Santoso &mdash; Pengembang Web Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+    section { margin-bottom: 60px; scroll-margin-top: 60px; }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 10px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; }
+    .kartu-proyek a:hover { text-decoration: underline; }
+
+    .nav-proyek {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .nav-proyek a {
+      color: #2563eb;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+
+    .nav-proyek a:hover { text-decoration: underline; }
+
+    .tabel-teknologi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+
+    .tabel-teknologi th {
+      background-color: #f1f5f9;
+      padding: 8px 12px;
+      text-align: left;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .tabel-teknologi td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .tag-teknologi {
+      display: inline-block;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    footer {
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#proyek">Proyek</a>
+    <a href="#riset">Riset</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <h1>Budi Santoso</h1>
+    <p>Pengembang Web Frontend &mdash; Jakarta</p>
+
+    <!-- Navigasi dengan simbol panah -->
+    <nav class="nav-proyek" aria-label="Navigasi proyek">
+      <a href="proyek-sebelumnya.html">&larr; Proyek Sebelumnya</a>
+      <a href="proyek-berikutnya.html">Proyek Berikutnya &rarr;</a>
+    </nav>
+
+    <section id="proyek">
+      <h2>Proyek Terbaru</h2>
+
+      <!-- Simbol matematika dalam deskripsi teknis -->
+      <article class="kartu-proyek">
+        <h3>Mesin Pencari Dokumen</h3>
+        <p>
+          Algoritma pencarian ini memiliki kompleksitas waktu O(n&sup2;) pada
+          kasus terburuk, namun rata-rata performa berada di O(n&nbsp;&times;&nbsp;log&nbsp;n)
+          dengan akurasi &ge;&nbsp;95% pada dataset pengujian.
+        </p>
+        <p>Memori yang digunakan: &lt;&nbsp;50&nbsp;MB pada dataset 10.000 dokumen.</p>
+        <a href="https://github.com/budisantoso/doc-search" target="_blank">Lihat di GitHub</a>
+      </article>
+
+      <!-- Simbol mata uang dalam deskripsi klien -->
+      <article class="kartu-proyek">
+        <h3>Platform Lelang Online</h3>
+        <p>
+          Dibangun untuk klien internasional dengan anggaran &euro;8.000.
+          Platform mendukung mata uang ganda: &euro; Euro dan Rp Rupiah.
+        </p>
+        <p>
+          Biaya server bulanan: &plusmn;&nbsp;Rp&nbsp;500.000 tergantung trafik.
+        </p>
+        <a href="https://github.com/budisantoso/lelang-online" target="_blank">Lihat di GitHub</a>
+      </article>
+    </section>
+
+    <!-- Simbol Yunani dalam konteks riset/akademis -->
+    <section id="riset">
+      <h2>Catatan Riset</h2>
+
+      <article class="kartu-proyek">
+        <h3>Analisis Performa Rendering</h3>
+        <p>
+          Penelitian ini menggunakan nilai &alpha;&nbsp;= 0.05 sebagai ambang batas
+          signifikansi, dengan standar deviasi &sigma;&nbsp;= 1.2 antar pengukuran.
+          Nilai &pi; digunakan dalam kalkulasi sudut animasi CSS.
+        </p>
+
+        <table class="tabel-teknologi">
+          <thead>
+            <tr>
+              <th>Simbol</th>
+              <th>Nama</th>
+              <th>Kegunaan</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>&alpha;</td>
+              <td>Alpha</td>
+              <td>Ambang signifikansi statistik</td>
+            </tr>
+            <tr>
+              <td>&sigma;</td>
+              <td>Sigma</td>
+              <td>Standar deviasi</td>
+            </tr>
+            <tr>
+              <td>&pi;</td>
+              <td>Pi</td>
+              <td>Konstanta matematika &asymp; 3.14159</td>
+            </tr>
+            <tr>
+              <td>&Delta;</td>
+              <td>Delta</td>
+              <td>Perubahan nilai antar iterasi</td>
+            </tr>
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <address>
+        <a href="mailto:budi@budisantoso.dev">budi@budisantoso.dev</a>
+      </address>
+    </section>
+
+    <footer>
+      <small>
+        &copy; 2026 Budi Santoso. Semua hak dilindungi undang-undang.
+        Suhu rata-rata di Jakarta: 32&deg;C.
+      </small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

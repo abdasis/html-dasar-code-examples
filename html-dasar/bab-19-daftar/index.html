@@ -1,0 +1,149 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 19: Daftar -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Daftar</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+
+    /* Contoh 1 — ul dasar */
+    ul.teknologi { list-style-type: square; padding-left: 20px; }
+    ul.catatan   { list-style-type: circle; padding-left: 20px; }
+    ul.bersih    { list-style-type: none; padding-left: 0; margin: 0; }
+
+    /* Contoh 3 — ol type */
+    ol[type="A"] li, ol[type="i"] li { margin-bottom: 6px; }
+
+    /* Contoh 5 — dl */
+    dl { margin-top: 12px; }
+    dt { font-weight: bold; color: #1e3a5f; margin-top: 16px; }
+    dd { margin-left: 0; margin-top: 4px; padding-left: 14px; border-left: 3px solid #bfdbfe; line-height: 1.7; color: #374151; }
+
+    /* Contoh 6 — nested */
+    ul.nested { list-style-type: disc; }
+    ul.nested ul { list-style-type: circle; margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: ul dasar di portofolio.html -->
+  <h2>Contoh 1: Unordered List — Teknologi yang Dikuasai</h2>
+  <section>
+    <ul>
+      <li>HTML5 dan CSS3</li>
+      <li>JavaScript (ES6+)</li>
+      <li>React</li>
+      <li>Node.js</li>
+    </ul>
+  </section>
+
+  <!-- Contoh 2: variasi list-style-type -->
+  <h2>Contoh 2: Variasi list-style-type</h2>
+  <p>Square:</p>
+  <ul class="teknologi">
+    <li>HTML5 dan CSS3</li>
+    <li>JavaScript (ES6+)</li>
+    <li>React</li>
+  </ul>
+
+  <p>Circle:</p>
+  <ul class="catatan">
+    <li>HTML5 dan CSS3</li>
+    <li>JavaScript (ES6+)</li>
+    <li>React</li>
+  </ul>
+
+  <p>None (tanpa bullet):</p>
+  <ul class="bersih">
+    <li>HTML5 dan CSS3</li>
+    <li>JavaScript (ES6+)</li>
+    <li>React</li>
+  </ul>
+
+  <!-- Contoh 3: ol dasar di bio.html -->
+  <h2>Contoh 3: Ordered List — Cara Memesan Layanan</h2>
+  <ol type="A">
+    <li>Isi formulir kontak dengan nama, email, dan deskripsi proyek.</li>
+    <li>Saya akan membalas dalam 1–2 hari kerja dengan penawaran awal.</li>
+    <li>Setelah sepakat, tandatangani perjanjian dan bayar uang muka 50%.</li>
+    <li>Proses pengerjaan dimulai dengan update progress setiap minggu.</li>
+    <li>Setelah proyek selesai dan disetujui, pelunasan 50% sisanya.</li>
+  </ol>
+
+  <!-- Contoh 4: ol dengan atribut start dan reversed -->
+  <h2>Contoh 4: Atribut start dan reversed</h2>
+  <p>Mulai dari 6:</p>
+  <ol start="6">
+    <li>Pemeliharaan rutin</li>
+    <li>Pembaruan konten</li>
+  </ol>
+
+  <p>Hitung mundur (reversed):</p>
+  <ol reversed>
+    <li>Persiapan akhir</li>
+    <li>Pengecekan sistem</li>
+    <li>Konfirmasi tim</li>
+    <li>Briefing singkat</li>
+    <li>Peluncuran</li>
+  </ol>
+
+  <p>Romawi kecil (type="i"):</p>
+  <ol type="i">
+    <li>Pendahuluan</li>
+    <li>Metodologi</li>
+    <li>Hasil</li>
+  </ol>
+
+  <!-- Contoh 5: dl di bio.html -->
+  <h2>Contoh 5: Description List — Detail Layanan</h2>
+  <dl>
+    <dt>Waktu Pengerjaan</dt>
+    <dd>2–4 minggu untuk proyek website standar</dd>
+
+    <dt>Revisi</dt>
+    <dd>Maksimal 3 kali revisi desain termasuk dalam paket</dd>
+
+    <dt>Format Deliverable</dt>
+    <dd>File HTML/CSS/JS yang siap deploy, beserta dokumentasi</dd>
+
+    <dt>Dukungan Pasca-Launch</dt>
+    <dd>30 hari dukungan teknis gratis setelah peluncuran</dd>
+  </dl>
+
+  <!-- Contoh 6: daftar bersarang -->
+  <h2>Contoh 6: Daftar Bersarang</h2>
+  <ul class="nested">
+    <li>Proyek Web
+      <ul>
+        <li>Website Portofolio</li>
+        <li>Landing Page Produk</li>
+        <li>Dashboard Admin</li>
+      </ul>
+    </li>
+    <li>Proyek Mobile
+      <ul>
+        <li>Aplikasi Manajemen Tugas</li>
+        <li>Aplikasi Pencatat Keuangan</li>
+      </ul>
+    </li>
+    <li>Proyek Open Source</li>
+  </ul>
+
+  <!-- Contoh 7: ol + ul bersarang -->
+  <h2>Contoh 7: ol + ul Bersarang</h2>
+  <ol>
+    <li>Siapkan lingkungan kerja
+      <ul>
+        <li>Instal VS Code</li>
+        <li>Instal ekstensi HTML Formatter</li>
+      </ul>
+    </li>
+    <li>Buat struktur folder proyek</li>
+    <li>Tulis file HTML pertama</li>
+  </ol>
+
+</body>
+</html>

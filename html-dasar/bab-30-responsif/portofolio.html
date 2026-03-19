@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: wajib untuk tampilan responsif di perangkat mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budi Santoso — Pengembang Web Frontend</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-dalam">
+      <a href="/" class="logo">Budi Santoso</a>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#skill">Keahlian</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="kontainer">
+
+    <section class="hero">
+      <h1>Budi Santoso</h1>
+      <p>Pengembang Web Frontend berbasis di Jakarta.</p>
+    </section>
+
+    <main>
+
+      <section id="proyek">
+        <h2>Proyek Terbaru</h2>
+
+        <!-- Gambar responsif: max-width: 100% mencegah overflow -->
+        <article class="kartu-proyek">
+          <h3>Sistem Manajemen Tugas</h3>
+          <img
+            src="img/screenshot-task-app.jpg"
+            alt="Screenshot aplikasi manajemen tugas dengan daftar tugas aktif"
+            width="800"
+            height="450"
+          >
+          <p>Aplikasi web untuk mengelola tugas harian.</p>
+          <a href="https://github.com/budisantoso/task-app" target="_blank">Lihat di GitHub</a>
+        </article>
+
+        <!-- Gambar responsif dengan elemen picture untuk berbagai resolusi -->
+        <article class="kartu-proyek">
+          <h3>Dashboard Cuaca</h3>
+          <picture>
+            <!-- Gambar khusus layar lebar -->
+            <source
+              media="(min-width: 600px)"
+              srcset="img/screenshot-cuaca-besar.jpg"
+              width="800"
+              height="450"
+            >
+            <!-- Gambar default untuk layar kecil -->
+            <img
+              src="img/screenshot-cuaca.jpg"
+              alt="Screenshot dashboard cuaca menampilkan suhu Jakarta 32 derajat"
+              width="400"
+              height="225"
+            >
+          </picture>
+          <p>Dashboard cuaca real-time menggunakan Fetch API.</p>
+          <a href="https://github.com/budisantoso/weather-dashboard" target="_blank">Lihat di GitHub</a>
+        </article>
+
+        <article class="kartu-proyek">
+          <h3>Kalkulator Anggaran</h3>
+          <img
+            src="img/screenshot-kalkulator.jpg"
+            alt="Screenshot kalkulator anggaran dengan rincian pengeluaran"
+            width="800"
+            height="450"
+          >
+          <p>Alat bantu perencanaan keuangan pribadi.</p>
+          <a href="https://github.com/budisantoso/budget-calc" target="_blank">Lihat di GitHub</a>
+        </article>
+      </section>
+
+      <aside id="skill">
+        <h2>Keahlian</h2>
+        <ul>
+          <li>HTML &amp; CSS</li>
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>Desain Responsif</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
+      </aside>
+
+    </main>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <address>
+        <a href="mailto:budi@budisantoso.dev">budi@budisantoso.dev</a>
+      </address>
+    </section>
+
+    <footer>
+      <small>&copy; 2026 Budi Santoso.</small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

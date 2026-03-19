@@ -1,0 +1,80 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 15: Gambar -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML</title>
+</head>
+<body>
+
+  <!-- Contoh 1: img dasar — src dan alt wajib ada -->
+  <img src="foto-profil.jpg" alt="Foto profil Abd. Asis">
+
+  <hr>
+
+  <!-- Contoh 2: atribut width dan height -->
+  <img src="foto-profil.jpg" alt="Foto profil Abd. Asis" width="300" height="300">
+
+  <!-- Contoh 3: atribut style untuk ukuran -->
+  <img src="foto-profil.jpg" alt="Foto profil Abd. Asis" style="width: 300px; height: 300px;">
+
+  <!-- Contoh 4: max-width agar tidak meluap di layar sempit -->
+  <img src="foto-profil.jpg" alt="Foto profil Abd. Asis" width="300" height="300" style="max-width: 100%;">
+
+  <hr>
+
+  <!-- Contoh 5: path relatif -->
+  <img src="foto-profil.jpg" alt="Foto profil Abd. Asis">
+  <img src="gambar/proyek-1.png" alt="Tampilan proyek pertama">
+  <img src="../assets/logo.svg" alt="Logo personal">
+
+  <!-- Contoh 6: URL absolut dari server eksternal -->
+  <img src="https://cdn.contoh.dev/gambar/avatar.jpg" alt="Avatar di forum">
+
+  <hr>
+
+  <!-- Contoh 7: image map -->
+  <img
+    src="peta-keahlian.jpg"
+    alt="Peta keahlian teknis"
+    usemap="#petaKeahlian"
+    width="600"
+    height="400"
+  >
+
+  <map name="petaKeahlian">
+    <area shape="rect" coords="30,50,180,150" href="keahlian-frontend.html" alt="Frontend Development">
+    <area shape="circle" coords="320,200,80" href="keahlian-backend.html" alt="Backend Development">
+    <area shape="poly" coords="420,100,550,80,570,180,440,200" href="keahlian-desain.html" alt="UI/UX Design">
+  </map>
+
+  <hr>
+
+  <!-- Contoh 8: picture — format berbeda (avif, webp, jpg) -->
+  <picture>
+    <source srcset="gambar/hero.avif" type="image/avif">
+    <source srcset="gambar/hero.webp" type="image/webp">
+    <img src="gambar/hero.jpg" alt="Banner portofolio Abd. Asis" width="1200" height="600">
+  </picture>
+
+  <!-- Contoh 9: picture — art direction berdasarkan ukuran layar -->
+  <picture>
+    <source srcset="gambar/profil-wide.jpg" media="(min-width: 768px)">
+    <img src="gambar/profil-square.jpg" alt="Foto profil Abd. Asis" width="400" height="400">
+  </picture>
+
+  <hr>
+
+  <!-- Contoh 10: gambar dalam tautan -->
+  <a href="detail-proyek-satu.html" title="Lihat detail proyek pertama">
+    <img
+      src="gambar/proyek-1-thumbnail.png"
+      alt="Screenshot proyek pertama"
+      width="400"
+      height="250"
+    >
+  </a>
+
+</body>
+</html>

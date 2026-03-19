@@ -1,0 +1,98 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 20: Elemen Block dan Inline -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Block dan Inline</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+
+    /* Contoh 1 & 2 — block vs inline visual */
+    div.blok {
+      background-color: #dbeafe;
+      border: 1px solid #3b82f6;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+    span.inline-demo {
+      background-color: #fef9c3;
+      border: 1px solid #eab308;
+      padding: 4px;
+    }
+
+    /* Contoh 5 — kartu proyek dengan div -->
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .kartu-proyek h3 { margin: 0 0 8px; color: #1e3a5f; }
+    .kartu-proyek p  { margin: 0 0 8px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: elemen block-level di portofolio.html -->
+  <h2>Contoh 1: Elemen Block-level</h2>
+  <p class="label">Setiap elemen memulai baris baru dan mengisi lebar penuh:</p>
+  <h2>Tentang Saya</h2>
+  <p>Saya seorang web developer yang berbasis di Jakarta.</p>
+  <p>Saya mengkhususkan diri dalam pengembangan antarmuka yang cepat dan aksesibel.</p>
+
+  <!-- Contoh 2: elemen inline di portofolio.html -->
+  <h2>Contoh 2: Elemen Inline</h2>
+  <p class="label">strong dan em mengalir di dalam paragraf tanpa memulai baris baru:</p>
+  <p>
+    Saya mengkhususkan diri dalam pengembangan antarmuka yang <strong>cepat</strong>
+    dan <em>aksesibel</em>, dengan menggunakan teknologi web modern.
+  </p>
+
+  <!-- Contoh 3: div vs span visual -->
+  <h2>Contoh 3: Div (Block) vs Span (Inline)</h2>
+  <p class="label">Div biru menempati baris penuh; span kuning mengalir bersama teks:</p>
+  <div class="blok">Saya adalah div pertama.</div>
+  <div class="blok">Saya adalah div kedua — tampil di baris baru.</div>
+  <p>
+    Ini teks biasa, lalu <span class="inline-demo">span pertama</span> dan
+    <span class="inline-demo">span kedua</span> mengalir bersamanya.
+  </p>
+
+  <!-- Contoh 4: aturan inline tidak boleh memuat block -->
+  <h2>Contoh 4: Aturan Nesting yang Benar</h2>
+  <p class="label">Block di dalam block — valid:</p>
+  <div>
+    <p>Paragraf di dalam div tidak masalah.</p>
+  </div>
+
+  <p class="label">Inline di dalam block — valid:</p>
+  <p>Teks dengan <span>span di dalamnya</span> sepenuhnya valid.</p>
+
+  <!-- Contoh 5: div sebagai kartu proyek -->
+  <h2>Contoh 5: Div sebagai Wadah Kartu Proyek</h2>
+
+  <div class="kartu-proyek">
+    <h3>Website Portofolio</h3>
+    <p>Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
+    <a href="#">Lihat Proyek</a>
+  </div>
+
+  <div class="kartu-proyek">
+    <h3>Dashboard Admin</h3>
+    <p>Antarmuka admin untuk sistem manajemen konten internal.</p>
+    <a href="#">Lihat Proyek</a>
+  </div>
+
+  <!-- Contoh 6: span untuk styling sebagian teks -->
+  <h2>Contoh 6: Span untuk Styling Teks</h2>
+  <p>
+    Tersedia untuk proyek <span style="color: green;">freelance</span> mulai
+    <span style="font-weight: bold;">April 2026</span>.
+  </p>
+
+</body>
+</html>

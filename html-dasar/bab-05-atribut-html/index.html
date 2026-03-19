@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar HTML</title>
+  </head>
+  <body>
+    <!-- Atribut id: pengenal unik -->
+    <h1 id="nama-utama">Selamat datang</h1>
+    <p id="deskripsi-singkat">Ini adalah halaman HTML pertama saya.</p>
+
+    <!-- Navigasi ke bagian halaman menggunakan href="#id" -->
+    <p><a href="#kontak" title="Pergi ke bagian kontak">Lihat kontak saya</a></p>
+
+    <!-- Atribut class: pengelompokan elemen -->
+    <h2 id="tentang">Tentang Saya</h2>
+    <p class="teks-miring">Spesialisasi: Frontend Development</p>
+    <p class="teks-miring">Lokasi: Makassar, Indonesia</p>
+
+    <!-- Atribut title: tooltip interaktif pada abbr -->
+    <h2 id="keahlian">Keahlian</h2>
+    <p>
+      Saya bekerja dengan <abbr title="Hypertext Markup Language">HTML</abbr>,
+      <abbr title="Cascading Style Sheets">CSS</abbr>, dan JavaScript setiap harinya.
+    </p>
+
+    <!-- Atribut src dan alt pada img -->
+    <h2 id="foto">Foto Profil</h2>
+    <img src="images/foto-profil.jpg" alt="Foto profil, web developer" width="200" height="200">
+
+    <!-- Atribut style langsung di elemen -->
+    <h2 id="judul-bergaya" style="color: navy;">Judul dengan Warna</h2>
+    <p>Atribut style memungkinkan penulisan CSS langsung di elemen.</p>
+
+    <!-- Atribut boolean: required dan disabled -->
+    <h2 id="kontak">Kontak</h2>
+    <form>
+      <input type="text" placeholder="Nama kamu" required>
+      <input type="text" placeholder="Kota" disabled>
+    </form>
+
+    <p>
+      <a href="https://github.com/abdasis" title="Lihat repositori kode saya">
+        Lihat portofolio di GitHub
+      </a>
+    </p>
+  </body>
+</html>

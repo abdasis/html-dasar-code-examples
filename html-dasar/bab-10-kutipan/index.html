@@ -1,0 +1,99 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 10: Kutipan -->
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belajar HTML</title>
+  </head>
+  <body style="background-color: #fafafa; font-family: Arial, sans-serif;">
+
+    <!-- Contoh 1: blockquote dengan atribut cite, atribusi di luar -->
+    <h2 id="inspirasi" style="color: #1e3a5f;">Inspirasi</h2>
+
+    <blockquote cite="https://id.wikiquote.org/wiki/Linus_Torvalds">
+      <p>
+        Talk is cheap. Show me the code.
+      </p>
+    </blockquote>
+    <p>— Linus Torvalds</p>
+
+    <!-- Contoh 2: blockquote dalam figure dengan figcaption dan cite -->
+    <figure>
+      <blockquote cite="https://id.wikiquote.org/wiki/Donald_Knuth">
+        <p>
+          Premature optimization is the root of all evil.
+        </p>
+      </blockquote>
+      <figcaption>
+        Donald Knuth, <cite>Computer Programming as an Art</cite>
+      </figcaption>
+    </figure>
+
+    <hr>
+
+    <!-- Contoh 3: q untuk kutipan inline — browser otomatis tambah tanda kutip -->
+    <p>
+      Saya berpegang pada prinsip bahwa
+      <q>kode yang bagus adalah kode yang tidak perlu komentar untuk dipahami.</q>
+      Ini yang mendorong saya menulis kode yang ekspresif sejak awal.
+    </p>
+
+    <hr>
+
+    <!-- Contoh 4: abbr dengan atribut title untuk tooltip kepanjangan -->
+    <p>
+      Bahasa utama: <b>HTML</b>, <b>CSS</b>, dan <b>JavaScript</b> untuk
+      pengembangan frontend. Juga familiar dengan
+      <abbr title="Application Programming Interface">API</abbr> dan
+      <abbr title="Representational State Transfer">REST</abbr> untuk integrasi
+      layanan backend.
+    </p>
+
+    <!-- Contoh 5: abbr tanpa title — kepanjangan ditulis inline -->
+    <p>
+      Saya aktif berkontribusi ke beberapa proyek
+      Free and Open Source Software (<abbr>FOSS</abbr>).
+    </p>
+
+    <hr>
+
+    <!-- Contoh 6: cite untuk judul karya kreatif -->
+    <h2 id="bacaan" style="color: #1e3a5f;">Bacaan yang Berpengaruh</h2>
+    <p>
+      Tiga buku yang paling membentuk cara saya berpikir tentang pemrograman:
+    </p>
+    <ul>
+      <li><cite>Clean Code</cite> oleh Robert C. Martin</li>
+      <li><cite>The Pragmatic Programmer</cite> oleh David Thomas dan Andrew Hunt</li>
+      <li><cite>You Don't Know JS</cite> oleh Kyle Simpson</li>
+    </ul>
+
+    <!-- Contoh 7: perbedaan elemen cite vs atribut cite -->
+    <p>Sumber: <cite>MDN Web Docs</cite></p>
+
+    <blockquote cite="https://developer.mozilla.org">
+      <p>Teks kutipan dari MDN.</p>
+    </blockquote>
+
+    <hr>
+
+    <!-- Contoh 8: address untuk informasi kontak penulis halaman -->
+    <footer>
+      <address>
+        Hubungi saya via
+        <a href="mailto:kontak@contoh.dev" style="color: #2563eb;">kontak@contoh.dev</a>
+        atau temukan saya di
+        <a href="https://github.com/abdasis" style="color: #2563eb;">GitHub</a>.
+      </address>
+      <small>&copy; 2026 Abd. Asis. Semua hak dilindungi undang-undang.</small>
+    </footer>
+
+    <hr>
+
+    <!-- Contoh 9: bdo untuk memaksa arah teks -->
+    <p>Teks normal (kiri ke kanan).</p>
+    <p><bdo dir="rtl">Teks ini dipaksa tampil dari kanan ke kiri.</bdo></p>
+
+  </body>
+</html>

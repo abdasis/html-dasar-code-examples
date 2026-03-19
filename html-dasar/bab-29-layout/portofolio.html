@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budi Santoso — Pengembang Web Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* header: identitas dan navigasi */
+    header {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      padding: 0 24px;
+      position: sticky;
+      top: 0;
+    }
+
+    .header-dalam {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 16px;
+    }
+
+    .logo {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.125rem;
+      font-weight: bold;
+    }
+
+    /* nav: blok navigasi utama */
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+    }
+
+    nav a:hover { color: #ffffff; }
+
+    /* Kontainer halaman */
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+
+    /* main: konten utama */
+    main {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    /* section: proyek (konten utama) */
+    #proyek {
+      flex: 3;
+    }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 8px; }
+    .kartu-proyek p  { margin: 0 0 8px; color: #374151; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; font-size: 0.875rem; }
+    .kartu-proyek a:hover { text-decoration: underline; }
+
+    /* aside: sidebar keahlian */
+    aside {
+      flex: 1;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    aside h2 { margin-top: 0; font-size: 1rem; }
+
+    aside ul {
+      padding-left: 20px;
+      margin: 0;
+      color: #374151;
+    }
+
+    aside li { margin-bottom: 6px; }
+
+    /* article: konten mandiri di dalam section -->
+    /* (ditunjukkan oleh kartu-proyek di atas) */
+
+    /* footer: informasi penutup */
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- header: identitas dan navigasi situs -->
+  <header>
+    <div class="header-dalam">
+      <a href="/" class="logo">Budi Santoso</a>
+      <!-- nav: blok navigasi utama -->
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#skill">Keahlian</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="kontainer">
+
+    <!-- main: area konten utama halaman -->
+    <main>
+
+      <!-- section: pengelompokan tematik — proyek -->
+      <section id="proyek">
+        <h2>Proyek Terbaru</h2>
+
+        <!-- article: setiap kartu proyek adalah konten mandiri -->
+        <article class="kartu-proyek">
+          <h3>Sistem Manajemen Tugas</h3>
+          <p>
+            Aplikasi web untuk mengelola tugas harian dengan fitur
+            drag-and-drop dan pengingat otomatis berbasis localStorage.
+          </p>
+          <p>Teknologi: HTML, CSS, JavaScript</p>
+          <a href="https://github.com/budisantoso/task-app" target="_blank">Lihat di GitHub</a>
+        </article>
+
+        <article class="kartu-proyek">
+          <h3>Dashboard Cuaca</h3>
+          <p>
+            Dashboard yang menampilkan kondisi cuaca real-time dari
+            OpenWeatherMap API tanpa framework tambahan.
+          </p>
+          <p>Teknologi: HTML, CSS, JavaScript, Fetch API</p>
+          <a href="https://github.com/budisantoso/weather-dashboard" target="_blank">Lihat di GitHub</a>
+        </article>
+
+        <article class="kartu-proyek">
+          <h3>Kalkulator Anggaran</h3>
+          <p>
+            Alat bantu perencanaan keuangan pribadi dengan fitur rincian
+            pengeluaran dan ekspor ringkasan ke CSV.
+          </p>
+          <p>Teknologi: HTML, CSS, JavaScript</p>
+          <a href="https://github.com/budisantoso/budget-calc" target="_blank">Lihat di GitHub</a>
+        </article>
+      </section>
+
+      <!-- aside: konten tambahan / sidebar -->
+      <aside id="skill">
+        <h2>Keahlian</h2>
+        <ul>
+          <li>HTML &amp; CSS</li>
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>Git &amp; GitHub</li>
+          <li>Desain Responsif</li>
+          <li>Aksesibilitas Web</li>
+        </ul>
+      </aside>
+
+    </main>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <p>Tertarik bekerja sama? Saya terbuka untuk proyek freelance dan kolaborasi.</p>
+      <address>
+        <a href="mailto:budi@budisantoso.dev">budi@budisantoso.dev</a>
+      </address>
+    </section>
+
+    <!-- footer: informasi penutup -->
+    <footer>
+      <small>&copy; <time datetime="2026">2026</time> Budi Santoso.</small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

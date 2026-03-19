@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Abd. Asis Dev</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Navigasi tetap di atas */
+    nav {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    nav a:hover { color: #ffffff; }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+
+    /* scroll-margin-top agar section tidak tertutup nav sticky */
+    section { scroll-margin-top: 60px; margin-bottom: 60px; }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 8px; }
+    .kartu-proyek p  { margin: 0 0 8px; }
+
+    /* Form kontak */
+    form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
+    label { font-weight: bold; display: block; margin-bottom: 4px; }
+    input, textarea {
+      width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1;
+      border-radius: 6px; font-size: 1rem; font-family: inherit;
+      box-sizing: border-box;
+    }
+    textarea { height: 120px; resize: vertical; }
+
+    /* Tombol kembali ke atas */
+    #kembali-ke-atas {
+      display: block;
+      margin: 40px auto 0;
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    #kembali-ke-atas:hover { background-color: #1e40af; }
+
+    footer { padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; margin-top: 40px; }
+    a { color: #2563eb; }
+  </style>
+</head>
+<body>
+
+  <!-- Navigasi dengan tautan anchor ke setiap section -->
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <section id="tentang">
+      <h1>Abd. Asis</h1>
+      <p>Web developer berbasis di Makassar. Saya membangun antarmuka yang cepat dan aksesibel.</p>
+    </section>
+
+    <section id="proyek">
+      <h2>Proyek Pilihan</h2>
+
+      <div class="kartu-proyek">
+        <h3>Platform E-Learning</h3>
+        <p>Sistem manajemen kursus untuk 10.000+ pengguna aktif.</p>
+        <a href="#">Lihat Proyek</a>
+      </div>
+
+      <div class="kartu-proyek">
+        <h3>Dashboard Admin</h3>
+        <p>Antarmuka manajemen konten berbasis React dan REST API.</p>
+        <a href="#">Lihat Proyek</a>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <p>Kirim pesan dan saya akan membalas dalam 1–2 hari kerja.</p>
+
+      <form>
+        <div>
+          <label for="nama">Nama</label>
+          <input type="text" id="nama" name="nama" placeholder="Nama lengkap kamu">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="email@contoh.com">
+        </div>
+        <div>
+          <label for="pesan">Pesan</label>
+          <textarea id="pesan" name="pesan" placeholder="Ceritakan proyekmu..."></textarea>
+        </div>
+      </form>
+    </section>
+
+    <!-- Tombol kembali ke atas -->
+    <button id="kembali-ke-atas">Kembali ke Atas</button>
+
+    <footer>
+      <small>&copy; 2026 Abd. Asis.</small>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById('kembali-ke-atas').addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!-- Dikembangkan dari bio.html Bab 22 — menambahkan id pada section dan navigasi anchor -->
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil — Abd. Asis Dev</title>
+    <style>
+      body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 0; }
+      h1, h2 { color: #1e3a5f; }
+      a { color: #2563eb; }
+
+      /* navigasi sticky — bab 23 */
+      nav {
+        background-color: #1e3a5f;
+        padding: 12px 24px;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+      nav a { color: #bfdbfe; text-decoration: none; margin-right: 20px; font-weight: bold; }
+      nav a:hover { color: #ffffff; }
+
+      .kontainer { max-width: 900px; margin: 0 auto; padding: 20px; }
+
+      /* scroll-margin agar section tidak tertutup nav */
+      section { scroll-margin-top: 60px; margin-bottom: 60px; }
+
+      /* class semantik dari bab 22 */
+      .judul-section { border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+      .teks-muted    { color: #64748b; font-size: 0.9rem; margin-top: 4px; }
+      .status-tersedia { color: green; font-weight: bold; }
+
+      /* tabel keahlian dari bab 18 */
+      table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+      thead th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; border-bottom: none; }
+      td { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+      tbody tr:nth-child(even) { background-color: #f1f5f9; }
+      tbody tr:hover { background-color: #dbeafe; }
+
+      /* daftar dari bab 19 */
+      ol[type="A"] { padding-left: 24px; }
+      ol[type="A"] li { margin-bottom: 8px; line-height: 1.6; }
+      dl { margin-top: 12px; }
+      dt { font-weight: bold; color: #1e3a5f; margin-top: 16px; }
+      dd { margin-left: 0; margin-top: 4px; padding-left: 14px; border-left: 3px solid #bfdbfe; line-height: 1.7; color: #374151; }
+
+      /* form kontak — bab 23 */
+      form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; }
+      label { font-weight: bold; display: block; margin-bottom: 4px; }
+      input, textarea {
+        width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1;
+        border-radius: 6px; font-size: 1rem; font-family: inherit;
+        box-sizing: border-box;
+      }
+      textarea { height: 120px; resize: vertical; }
+
+      #kembali-ke-atas {
+        display: block; margin: 40px auto 0;
+        background-color: #1e3a5f; color: #ffffff;
+        border: none; padding: 10px 24px;
+        border-radius: 6px; font-size: 1rem; cursor: pointer;
+      }
+      #kembali-ke-atas:hover { background-color: #1e40af; }
+
+      footer { padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; margin-top: 40px; }
+    </style>
+  </head>
+  <body>
+
+    <!-- navigasi anchor — bab 23 -->
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#layanan">Layanan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+
+    <div class="kontainer">
+
+      <section id="tentang">
+        <h1>Abd. Asis</h1>
+        <p>
+          Web developer yang suka kopi dan open source. Tersedia untuk proyek
+          <span class="status-tersedia">freelance</span> mulai
+          <span style="font-weight: bold;">April 2026</span>.
+        </p>
+        <h2 class="judul-section">Tentang Saya</h2>
+        <p>Nama saya Abd. Asis, web developer berbasis di Makassar.</p>
+        <p class="teks-muted">Pengalaman 5 tahun membangun antarmuka web yang cepat dan aksesibel.</p>
+      </section>
+
+      <!-- id keahlian untuk navigasi anchor -->
+      <section id="keahlian">
+        <h2 class="judul-section">Keahlian</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Teknologi</th>
+              <th>Level</th>
+              <th>Tahun Pengalaman</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>HTML &amp; CSS</td>
+              <td>Mahir</td>
+              <td>5 tahun</td>
+            </tr>
+            <tr>
+              <td>JavaScript</td>
+              <td>Menengah-Mahir</td>
+              <td>4 tahun</td>
+            </tr>
+            <tr>
+              <td>React</td>
+              <td>Menengah</td>
+              <td>3 tahun</td>
+            </tr>
+            <tr>
+              <td>Node.js</td>
+              <td>Dasar</td>
+              <td>2 tahun</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- id layanan untuk navigasi anchor -->
+      <section id="layanan">
+        <h2 class="judul-section">Cara Memesan Layanan</h2>
+        <ol type="A">
+          <li>Isi formulir kontak dengan nama, email, dan deskripsi proyek kamu.</li>
+          <li>Saya akan membalas dalam 1–2 hari kerja dengan penawaran awal dan estimasi waktu.</li>
+          <li>Setelah sepakat, kita tandatangani perjanjian kerja dan kamu melakukan pembayaran uang muka 50%.</li>
+          <li>Proses pengerjaan dimulai. Kamu akan mendapat update progress setiap minggu.</li>
+          <li>Setelah proyek selesai dan disetujui, pelunasan 50% sisanya dan file diserahkan.</li>
+        </ol>
+
+        <h2 class="judul-section">Detail Layanan</h2>
+        <dl>
+          <dt>Waktu Pengerjaan</dt>
+          <dd>2–4 minggu untuk proyek website standar</dd>
+
+          <dt>Revisi</dt>
+          <dd>Maksimal 3 kali revisi desain termasuk dalam paket</dd>
+
+          <dt>Format Deliverable</dt>
+          <dd>File HTML/CSS/JS yang siap deploy, beserta dokumentasi</dd>
+
+          <dt>Dukungan Pasca-Launch</dt>
+          <dd>30 hari dukungan teknis gratis setelah peluncuran</dd>
+        </dl>
+      </section>
+
+      <!-- id kontak + form dengan label for dan input id — bab 23 -->
+      <section id="kontak">
+        <h2 class="judul-section">Kontak</h2>
+        <p>Kirim pesan dan saya akan membalas dalam 1–2 hari kerja.</p>
+
+        <form>
+          <div>
+            <label for="nama-pengirim">Nama</label>
+            <input type="text" id="nama-pengirim" name="nama" placeholder="Nama lengkap kamu">
+          </div>
+          <div>
+            <label for="email-pengirim">Email</label>
+            <input type="email" id="email-pengirim" name="email" placeholder="email@contoh.com">
+          </div>
+          <div>
+            <label for="pesan-kontak">Pesan</label>
+            <textarea id="pesan-kontak" name="pesan" placeholder="Ceritakan proyekmu..."></textarea>
+          </div>
+        </form>
+      </section>
+
+      <button id="kembali-ke-atas">Kembali ke Atas</button>
+
+      <footer>
+        <address>Hubungi saya via <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a> atau temukan saya di <a href="https://github.com/abdasis" target="_blank" rel="noopener noreferrer">GitHub</a>.</address>
+        <small>&copy; 2026 Abd. Asis. Semua hak dilindungi undang-undang.</small>
+      </footer>
+
+    </div>
+
+    <script>
+      document.getElementById('kembali-ke-atas').addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    </script>
+
+  </body>
+</html>

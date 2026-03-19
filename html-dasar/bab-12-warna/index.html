@@ -1,0 +1,58 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 12: Warna di HTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML</title>
+</head>
+<body>
+
+  <!-- Contoh 1: nama warna — untuk prototyping cepat -->
+  <h1 style="color: steelblue;">Selamat datang</h1>
+  <p style="background-color: lightyellow; color: darkslategray;">
+    Ini adalah halaman HTML pertama saya.
+  </p>
+
+  <hr>
+
+  <!-- Contoh 2: format HEX #RRGGBB -->
+  <h1 style="color: #2d6a9f;">Selamat datang</h1>
+  <p style="background-color: #fefae0; color: #344054;">
+    Ini adalah halaman HTML pertama saya.
+  </p>
+  <footer style="background-color: #1a1a2e; color: #ffffff;">
+    &copy; 2026 Abd. Asis
+  </footer>
+
+  <hr>
+
+  <!-- Contoh 3: format rgb() dengan nilai desimal 0–255 -->
+  <h2 style="color: rgb(45, 106, 159);">Tentang Saya</h2>
+  <section style="background-color: rgb(254, 250, 224);">
+    <p>Saya sedang belajar HTML dari struktur paling dasar.</p>
+  </section>
+
+  <!-- Contoh 4: rgba() dengan parameter alpha untuk transparansi -->
+  <div style="background-color: rgba(45, 106, 159, 0.15); padding: 12px;">
+    <p>Kotak ini punya latar biru yang sangat transparan.</p>
+  </div>
+
+  <div style="background-color: rgba(45, 106, 159, 0.8); padding: 12px; color: white;">
+    <p>Ini latar biru yang hampir opak.</p>
+  </div>
+
+  <hr>
+
+  <!-- Contoh 5: hsl() — hue, saturation, lightness -->
+  <h2 style="color: hsl(210, 56%, 40%);">Keahlian</h2>
+  <p style="color: hsl(210, 56%, 25%);">Deskripsi dengan warna yang lebih gelap dari heading.</p>
+  <p style="color: hsl(210, 10%, 60%);">Catatan kecil dengan warna yang lebih redup.</p>
+
+  <!-- Contoh 6: hsla() dengan alpha channel -->
+  <div style="background-color: hsla(210, 56%, 40%, 0.2); padding: 12px;">
+    <p>Latar transparan dengan nuansa biru yang sama.</p>
+  </div>
+
+</body>
+</html>

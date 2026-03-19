@@ -1,0 +1,75 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 13: HTML dan CSS -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML</title>
+</head>
+<body>
+
+  <!-- Contoh 1: inline CSS — style langsung di elemen -->
+  <h1 style="color: #2d6a9f; font-size: 2em;">Abd. Asis</h1>
+  <p style="color: #344054; margin-top: 8px;">Web Developer</p>
+
+  <hr>
+
+  <!-- Contoh 2: menghubungkan file CSS eksternal dengan <link> -->
+  <!--
+  <link rel="stylesheet" href="style.css">
+  (Ditulis di dalam <head>, bukan di sini — lihat bio.html untuk contoh lengkap)
+  -->
+
+  <!-- Contoh 3: internal CSS — blok <style> di dalam <head> -->
+  <!--
+  Contoh ini menunjukkan struktur internal CSS.
+  Blok <style> harus ditulis di dalam <head>, bukan di dalam <body>.
+  Lihat bio.html dan portofolio.html untuk implementasi lengkap.
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9fafb;
+      color: #344054;
+      margin: 0;
+    }
+
+    header {
+      background-color: #1a1a2e;
+      color: #ffffff;
+      padding: 24px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.8em;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    section {
+      padding: 24px;
+    }
+
+    h2 {
+      color: #2d6a9f;
+    }
+
+    footer {
+      background-color: #1a1a2e;
+      color: rgba(255, 255, 255, 0.7);
+      padding: 20px 24px;
+    }
+  </style>
+  -->
+
+  <!-- Contoh 4: prioritas cascade — inline > internal > external -->
+  <!-- Elemen di bawah ini punya warna inline yang akan mengalahkan aturan di stylesheet -->
+  <h2 style="color: red;">Heading ini merah karena inline style</h2>
+  <h2>Heading ini mengikuti aturan stylesheet (jika ada)</h2>
+
+</body>
+</html>

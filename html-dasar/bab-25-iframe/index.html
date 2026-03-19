@@ -1,0 +1,119 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 25: Iframe -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Iframe</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: sintaks dasar -->
+  <h2>Contoh 1: Sintaks Dasar</h2>
+  <p class="label">iframe memuat dokumen terpisah — src menunjuk URL, title mendeskripsikan isi untuk screen reader:</p>
+
+  <!-- portofolio.html -->
+  <iframe src="peta-lokasi.html" title="Profil singkat penulis"></iframe>
+
+  <!-- Contoh 2: ukuran dan tampilan -->
+  <h2>Contoh 2: Ukuran dan Tampilan</h2>
+  <p class="label">Ukuran via atribut langsung, via CSS, tanpa border, dan dengan border tegas:</p>
+
+  <!-- portofolio.html -->
+
+  <!-- cara 1: atribut langsung -->
+  <iframe
+    src="peta-lokasi.html"
+    width="600"
+    height="400"
+    title="Profil singkat penulis"
+  ></iframe>
+
+  <!-- cara 2: CSS — lebih fleksibel -->
+  <iframe
+    src="peta-lokasi.html"
+    style="width: 100%; height: 400px;"
+    title="Profil singkat penulis"
+  ></iframe>
+
+  <!-- portofolio.html -->
+  <iframe
+    src="peta-lokasi.html"
+    style="width: 100%; height: 400px; border: none;"
+    title="Profil singkat penulis"
+  ></iframe>
+
+  <iframe
+    src="peta-lokasi.html"
+    style="width: 100%; height: 400px; border: 2px solid #e2e8f0; border-radius: 8px;"
+    title="Profil singkat penulis"
+  ></iframe>
+
+  <!-- Contoh 3: iframe sebagai target link -->
+  <h2>Contoh 3: Iframe sebagai Target Link</h2>
+  <p class="label">Link dengan target="panel-preview" membuka halaman di dalam iframe yang memiliki name="panel-preview":</p>
+
+  <!-- portofolio.html -->
+  <nav>
+    <a href="proyek-smt.html" target="panel-preview">Sistem Manajemen Tugas</a>
+  </nav>
+
+  <iframe
+    name="panel-preview"
+    src="proyek-smt.html"
+    style="width: 100%; height: 500px; border: 1px solid #e2e8f0;"
+    title="Preview detail proyek"
+  ></iframe>
+
+  <!-- Contoh 4: atribut loading -->
+  <h2>Contoh 4: Atribut Loading</h2>
+  <p class="label">loading="lazy" menunda pemuatan iframe sampai mendekati viewport:</p>
+
+  <!-- portofolio.html -->
+  <!-- lazy: iframe baru dimuat saat mendekati viewport -->
+  <iframe
+    src="peta-lokasi.html"
+    loading="lazy"
+    style="width: 100%; height: 300px; border: none;"
+    title="Peta lokasi kantor"
+  ></iframe>
+
+  <!-- Contoh 5: keamanan dengan sandbox -->
+  <h2>Contoh 5: Atribut Sandbox</h2>
+  <p class="label">sandbox kosong memblokir semua izin; sandbox="allow-scripts" hanya mengizinkan JavaScript:</p>
+
+  <!-- portofolio.html — sandbox kosong, semua diblokir -->
+  <iframe
+    srcdoc="<h3 style='font-family:Arial;color:#92400e;margin:16px'>Konten Terisolasi</h3><p style='font-family:Arial;margin:0 16px'>iframe ini menggunakan sandbox. Script tidak bisa berjalan di sini.</p>"
+    sandbox
+    style="width: 300px; height: 120px; border: none;"
+    title="Widget cuaca hari ini"
+  ></iframe>
+
+  <!-- portofolio.html -->
+  <!-- izinkan hanya script, blokir semua yang lain -->
+  <iframe
+    srcdoc="<h3 style='font-family:Arial;color:#1e3a5f;margin:16px'>Demo Interaktif</h3><p style='font-family:Arial;margin:0 16px'>iframe ini menggunakan sandbox='allow-scripts'. JavaScript boleh berjalan.</p>"
+    sandbox="allow-scripts"
+    style="width: 100%; height: 120px; border: none;"
+    title="Demo interaktif proyek"
+  ></iframe>
+
+  <!-- Contoh 6: konten inline dengan srcdoc -->
+  <h2>Contoh 6: Konten Inline dengan Srcdoc</h2>
+  <p class="label">srcdoc memuat HTML langsung dari nilai atribut tanpa perlu file terpisah:</p>
+
+  <!-- portofolio.html -->
+  <iframe
+    srcdoc="<h2>Preview Sederhana</h2><p>Ini konten langsung dari atribut srcdoc.</p>"
+    style="width: 100%; height: 150px; border: 1px solid #e2e8f0;"
+    title="Contoh preview konten"
+  ></iframe>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budi Santoso — Pengembang Web Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+    section { margin-bottom: 60px; scroll-margin-top: 60px; }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 10px; }
+
+    /* Elemen code (inline) */
+    code {
+      background-color: #f1f5f9;
+      color: #be185d;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875em;
+    }
+
+    /* Elemen pre + code (blok) */
+    pre {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      padding: 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    /* Elemen kbd (keyboard input) */
+    kbd {
+      display: inline-block;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.8125em;
+      box-shadow: 0 1px 0 #94a3b8;
+    }
+
+    /* Elemen samp (sample output) */
+    samp {
+      display: inline-block;
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.875em;
+    }
+
+    /* Elemen var (variabel) */
+    var {
+      font-style: italic;
+      color: #7c3aed;
+    }
+
+    footer {
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#proyek">Proyek</a>
+    <a href="#panduan">Panduan</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <h1>Budi Santoso</h1>
+    <p>Pengembang Web Frontend</p>
+
+    <section id="proyek">
+      <h2>Proyek Terbaru</h2>
+
+      <!-- code: menyebut API atau fungsi secara inline -->
+      <article class="kartu-proyek">
+        <h3>Sistem Manajemen Tugas</h3>
+        <p>
+          Dibangun dengan HTML, CSS, dan JavaScript murni. State aplikasi
+          disimpan di <code>localStorage</code> sehingga tugas tidak hilang
+          saat halaman di-refresh.
+        </p>
+
+        <!-- pre + code: cuplikan kode multi-baris -->
+        <p>Contoh cara menyimpan dan memuat tugas:</p>
+        <pre><code>function simpanTugas(daftarTugas) {
+  const data = JSON.stringify(daftarTugas);
+  localStorage.setItem('tugas', data);
+}
+
+function muatTugas() {
+  const data = localStorage.getItem('tugas');
+  return data ? JSON.parse(data) : [];
+}</code></pre>
+
+        <!-- kbd: pintasan keyboard aplikasi -->
+        <p>
+          Tekan <kbd>Enter</kbd> untuk menambahkan tugas baru, atau
+          <kbd>Ctrl</kbd>+<kbd>Z</kbd> untuk membatalkan perubahan terakhir.
+        </p>
+
+        <!-- samp: contoh output yang ditampilkan aplikasi -->
+        <p>
+          Jika tugas berhasil disimpan, konsol menampilkan:
+          <samp>Tugas berhasil disimpan. Total: 5 tugas aktif.</samp>
+        </p>
+
+        <a href="https://github.com/budisantoso/task-app" target="_blank">Lihat di GitHub</a>
+      </article>
+
+      <!-- var: rumus atau variabel di deskripsi proyek -->
+      <article class="kartu-proyek">
+        <h3>Kalkulator Anggaran</h3>
+        <p>
+          Total pengeluaran dihitung dengan rumus:
+          <var>total</var> = <var>harga</var> &times; <var>jumlah</var> &minus; <var>diskon</var>.
+          Nilai <var>diskon</var> bernilai <code>0</code> jika total belanja
+          di bawah batas minimum.
+        </p>
+
+        <pre><code>function hitungTotal(harga, jumlah, diskon) {
+  const subtotal = harga * jumlah;
+  return subtotal - (subtotal >= 500000 ? diskon : 0);
+}</code></pre>
+
+        <!-- kbd: cara menggunakan kalkulator -->
+        <p>
+          Masukkan nilai di kolom yang tersedia, lalu tekan
+          <kbd>Tab</kbd> untuk berpindah kolom atau <kbd>Enter</kbd>
+          untuk menghitung.
+        </p>
+
+        <!-- samp: contoh output kalkulator -->
+        <p>
+          Hasil perhitungan untuk 3 item @Rp&nbsp;200.000 dengan diskon 10%:
+          <samp>Total: Rp 540.000 (diskon Rp 60.000 diterapkan)</samp>
+        </p>
+
+        <a href="https://github.com/budisantoso/budget-calc" target="_blank">Lihat di GitHub</a>
+      </article>
+    </section>
+
+    <section id="panduan">
+      <h2>Panduan Penggunaan</h2>
+
+      <article class="kartu-proyek">
+        <h3>Pintasan Keyboard</h3>
+        <p>Semua aplikasi mendukung pintasan berikut:</p>
+        <ul>
+          <li><kbd>Ctrl</kbd>+<kbd>S</kbd> &mdash; Simpan perubahan</li>
+          <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> &mdash; Batalkan aksi terakhir</li>
+          <li><kbd>Esc</kbd> &mdash; Tutup dialog</li>
+          <li><kbd>Tab</kbd> &mdash; Pindah ke elemen berikutnya</li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>
+      <small>&copy; 2026 Budi Santoso.</small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

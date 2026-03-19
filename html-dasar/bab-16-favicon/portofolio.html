@@ -1,0 +1,65 @@
+<!-- Dikembangkan dari portofolio.html Bab 15 — menambahkan favicon di <head> -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Abd. Asis</title>
+
+  <!-- favicon standar untuk tab browser -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- favicon PNG untuk browser modern -->
+  <link rel="icon" type="image/png" href="favicon-48x48.png" sizes="48x48">
+
+  <!-- ikon untuk home screen di perangkat Apple -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+</head>
+<body>
+
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#kontak">Kontak</a>
+    <a href="bio.html">Profil</a>
+  </nav>
+
+  <section id="tentang">
+    <h2>Tentang Saya</h2>
+    <img
+      src="gambar/profil.jpg"
+      alt="Foto profil Abd. Asis"
+      width="120"
+      height="120"
+    >
+    <p>Web developer yang sedang belajar HTML dari nol.</p>
+  </section>
+
+  <section id="proyek">
+    <h2>Proyek</h2>
+    <a href="detail/proyek-1.html" title="Lihat detail proyek pertama">
+      <img src="gambar/proyek-1-thumbnail.png" alt="Screenshot proyek pertama" width="200" height="130">
+    </a>
+    <a href="detail/proyek-2.html" title="Lihat detail proyek kedua">
+      <img src="gambar/proyek-2-thumbnail.png" alt="Screenshot proyek kedua" width="200" height="130">
+    </a>
+    <a href="detail/proyek-3.html" title="Lihat detail proyek ketiga">
+      <img src="gambar/proyek-3-thumbnail.png" alt="Screenshot proyek ketiga" width="200" height="130">
+    </a>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <p>
+      Tertarik bekerja sama?
+      <a href="mailto:kontak@contoh.dev">Kirim email</a> atau temukan saya di
+      <a href="https://github.com/abdasis" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+  </section>
+
+  <footer>
+    <small>&copy; 2026 Abd. Asis.</small>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!-- portofolio.html — contoh navigasi internal dengan anchor link -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Abd. Asis</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    nav {
+      position: sticky;
+      top: 0;
+      background: #1a1a2e;
+      padding: 12px 24px;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 40px 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <section id="tentang">
+    <h2>Tentang Saya</h2>
+    <p>Web developer yang sedang belajar HTML dari nol.</p>
+  </section>
+
+  <section id="proyek">
+    <h2>Proyek</h2>
+    <p>Kumpulan proyek yang dikerjakan selama belajar HTML.</p>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <p>
+      Tertarik bekerja sama?
+      <a href="mailto:kontak@contoh.dev">Kirim email</a> atau temukan saya di
+      <a href="https://github.com/abdasis" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </p>
+  </section>
+
+</body>
+</html>

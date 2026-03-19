@@ -1,0 +1,150 @@
+<!-- Dikembangkan dari bio.html Bab 11 — menambahkan warna dengan berbagai format -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abd. Asis</title>
+</head>
+<body style="background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, sans-serif; color: #1e293b;">
+
+  <!-- ===================== HEADER ===================== -->
+  <!-- HEX untuk warna eksak header -->
+  <header style="background-color: #1a1a2e; color: #ffffff; padding: 20px; text-align: center;">
+    <h1 id="nama" style="margin: 0 0 8px;">Abd. Asis</h1>
+    <p style="color: #bfdbfe; margin: 0;">
+      <a href="#kontak" style="color: #7eb8e0;">Langsung ke kontak</a>
+    </p>
+  </header>
+
+  <hr>
+
+  <!-- ===================== TENTANG SAYA ===================== -->
+  <!-- HEX untuk warna teks heading -->
+  <h2 id="tentang" style="color: #2d6a9f;">Tentang Saya</h2>
+  <p>Web developer yang sedang belajar HTML dari nol.</p>
+  <p>
+    Saat ini fokus memahami <i>web development</i> dari struktur paling dasar.
+    Prinsipnya: <i>learn by doing</i> — teori penting, tapi praktik yang membuat mahir.
+  </p>
+  <p>
+    Bukan sekadar membaca tutorial — saya <em>membangun</em> halaman nyata
+    sejak bab pertama.
+  </p>
+
+  <!-- ===================== KEAHLIAN ===================== -->
+  <!-- HSL untuk section dengan background — mudah buat varian lightness -->
+  <section id="keahlian" style="background-color: hsl(210, 20%, 95%); padding: 16px;">
+    <h2 style="color: hsl(210, 56%, 40%);">Keahlian</h2>
+
+    <!-- Versi daftar — dinonaktifkan sementara -->
+    <!--
+    <h3>Bahasa Pemrograman</h3>
+    <p>
+      Bahasa utama: <b>HTML</b>, <b>CSS</b>, dan <b>JavaScript</b>.
+      Juga familiar dengan
+      <abbr title="Application Programming Interface">API</abbr> dan
+      <abbr title="Representational State Transfer">REST</abbr>.
+    </p>
+    <h3>Tools</h3>
+    <p>VS Code dan Git untuk pengelolaan kode.</p>
+    -->
+
+    <!-- Versi tabel — aktif saat ini -->
+    <table>
+      <tr>
+        <th>Teknologi</th>
+        <th>Level</th>
+      </tr>
+      <tr>
+        <td><b>HTML</b> &amp; <b>CSS</b></td>
+        <td>Sedang dipelajari</td>
+      </tr>
+      <tr>
+        <!-- RGB untuk warna teks item daftar -->
+        <td style="color: rgb(45, 106, 159);"><b>JavaScript</b> <!-- ES2022+ --></td>
+        <td>Dasar</td>
+      </tr>
+      <tr>
+        <td><abbr title="Application Programming Interface">API</abbr></td>
+        <td>Dasar</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- ===================== PRESTASI ===================== -->
+  <h2 id="prestasi" style="color: #2d6a9f;">Prestasi</h2>
+  <p>
+    Berhasil menyelesaikan seluruh bab ebook HTML Dasar dan
+    <strong>membangun halaman portofolio dari nol</strong>. Prosesnya
+    mengajarkan bahwa konsistensi adalah <em>kunci</em> dalam belajar.
+  </p>
+
+  <!-- ===================== INSPIRASI ===================== -->
+  <h2 id="inspirasi" style="color: #2d6a9f;">Inspirasi</h2>
+  <figure>
+    <blockquote cite="https://id.wikiquote.org/wiki/Linus_Torvalds">
+      <p>Talk is cheap. Show me the code.</p>
+    </blockquote>
+    <figcaption>— Linus Torvalds</figcaption>
+  </figure>
+
+  <!-- Demo RGBA: tiga tingkat transparansi pada warna yang sama -->
+  <h2 style="color: #2d6a9f;">Demo Transparansi (RGBA)</h2>
+  <div style="background-color: rgba(45, 106, 159, 0.2); padding: 8px; margin-bottom: 4px;">alpha 0.2 — sangat transparan</div>
+  <div style="background-color: rgba(45, 106, 159, 0.5); padding: 8px; margin-bottom: 4px;">alpha 0.5 — setengah transparan</div>
+  <div style="background-color: rgba(45, 106, 159, 0.9); padding: 8px; color: white;">alpha 0.9 — hampir opak</div>
+
+  <!-- Demo palet HSL: satu hue, lima varian lightness -->
+  <h2 style="color: #2d6a9f;">Palet HSL (hue 210)</h2>
+  <div style="display: flex; gap: 8px; margin: 12px 0;">
+    <div style="background-color: hsl(210, 70%, 20%); width: 60px; height: 60px; border-radius: 4px;"></div>
+    <div style="background-color: hsl(210, 70%, 35%); width: 60px; height: 60px; border-radius: 4px;"></div>
+    <div style="background-color: hsl(210, 70%, 50%); width: 60px; height: 60px; border-radius: 4px;"></div>
+    <div style="background-color: hsl(210, 70%, 65%); width: 60px; height: 60px; border-radius: 4px;"></div>
+    <div style="background-color: hsl(210, 70%, 80%); width: 60px; height: 60px; border-radius: 4px;"></div>
+  </div>
+
+  <!-- ===================== BACAAN ===================== -->
+  <h2 id="bacaan" style="color: #2d6a9f;">Bacaan yang Berpengaruh</h2>
+  <ul>
+    <li><cite>Clean Code</cite> oleh Robert C. Martin</li>
+    <li><cite>The Pragmatic Programmer</cite> oleh David Thomas dan Andrew Hunt</li>
+  </ul>
+
+  <hr>
+
+  <!-- ===================== ALAMAT ===================== -->
+  <h2 id="alamat" style="color: #2d6a9f; background-color: #fffbf0; padding: 8px;">Alamat</h2>
+  <p>Jl. Perintis Kemerdekaan No. 45<br>Makassar, Sulawesi Selatan<br>90245</p>
+
+  <h2 id="catatan" style="color: #2d6a9f;">Catatan Kecil</h2>
+  <pre>
+Belajar itu seperti ngopi:
+    pertama terasa pahit,
+    lama-lama kamu tidak bisa hidup tanpanya.
+  </pre>
+
+  <hr>
+
+  <!-- ===================== KONTAK ===================== -->
+  <h2 id="kontak" style="color: #2d6a9f;">Kontak</h2>
+  <p>
+    <strong>Jangan hubungi lewat telepon.</strong> Saya lebih cepat merespons
+    via email atau pesan di GitHub.
+  </p>
+
+  <!-- ===================== FOOTER ===================== -->
+  <!-- RGBA untuk teks footer yang sedikit transparan di atas background gelap -->
+  <footer style="background-color: #1a1a2e; color: rgba(255,255,255,0.7); padding: 20px; margin-top: 20px;">
+    <address>
+      Hubungi saya via
+      <a href="mailto:kontak@contoh.dev" style="color: #7eb8e0;">kontak@contoh.dev</a>
+      atau temukan saya di
+      <a href="https://github.com/abdasis" style="color: #7eb8e0;">GitHub</a>.
+    </address>
+    <small>&copy; 2026 Abd. Asis. Semua hak dilindungi undang-undang.</small>
+  </footer>
+
+</body>
+</html>

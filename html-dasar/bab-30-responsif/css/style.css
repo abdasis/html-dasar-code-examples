@@ -1,0 +1,145 @@
+/* style.css — stylesheet responsif portofolio Budi Santoso */
+/* Pendekatan mobile-first: mulai dari layar kecil, tambah aturan untuk layar lebih besar */
+
+/* ===== BASE (mobile) ===== */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #1e3a5f;
+  padding: 12px 20px;
+  position: sticky;
+  top: 0;
+}
+
+.header-dalam {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.logo {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: #bfdbfe;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+nav a:hover { color: #ffffff; }
+
+.kontainer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.hero {
+  padding: 24px 0;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 32px;
+}
+
+h1, h2, h3 { color: #1e3a5f; }
+
+/* main: satu kolom di mobile */
+main {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.kartu-proyek {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: #ffffff;
+}
+
+/* Gambar responsif: tidak pernah melebihi lebar kontainer */
+.kartu-proyek img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.kartu-proyek h3 { margin: 0 0 8px; }
+.kartu-proyek p  { color: #374151; }
+.kartu-proyek a  { color: #2563eb; text-decoration: none; }
+.kartu-proyek a:hover { text-decoration: underline; }
+
+aside {
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+aside h2 { margin-top: 0; }
+aside ul { padding-left: 20px; color: #374151; }
+aside li { margin-bottom: 6px; }
+
+footer {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.875rem;
+  color: #64748b;
+}
+
+/* ===== TABLET (min-width: 600px) ===== */
+@media (min-width: 600px) {
+  .header-dalam {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+/* ===== DESKTOP (min-width: 768px) ===== */
+@media (min-width: 768px) {
+  .kontainer {
+    padding: 24px 20px;
+  }
+
+  /* Dua kolom: konten utama + sidebar */
+  main {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  #proyek {
+    flex: 3;
+  }
+
+  aside {
+    flex: 1;
+    position: sticky;
+    top: 72px;
+  }
+}

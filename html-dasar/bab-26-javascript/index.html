@@ -1,0 +1,110 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 26: JavaScript di HTML -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — JavaScript di HTML</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: inline script -->
+  <h2>Contoh 1: Inline Script</h2>
+  <p class="label">Script langsung di dalam elemen script — dieksekusi saat browser mencapai tag ini:</p>
+
+  <!-- portofolio.html -->
+  <script>
+    document.getElementById("nama-penulis").textContent = "Abd. Asis";
+  </script>
+
+  <!-- Contoh 2: script eksternal -->
+  <h2>Contoh 2: Script Eksternal</h2>
+  <p class="label">JavaScript di file terpisah, dihubungkan via atribut src:</p>
+
+  <!-- portofolio.html -->
+  <script src="portofolio.js"></script>
+
+  <!-- Contoh 3: mengubah isi elemen -->
+  <h2>Contoh 3: Mengubah Isi Elemen</h2>
+  <p class="label">innerHTML mengganti konten elemen termasuk tag HTML di dalamnya:</p>
+
+  <!-- portofolio.html -->
+  <h1 id="judul-halaman">Portofolio</h1>
+
+  <script>
+    document.getElementById("judul-halaman").innerHTML = "Portofolio <em>Abd. Asis</em>";
+  </script>
+
+  <!-- Contoh 4: mengubah gaya elemen -->
+  <h2>Contoh 4: Mengubah Gaya Elemen</h2>
+  <p class="label">style.color dan style.fontWeight mengubah tampilan elemen via JavaScript:</p>
+
+  <!-- portofolio.html -->
+  <p id="catatan-status">Sedang tersedia untuk proyek baru</p>
+
+  <script>
+    document.getElementById("catatan-status").style.color = "#16a34a";
+    document.getElementById("catatan-status").style.fontWeight = "600";
+  </script>
+
+  <!-- Contoh 5: mengubah nilai atribut -->
+  <h2>Contoh 5: Mengubah Nilai Atribut</h2>
+  <p class="label">Atribut src gambar diubah via JavaScript setelah halaman dimuat:</p>
+
+  <!-- portofolio.html -->
+  <img id="foto-profil" src="foto-lama.jpg" alt="Foto profil">
+
+  <script>
+    document.getElementById("foto-profil").src = "foto-baru.jpg";
+  </script>
+
+  <!-- Contoh 6: penempatan script yang bermasalah -->
+  <h2>Contoh 6: Penempatan Script — Bermasalah vs Benar</h2>
+  <p class="label">Script di head tanpa defer akan error karena elemen belum ada di DOM saat script berjalan. Gunakan defer atau letakkan script di akhir body:</p>
+
+  <!-- portofolio.html — cara yang direkomendasikan -->
+  <!-- (ditampilkan sebagai komentar agar tidak mengganggu halaman ini) -->
+  <!--
+  <head>
+    <meta charset="UTF-8">
+    <title>Portofolio Abd. Asis</title>
+    <script defer src="portofolio.js"></script>
+  </head>
+  <body>
+    <h1 id="judul-halaman">Portofolio</h1>
+    <p id="deskripsi">Developer web berbasis di Makassar.</p>
+  </body>
+  -->
+
+  <!-- Contoh 7: elemen noscript -->
+  <h2>Contoh 7: Elemen Noscript</h2>
+  <p class="label">noscript hanya ditampilkan jika JavaScript tidak aktif di browser:</p>
+
+  <!-- portofolio.html -->
+  <div id="daftar-proyek">
+    <!-- konten akan dimuat oleh JavaScript -->
+  </div>
+
+  <noscript>
+    <p>JavaScript tidak aktif di browser kamu. Silakan aktifkan JavaScript untuk melihat daftar proyek secara lengkap.</p>
+  </noscript>
+
+  <script defer src="muat-proyek.js"></script>
+
+  <!-- Contoh 8: type="module" -->
+  <h2>Contoh 8: Script untuk Modul</h2>
+  <p class="label">type="module" mengaktifkan sistem modul ES6 — otomatis berperilaku seperti defer:</p>
+
+  <!-- portofolio.html -->
+  <!-- (ditampilkan sebagai komentar karena file app.js tidak tersedia) -->
+  <!--
+  <script type="module" src="app.js"></script>
+  -->
+
+</body>
+</html>

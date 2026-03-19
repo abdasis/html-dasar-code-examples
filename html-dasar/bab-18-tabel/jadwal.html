@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Mingguan — Abd. Asis</title>
+    <style>
+      body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 900px; margin: 0 auto; padding: 20px; }
+      h1, h2 { color: #1e3a5f; }
+      table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+      th { background-color: #1e3a5f; color: #ffffff; padding: 10px 12px; text-align: center; }
+      td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: center; }
+      /* Zebra stripes */
+      tbody tr:nth-child(even) { background-color: #f1f5f9; }
+      tbody tr:hover { background-color: #dbeafe; }
+      .kegiatan-dua-hari { background-color: #bbf7d0 !important; }
+      a { color: #2563eb; }
+      footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; }
+    </style>
+  </head>
+  <body>
+
+    <h1>Jadwal Mingguan</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Waktu</th>
+          <th>Senin</th>
+          <th>Selasa</th>
+          <th>Rabu</th>
+          <th>Kamis</th>
+          <th>Jumat</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>08.00 – 10.00</td>
+          <td>HTML & CSS</td>
+          <td>JavaScript</td>
+          <td>HTML & CSS</td>
+          <td>JavaScript</td>
+          <td>Review</td>
+        </tr>
+        <tr>
+          <td>10.00 – 12.00</td>
+          <!-- rowspan untuk kegiatan yang berlangsung Selasa-Rabu -->
+          <td>Proyek</td>
+          <td rowspan="2" class="kegiatan-dua-hari">Hackathon<br>(Selasa & Rabu)</td>
+          <td rowspan="2" class="kegiatan-dua-hari">Hackathon<br>(lanjutan)</td>
+          <td>Proyek</td>
+          <td>Istirahat</td>
+        </tr>
+        <tr>
+          <td>13.00 – 15.00</td>
+          <td>Belajar Mandiri</td>
+          <td>Mentoring</td>
+          <td>Open Source</td>
+        </tr>
+        <tr>
+          <td>15.00 – 17.00</td>
+          <td>Olahraga</td>
+          <td>Olahraga</td>
+          <td>Olahraga</td>
+          <td>Olahraga</td>
+          <td>Bebas</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <small>&copy; 2026 Abd. Asis. | <a href="bio.html">Profil</a> | <a href="portofolio.html">Portofolio</a></small>
+    </footer>
+
+  </body>
+</html>

@@ -1,0 +1,147 @@
+<!-- Dikembangkan dari bio.html Bab 15 — menambahkan favicon di <head> -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Abd. Asis</title>
+
+  <!-- favicon standar untuk tab browser -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- favicon PNG untuk browser modern -->
+  <link rel="icon" type="image/png" href="favicon-48x48.png" sizes="48x48">
+
+  <!-- ikon untuk home screen di perangkat Apple -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header>
+    <h1 id="nama">Abd. Asis</h1>
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#prestasi">Prestasi</a>
+      <a href="#bacaan">Bacaan</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <p>
+      <a href="#kontak">Langsung ke kontak</a>
+    </p>
+  </header>
+
+  <hr>
+
+  <!-- ===================== TENTANG SAYA ===================== -->
+  <h2 id="tentang">Tentang Saya</h2>
+  <p>Web developer yang sedang belajar HTML dari nol.</p>
+  <p>
+    Saat ini fokus memahami <i>web development</i> dari struktur paling dasar.
+    Prinsipnya: <i>learn by doing</i> — teori penting, tapi praktik yang membuat mahir.
+  </p>
+  <p>
+    Bukan sekadar membaca tutorial — saya <em>membangun</em> halaman nyata
+    sejak bab pertama.
+  </p>
+
+  <a href="portofolio.html" class="tombol-tautan">Lihat Portofolio Saya</a>
+
+  <!-- ===================== KEAHLIAN ===================== -->
+  <section id="keahlian">
+    <h2>Keahlian</h2>
+
+    <!-- Versi daftar — dinonaktifkan sementara -->
+    <!--
+    <h3>Bahasa Pemrograman</h3>
+    <p>
+      Bahasa utama: <b>HTML</b>, <b>CSS</b>, dan <b>JavaScript</b>.
+      Juga familiar dengan
+      <abbr title="Application Programming Interface">API</abbr> dan
+      <abbr title="Representational State Transfer">REST</abbr>.
+    </p>
+    <h3>Tools</h3>
+    <p>VS Code dan Git untuk pengelolaan kode.</p>
+    -->
+
+    <!-- Versi tabel — aktif saat ini -->
+    <table>
+      <tr>
+        <th>Teknologi</th>
+        <th>Level</th>
+      </tr>
+      <tr>
+        <td><b>HTML</b> &amp; <b>CSS</b></td>
+        <td>Sedang dipelajari</td>
+      </tr>
+      <tr>
+        <td><b>JavaScript</b> <!-- ES2022+ --></td>
+        <td>Dasar</td>
+      </tr>
+      <tr>
+        <td><abbr title="Application Programming Interface">API</abbr></td>
+        <td>Dasar</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- ===================== PRESTASI ===================== -->
+  <h2 id="prestasi">Prestasi</h2>
+  <p>
+    Berhasil menyelesaikan seluruh bab ebook HTML Dasar dan
+    <strong>membangun halaman portofolio dari nol</strong>. Prosesnya
+    mengajarkan bahwa konsistensi adalah <em>kunci</em> dalam belajar.
+  </p>
+
+  <!-- ===================== INSPIRASI ===================== -->
+  <h2 id="inspirasi">Inspirasi</h2>
+  <figure>
+    <blockquote cite="https://id.wikiquote.org/wiki/Linus_Torvalds">
+      <p>Talk is cheap. Show me the code.</p>
+    </blockquote>
+    <figcaption>— Linus Torvalds</figcaption>
+  </figure>
+
+  <!-- ===================== BACAAN ===================== -->
+  <h2 id="bacaan">Bacaan yang Berpengaruh</h2>
+  <ul>
+    <li><cite>Clean Code</cite> oleh Robert C. Martin</li>
+    <li><cite>The Pragmatic Programmer</cite> oleh David Thomas dan Andrew Hunt</li>
+  </ul>
+
+  <hr>
+
+  <!-- ===================== ALAMAT ===================== -->
+  <h2 id="alamat">Alamat</h2>
+  <p>Jl. Perintis Kemerdekaan No. 45<br>Makassar, Sulawesi Selatan<br>90245</p>
+
+  <h2 id="catatan">Catatan Kecil</h2>
+  <pre>
+Belajar itu seperti ngopi:
+    pertama terasa pahit,
+    lama-lama kamu tidak bisa hidup tanpanya.
+  </pre>
+
+  <hr>
+
+  <!-- ===================== KONTAK ===================== -->
+  <h2 id="kontak">Kontak</h2>
+  <p>
+    <strong>Jangan hubungi lewat telepon.</strong> Saya lebih cepat merespons
+    via email atau pesan di GitHub.
+  </p>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer>
+    <address>
+      Hubungi saya via
+      <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a>
+      atau temukan saya di
+      <a href="https://github.com/abdasis" target="_blank" rel="noopener noreferrer">GitHub</a>.
+    </address>
+    <small>&copy; 2026 Abd. Asis. Semua hak dilindungi undang-undang.</small>
+  </footer>
+
+</body>
+</html>

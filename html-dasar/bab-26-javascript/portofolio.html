@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Abd. Asis Dev</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    nav a:hover { color: #ffffff; }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+    section { margin-bottom: 60px; scroll-margin-top: 60px; }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 8px; }
+
+    .status-ketersediaan {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.875rem;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+
+    .status-tersedia {
+      background-color: #dcfce7;
+      color: #166534;
+    }
+
+    .daftar-proyek-loading {
+      padding: 16px;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      color: #1d4ed8;
+    }
+
+    footer {
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+      margin-top: 40px;
+    }
+
+    a { color: #2563eb; }
+  </style>
+  <!-- Script dengan defer: dimuat paralel, dieksekusi setelah HTML selesai diparse -->
+  <script defer src="portofolio.js"></script>
+</head>
+<body>
+
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <!-- JavaScript mengubah teks elemen ini -->
+    <h1 id="judul-halaman">Memuat...</h1>
+
+    <section id="tentang">
+      <h2>Tentang Saya</h2>
+
+      <!-- JavaScript mengubah gaya elemen ini -->
+      <p id="status-ketersediaan">Mengecek status...</p>
+
+      <!-- JavaScript mengubah atribut src elemen ini -->
+      <img
+        id="foto-profil"
+        src="img/foto-placeholder.jpg"
+        alt="Foto profil Abd. Asis"
+        width="120"
+        height="120"
+        style="border-radius: 50%; border: 3px solid #e2e8f0;"
+      >
+    </section>
+
+    <section id="proyek">
+      <h2>Proyek Terbaru</h2>
+
+      <!-- JavaScript akan mengisi konten daftar proyek ini -->
+      <div id="daftar-proyek">
+        <p class="daftar-proyek-loading">Memuat daftar proyek...</p>
+      </div>
+
+      <!-- Fallback untuk pengguna tanpa JavaScript -->
+      <noscript>
+        <p>JavaScript tidak aktif di browser kamu. Silakan aktifkan JavaScript untuk melihat daftar proyek secara lengkap.</p>
+        <div class="kartu-proyek">
+          <h3>Sistem Manajemen Tugas</h3>
+          <p>Aplikasi web untuk mengelola tugas harian.</p>
+        </div>
+        <div class="kartu-proyek">
+          <h3>Katalog Buku Digital</h3>
+          <p>Platform pencarian dan ulasan buku digital.</p>
+        </div>
+      </noscript>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <p>
+        Hubungi saya di
+        <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a>
+      </p>
+    </section>
+
+    <footer>
+      <small>&copy; <span id="tahun-sekarang">2026</span> Abd. Asis.</small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

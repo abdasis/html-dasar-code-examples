@@ -1,0 +1,135 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 22: Class -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Atribut Class</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+
+    /* Contoh 1 & 2 — kartu proyek */
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background-color: #f8fafc;
+    }
+    .kartu-proyek h3 { margin-top: 0; color: #1e293b; }
+    .kartu-proyek a  { color: #3b82f6; }
+
+    /* Contoh 3 — multi class: kartu unggulan */
+    .kartu-unggulan {
+      border-color: #3b82f6;
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.15);
+      background-color: #eff6ff;
+    }
+
+    /* Contoh 4 — class di berbagai elemen */
+    .judul-section { border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
+    .teks-muted    { color: #64748b; font-size: 0.9rem; }
+    .tombol-utama  {
+      display: inline-block;
+      background-color: #2563eb;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .foto-profil   { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; }
+
+    /* Contoh 5 — penamaan semantik */
+    .status-selesai      { color: #16a34a; font-weight: bold; }
+    .status-dalam-proses { color: #d97706; font-weight: bold; }
+
+    /* Contoh 6 — teks singkat */
+    .teks-singkat {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0 0 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: class berlaku ke banyak elemen -->
+  <h2>Contoh 1: Satu Class, Banyak Elemen</h2>
+  <p class="label">CSS .kartu-proyek berlaku ke kedua div sekaligus:</p>
+
+  <div class="kartu-proyek">
+    <h3>Sistem Manajemen Tugas</h3>
+    <p>Aplikasi web untuk mengelola tugas tim.</p>
+  </div>
+  <div class="kartu-proyek">
+    <h3>Kalkulator Tagihan</h3>
+    <p>Tool untuk menghitung tagihan bersama.</p>
+  </div>
+
+  <!-- Contoh 2: class bisa dipasang ke elemen apapun -->
+  <h2>Contoh 2: Class di Berbagai Elemen</h2>
+
+  <h3 class="judul-section">Proyek Terbaru</h3>
+  <p class="teks-muted">Diperbarui Maret 2026</p>
+  <a class="tombol-utama" href="#">Hubungi Saya</a>
+
+  <!-- Contoh 3: satu elemen, banyak class -->
+  <h2>Contoh 3: Satu Elemen, Banyak Class</h2>
+  <p class="label">Kartu pertama biasa; kartu kedua punya dua class (kartu-proyek + kartu-unggulan):</p>
+
+  <div class="kartu-proyek">
+    <h3>Dashboard Admin</h3>
+    <p>Antarmuka admin berbasis React dan REST API.</p>
+  </div>
+
+  <div class="kartu-proyek kartu-unggulan">
+    <h3>Platform E-Learning</h3>
+    <p>Sistem manajemen kursus untuk 10.000+ pengguna aktif.</p>
+  </div>
+
+  <!-- Contoh 4: penamaan semantik vs visual -->
+  <h2>Contoh 4: Penamaan Class Semantik</h2>
+  <p class="label">Nama mendeskripsikan tujuan, bukan tampilan:</p>
+
+  <p><span class="status-selesai">Selesai</span> — Platform E-Learning</p>
+  <p><span class="status-dalam-proses">Dalam Proses</span> — Aplikasi Catatan</p>
+
+  <!-- Contoh 5: class dan JavaScript -->
+  <h2>Contoh 5: Class dan JavaScript</h2>
+  <p class="label">Tombol ini ditemukan oleh JavaScript via class:</p>
+
+  <div class="kartu-proyek">
+    <h3>Sistem Manajemen Tugas</h3>
+    <button class="tombol-detail" style="cursor:pointer; padding: 6px 14px; border: 1px solid #3b82f6; border-radius: 4px; background: white; color: #3b82f6;">Lihat Detail</button>
+  </div>
+
+  <script>
+    const semuaTombol = document.querySelectorAll(".tombol-detail");
+    semuaTombol.forEach(function(tombol) {
+      tombol.addEventListener("click", function() {
+        alert("Tombol ditemukan via class .tombol-detail");
+      });
+    });
+  </script>
+
+  <!-- Contoh 6: class teks-singkat -->
+  <h2>Contoh 6: Membatasi Teks dengan Class</h2>
+  <p class="label">class teks-singkat membatasi paragraf hanya dua baris:</p>
+
+  <div class="kartu-proyek">
+    <h3>Platform E-Learning</h3>
+    <p class="teks-singkat">
+      Sistem manajemen kursus online yang digunakan oleh lebih dari 10.000 pengguna aktif
+      di seluruh Indonesia. Dibangun dengan performa dan aksesibilitas sebagai prioritas utama.
+      Mendukung video streaming, kuis interaktif, dan sertifikat digital.
+    </p>
+    <a href="#">Lihat Proyek</a>
+  </div>
+
+</body>
+</html>

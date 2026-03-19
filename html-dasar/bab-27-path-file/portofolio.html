@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Budi Santoso</title>
+  <!-- Path relatif: stylesheet di subfolder css/ -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="portofolio.html">Beranda</a>
+    <a href="halaman/tentang.html">Tentang</a>
+    <a href="halaman/kontak.html">Kontak</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <header>
+      <!-- Path relatif: gambar di subfolder img/ -->
+      <img
+        src="img/foto-budi.jpg"
+        alt="Foto profil Budi Santoso"
+        width="100"
+        height="100"
+      >
+      <div>
+        <h1>Budi Santoso</h1>
+        <p>Pengembang Web Frontend</p>
+      </div>
+    </header>
+
+    <main>
+      <section id="proyek">
+        <h2>Proyek Terbaru</h2>
+
+        <article class="kartu-proyek">
+          <h3>Sistem Manajemen Tugas</h3>
+          <!-- Path relatif: gambar di subfolder img/ -->
+          <img
+            src="img/screenshot-task-app.jpg"
+            alt="Screenshot aplikasi manajemen tugas"
+            width="400"
+            height="225"
+          >
+          <p>Aplikasi web untuk mengelola tugas harian.</p>
+          <!-- Path absolut: tautan ke repositori eksternal -->
+          <a href="https://github.com/budisantoso/task-app" target="_blank">
+            Lihat di GitHub
+          </a>
+        </article>
+
+        <article class="kartu-proyek">
+          <h3>Dashboard Cuaca</h3>
+          <img
+            src="img/screenshot-cuaca.jpg"
+            alt="Screenshot dashboard cuaca"
+            width="400"
+            height="225"
+          >
+          <p>Dashboard cuaca real-time menggunakan Fetch API.</p>
+          <a href="https://github.com/budisantoso/weather-dashboard" target="_blank">
+            Lihat di GitHub
+          </a>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <small>&copy; 2026 Budi Santoso.</small>
+    </footer>
+
+  </div>
+
+  <!-- Path relatif: script di subfolder js/ -->
+  <script defer src="js/portofolio.js"></script>
+
+</body>
+</html>

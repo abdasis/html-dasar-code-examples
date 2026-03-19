@@ -1,0 +1,92 @@
+<!-- Dikembangkan dari portofolio.html Bab 18 — menambahkan daftar proyek dengan ul -->
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio — Abd. Asis Dev</title>
+    <style>
+      body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 760px; margin: 0 auto; padding: 20px; }
+      h1, h2 { color: #1e3a5f; }
+      footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; }
+      a { color: #2563eb; }
+      /* tabel ringkasan dari bab 18 */
+      table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+      thead th { background-color: #1e3a5f; color: #fff; padding: 10px 14px; text-align: left; border-bottom: none; }
+      td, tbody th { border-bottom: 1px solid #e2e8f0; padding: 10px 14px; }
+      tbody tr:nth-child(even) { background-color: #f1f5f9; }
+      tbody tr:hover { background-color: #dbeafe; }
+      caption { caption-side: top; padding: 6px 0; font-weight: bold; color: #555; text-align: left; }
+      /* ul proyek — bab 19 */
+      ul.daftar-proyek { list-style-type: disc; padding-left: 20px; }
+      ul.daftar-proyek li { margin-bottom: 10px; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+
+    <h1>Portofolio</h1>
+    <p>Kumpulan proyek Abd. Asis.</p>
+
+    <!-- tabel ringkasan proyek sudah ada sejak bab 18 -->
+    <h2>Proyek Pilihan</h2>
+
+    <table>
+      <caption>Ringkasan Proyek</caption>
+      <thead>
+        <tr>
+          <th>Nama Proyek</th>
+          <th>Teknologi</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Platform E-Learning</td>
+          <td>React, Node.js</td>
+          <td>Selesai</td>
+        </tr>
+        <tr>
+          <td>Dashboard Admin</td>
+          <td>React, Tailwind CSS</td>
+          <td>Selesai</td>
+        </tr>
+        <tr>
+          <td>Aplikasi Catatan</td>
+          <td>HTML, CSS, JavaScript</td>
+          <td>Dalam pengerjaan</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3">Total: 3 proyek — 2 selesai, 1 dalam pengerjaan</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- section baru bab 19: ul daftar proyek dengan deskripsi -->
+    <h2>Daftar Proyek</h2>
+    <ul class="daftar-proyek">
+      <li>
+        <strong>Platform E-Learning</strong> — sistem manajemen kursus online
+        yang digunakan oleh lebih dari 10.000 pengguna aktif di seluruh Indonesia.
+      </li>
+      <li>
+        <strong>Dashboard Admin</strong> — antarmuka manajemen konten internal
+        berbasis React dan REST API dengan tampilan responsif.
+      </li>
+      <li>
+        <strong>Website Portofolio</strong> — website pribadi yang menampilkan
+        koleksi proyek, keahlian, dan informasi kontak.
+      </li>
+      <li>
+        <strong>Aplikasi Pencatatan</strong> — aplikasi pencatatan tugas harian
+        berbasis localStorage dengan fitur drag-and-drop.
+      </li>
+    </ul>
+
+    <footer>
+      <small>&copy; 2026 Abd. Asis.</small>
+    </footer>
+
+  </body>
+</html>

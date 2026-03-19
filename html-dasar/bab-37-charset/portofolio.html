@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <!-- Deklarasi charset UTF-8 — selalu di baris paling awal di head -->
+  <!-- UTF-8 mendukung semua karakter: Latin, Arab, Cina, Jepang, emoji, dll. -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budi Santoso &mdash; Pengembang Web Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+    section { margin-bottom: 60px; scroll-margin-top: 60px; }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 10px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; }
+    .kartu-proyek a:hover { text-decoration: underline; }
+
+    /* Panel demo karakter multibahasa */
+    .panel-karakter {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin: 12px 0;
+    }
+
+    .panel-karakter h4 {
+      margin: 0 0 10px;
+      font-size: 0.9rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .grid-karakter {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 8px;
+    }
+
+    .item-karakter {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .item-karakter .karakter {
+      font-size: 1.5rem;
+      display: block;
+    }
+
+    .item-karakter .label {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+
+    footer {
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#proyek">Proyek</a>
+    <a href="#klien">Klien Global</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <!-- UTF-8 memungkinkan karakter non-ASCII langsung di HTML -->
+    <h1>Budi Santoso</h1>
+    <p>Pengembang Web Frontend &mdash; Jakarta</p>
+
+    <section id="proyek">
+      <h2>Proyek Terbaru</h2>
+
+      <!-- Karakter khusus Bahasa Indonesia ditampilkan tanpa masalah -->
+      <article class="kartu-proyek">
+        <h3>Sistem Manajemen Tugas</h3>
+        <p>
+          Aplikasi web yang membantu tim mengorganisir pekerjaan dengan
+          antarmuka yang intuitif. Mendukung karakter Unicode penuh termasuk
+          nama-nama dengan aksara khusus: Ñoño García, Ünsal Öztürk,
+          Nguyễn Văn An.
+        </p>
+        <a href="https://github.com/budisantoso/task-app" target="_blank">Lihat di GitHub</a>
+      </article>
+
+      <article class="kartu-proyek">
+        <h3>Platform Multibahasa</h3>
+        <p>
+          Platform konten yang mendukung berbagai bahasa secara bersamaan,
+          mulai dari bahasa Latin hingga skrip non-Latin.
+        </p>
+
+        <!-- Demo karakter dari berbagai bahasa, semua ditampilkan berkat UTF-8 -->
+        <div class="panel-karakter">
+          <h4>Contoh karakter yang didukung UTF-8</h4>
+          <div class="grid-karakter">
+            <div class="item-karakter">
+              <span class="karakter">Bahasa</span>
+              <span class="label">Indonesia</span>
+            </div>
+            <div class="item-karakter">
+              <span class="karakter">العربية</span>
+              <span class="label">Arab</span>
+            </div>
+            <div class="item-karakter">
+              <span class="karakter">日本語</span>
+              <span class="label">Jepang</span>
+            </div>
+            <div class="item-karakter">
+              <span class="karakter">中文</span>
+              <span class="label">Mandarin</span>
+            </div>
+            <div class="item-karakter">
+              <span class="karakter">한국어</span>
+              <span class="label">Korea</span>
+            </div>
+            <div class="item-karakter">
+              <span class="karakter">Ελληνικά</span>
+              <span class="label">Yunani</span>
+            </div>
+            <div class="item-karakter">
+              <span class="karakter">Русский</span>
+              <span class="label">Rusia</span>
+            </div>
+            <div class="item-karakter">
+              <span class="karakter">™ © ® ±</span>
+              <span class="label">Simbol</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://github.com/budisantoso/multilang-platform" target="_blank">Lihat di GitHub</a>
+      </article>
+    </section>
+
+    <section id="klien">
+      <h2>Klien Global</h2>
+      <p>
+        Saya pernah mengerjakan proyek untuk klien dari berbagai negara.
+        UTF-8 memastikan nama dan konten mereka ditampilkan dengan benar:
+      </p>
+      <ul>
+        <li>Mäkinen &amp; Virtanen Oy &mdash; Finlandia</li>
+        <li>Château Beaupré &mdash; Prancis</li>
+        <li>株式会社サンプル &mdash; Jepang</li>
+        <li>Müller GmbH &mdash; Jerman</li>
+      </ul>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <address>
+        <a href="mailto:budi@budisantoso.dev">budi@budisantoso.dev</a>
+      </address>
+    </section>
+
+    <footer>
+      <small>&copy; 2026 Budi Santoso.</small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

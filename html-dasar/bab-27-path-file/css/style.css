@@ -1,0 +1,67 @@
+/* style.css — stylesheet utama portofolio Budi Santoso */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+nav {
+  background-color: #1e3a5f;
+  padding: 12px 24px;
+}
+
+nav a {
+  color: #bfdbfe;
+  text-decoration: none;
+  margin-right: 20px;
+  font-weight: bold;
+}
+
+.kontainer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 40px;
+}
+
+header img {
+  border-radius: 50%;
+  border: 3px solid #e2e8f0;
+}
+
+h1, h2, h3 { color: #1e3a5f; }
+
+.kartu-proyek {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  background-color: #ffffff;
+}
+
+.kartu-proyek img {
+  max-width: 100%;
+  border-radius: 4px;
+  margin-bottom: 8px;
+}
+
+.kartu-proyek a { color: #2563eb; }
+
+footer {
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.875rem;
+  color: #64748b;
+  margin-top: 40px;
+}

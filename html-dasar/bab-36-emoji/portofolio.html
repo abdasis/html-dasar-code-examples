@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budi Santoso &mdash; Pengembang Web Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+    section { margin-bottom: 60px; scroll-margin-top: 60px; }
+
+    /* Heading dengan emoji sebagai ikon visual */
+    .heading-ikon {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .heading-ikon .ikon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 10px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; }
+    .kartu-proyek a:hover { text-decoration: underline; }
+
+    /* Notifikasi status dengan emoji */
+    .notif {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .notif-sukses {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+    }
+
+    .notif-error {
+      background-color: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
+    .notif-info {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e40af;
+    }
+
+    /* Daftar fitur dengan emoji sebagai bullet */
+    .daftar-fitur {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0;
+    }
+
+    .daftar-fitur li {
+      padding: 6px 0;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 0.9rem;
+    }
+
+    .daftar-fitur li:last-child { border-bottom: none; }
+
+    footer {
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#proyek">Proyek</a>
+    <a href="#status">Status</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <h1>Budi Santoso</h1>
+    <p>Pengembang Web Frontend &mdash; Jakarta</p>
+
+    <section id="proyek">
+      <!-- Heading dengan emoji sebagai ikon visual -->
+      <h2>
+        <span class="heading-ikon">
+          <!-- Emoji "briefcase" sebagai ikon proyek, dengan aria-hidden agar screen reader melewatinya -->
+          <span class="ikon" aria-hidden="true">&#128188;</span>
+          Proyek Terbaru
+        </span>
+      </h2>
+
+      <article class="kartu-proyek">
+        <h3>Sistem Manajemen Tugas</h3>
+        <p>Aplikasi web untuk mengelola tugas harian.</p>
+
+        <!-- Daftar fitur dengan emoji sebagai bullet -->
+        <ul class="daftar-fitur" aria-label="Fitur aplikasi manajemen tugas">
+          <li>
+            <!-- aria-hidden pada emoji dekoratif -->
+            <span aria-hidden="true">&#128274; </span>Data tersimpan di localStorage
+          </li>
+          <li>
+            <span aria-hidden="true">&#9889; </span>Performa tinggi tanpa framework
+          </li>
+          <li>
+            <span aria-hidden="true">&#128241; </span>Tampilan responsif untuk semua perangkat
+          </li>
+        </ul>
+
+        <a href="https://github.com/budisantoso/task-app" target="_blank">Lihat di GitHub</a>
+      </article>
+
+      <article class="kartu-proyek">
+        <h3>Dashboard Cuaca</h3>
+        <p>Dashboard cuaca real-time menggunakan Fetch API.</p>
+
+        <ul class="daftar-fitur" aria-label="Fitur dashboard cuaca">
+          <li><span aria-hidden="true">&#127757; </span>Data dari OpenWeatherMap API</li>
+          <li><span aria-hidden="true">&#8987; </span>Diperbarui otomatis setiap 10 menit</li>
+          <li><span aria-hidden="true">&#128241; </span>Tampilan responsif</li>
+        </ul>
+
+        <a href="https://github.com/budisantoso/weather-dashboard" target="_blank">Lihat di GitHub</a>
+      </article>
+    </section>
+
+    <!-- Notifikasi status dengan emoji -->
+    <section id="status">
+      <h2>
+        <span class="heading-ikon">
+          <span class="ikon" aria-hidden="true">&#128276;</span>
+          Status Proyek
+        </span>
+      </h2>
+
+      <div class="notif notif-sukses" role="status">
+        <span aria-hidden="true">&#9989;</span>
+        <span>Sistem Manajemen Tugas: versi 2.1.0 berhasil dirilis.</span>
+      </div>
+
+      <div class="notif notif-info" role="status">
+        <span aria-hidden="true">&#8505;</span>
+        <span>Dashboard Cuaca: sedang dalam pengembangan fitur multi-kota.</span>
+      </div>
+
+      <div class="notif notif-error" role="alert">
+        <span aria-hidden="true">&#10060;</span>
+        <span>Kalkulator Anggaran: perbaikan bug ekspor CSV sedang berlangsung.</span>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <h2>
+        <span class="heading-ikon">
+          <span class="ikon" aria-hidden="true">&#128222;</span>
+          Kontak
+        </span>
+      </h2>
+      <address>
+        <a href="mailto:budi@budisantoso.dev">budi@budisantoso.dev</a>
+      </address>
+    </section>
+
+    <footer>
+      <small>&copy; 2026 Budi Santoso.</small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

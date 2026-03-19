@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hubungi Budi - Portofolio</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <h1>Hubungi Saya</h1>
+    <p>Tertarik bekerja sama? Kirim pesan melalui form di bawah ini.</p>
+
+    <form
+      name="form-kontak"
+      action="/kirim-pesan"
+      method="POST"
+      autocomplete="on"
+    >
+      <label for="nama-pengirim">Nama Lengkap:</label>
+      <input type="text" id="nama-pengirim" name="nama" />
+
+      <label for="email-pengirim">Alamat Email:</label>
+      <input type="email" id="email-pengirim" name="email" />
+
+      <label for="subjek-pesan">Subjek:</label>
+      <input type="text" id="subjek-pesan" name="subjek" />
+
+      <label for="isi-pesan">Pesan:</label>
+      <textarea id="isi-pesan" name="pesan"></textarea>
+
+      <button type="submit">Kirim Pesan</button>
+    </form>
+
+    <script>
+      const form = document.forms['form-kontak'];
+      console.log(form.method);  // "post"
+    </script>
+  </body>
+</html>

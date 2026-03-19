@@ -1,0 +1,115 @@
+/* style.css — stylesheet portofolio Budi Santoso
+   Mengikuti panduan gaya: nama class huruf kecil dengan strip,
+   indentasi 2 spasi, properti dikelompokkan secara logis */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background-color: #1e3a5f;
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+}
+
+.header-dalam {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.125rem;
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: #bfdbfe;
+  text-decoration: none;
+}
+
+nav a:hover { color: #ffffff; }
+
+.kontainer {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 20px;
+}
+
+h1, h2, h3 { color: #1e3a5f; }
+
+main {
+  display: flex;
+  gap: 32px;
+  align-items: flex-start;
+  margin-bottom: 48px;
+}
+
+#proyek { flex: 3; }
+
+.kartu-proyek {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+  background-color: #ffffff;
+}
+
+.kartu-proyek h3 { margin: 0 0 10px; }
+
+.kartu-proyek img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.kartu-proyek ul { color: #374151; }
+.kartu-proyek a  { color: #2563eb; text-decoration: none; font-size: 0.875rem; }
+.kartu-proyek a:hover { text-decoration: underline; }
+
+aside {
+  flex: 1;
+  background-color: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 16px;
+  position: sticky;
+  top: 56px;
+}
+
+aside h2 { margin-top: 0; }
+aside ul { padding-left: 20px; color: #374151; }
+aside li { margin-bottom: 6px; }
+
+#kontak {
+  margin-bottom: 40px;
+}
+
+address { font-style: normal; }
+address a { color: #2563eb; }
+
+footer {
+  padding-top: 16px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.875rem;
+  color: #64748b;
+}

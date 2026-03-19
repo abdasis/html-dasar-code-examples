@@ -1,0 +1,68 @@
+/* style.css — dikembangkan dari Bab 13, ditambahkan styling tautan */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f9fafb;
+  color: #344054;
+  margin: 0;
+}
+
+header {
+  background-color: #1a1a2e;
+  color: #ffffff;
+  padding: 24px;
+}
+
+header h1 {
+  margin: 0;
+}
+
+section {
+  padding: 24px;
+}
+
+h2 {
+  color: #2d6a9f;
+}
+
+/* tautan yang belum dikunjungi */
+a:link {
+  color: #2d6a9f;
+  text-decoration: none;
+}
+
+/* tautan yang sudah dikunjungi */
+a:visited {
+  color: #6b4fa0;
+}
+
+/* tautan saat kursor di atasnya */
+a:hover {
+  color: #1a4a7a;
+  text-decoration: underline;
+}
+
+/* tautan saat sedang diklik */
+a:active {
+  color: #c0392b;
+}
+
+/* tautan bergaya tombol */
+.tombol-tautan {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #2d6a9f;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.tombol-tautan:hover {
+  background-color: #1a4a7a;
+}
+
+footer {
+  background-color: #1a1a2e;
+  color: rgba(255, 255, 255, 0.7);
+  padding: 20px 24px;
+}

@@ -1,0 +1,94 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 24: Tombol -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Tombol</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; max-width: 860px; margin: 0 auto; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+
+    /* Kartu proyek */
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+      max-width: 480px;
+    }
+    .kartu-proyek h3 { margin: 0 0 8px; color: #1e3a5f; }
+    .kartu-proyek p  { margin: 0 0 10px; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: elemen button dasar -->
+  <h2>Contoh 1: Elemen Button</h2>
+  <p class="label">Button bisa berisi teks biasa atau elemen HTML lain di dalamnya:</p>
+
+  <!-- portofolio.html — bagian form kontak -->
+  <button>Kirim Pesan</button>
+
+  <!-- tombol dengan ikon di dalamnya tetap valid HTML -->
+  <button>
+    <img src="/icons/send.svg" alt=""> Kirim Pesan
+  </button>
+
+  <!-- Contoh 2: tombol disabled -->
+  <h2>Contoh 2: Tombol yang Dinonaktifkan</h2>
+  <p class="label">Atribut disabled membuat tombol tidak bisa diklik:</p>
+
+  <!-- portofolio.html -->
+  <button type="submit" disabled>Kirim Pesan</button>
+
+  <!-- Contoh 3: tombol di luar form — toggle konten kartu -->
+  <h2>Contoh 3: Tombol di Luar Form</h2>
+  <p class="label">type="button" mengontrol tampilan konten tanpa pengiriman data:</p>
+
+  <!-- portofolio.html -->
+  <section id="proyek">
+    <h2>Proyek</h2>
+    <div class="kartu-proyek" id="kartu-smt">
+      <h3>Sistem Manajemen Tugas</h3>
+      <p class="ringkasan">Aplikasi web untuk mengelola tugas tim secara kolaboratif.</p>
+      <p class="detail" style="display: none;">
+        Dibangun dengan React dan Node.js. Fitur: papan Kanban, penugasan anggota,
+        notifikasi real-time, dan laporan mingguan otomatis.
+      </p>
+      <button type="button" id="tombol-detail-smt">Lihat Selengkapnya</button>
+    </div>
+  </section>
+
+  <script>
+    const tombol = document.getElementById("tombol-detail-smt");
+    const detail = document.querySelector("#kartu-smt .detail");
+    const ringkasan = document.querySelector("#kartu-smt .ringkasan");
+
+    tombol.addEventListener("click", function() {
+      if (detail.style.display === "none") {
+        detail.style.display = "block";
+        ringkasan.style.display = "none";
+        tombol.textContent = "Sembunyikan";
+      } else {
+        detail.style.display = "none";
+        ringkasan.style.display = "block";
+        tombol.textContent = "Lihat Selengkapnya";
+      }
+    });
+  </script>
+
+  <!-- Contoh 4: button vs input type button -->
+  <h2>Contoh 4: Button vs Input Type Button</h2>
+  <p class="label">input type="button" hanya bisa menampilkan teks via value; button bisa menampung HTML apa saja:</p>
+
+  <!-- cara lama — masih valid tapi terbatas -->
+  <input type="button" value="Kirim Pesan">
+
+  <!-- cara modern — bisa berisi HTML apa saja -->
+  <button type="button">Kirim Pesan</button>
+
+</body>
+</html>

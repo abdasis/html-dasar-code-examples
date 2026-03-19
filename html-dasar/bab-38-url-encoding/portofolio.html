@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budi Santoso &mdash; Pengembang Web Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+    section { margin-bottom: 60px; scroll-margin-top: 60px; }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 10px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; }
+    .kartu-proyek a:hover { text-decoration: underline; }
+
+    code {
+      background-color: #f1f5f9;
+      color: #be185d;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.875em;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Form pencarian */
+    .form-cari {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .form-cari input[type="search"] {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .form-cari button {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .form-cari button:hover { background-color: #1d4ed8; }
+
+    /* Contoh URL encoding */
+    .contoh-url {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 0.875rem;
+    }
+
+    .contoh-url .label {
+      font-size: 0.75rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .contoh-url .url-sebelum {
+      color: #dc2626;
+      font-family: 'Courier New', monospace;
+      word-break: break-all;
+    }
+
+    .contoh-url .url-sesudah {
+      color: #166534;
+      font-family: 'Courier New', monospace;
+      word-break: break-all;
+      margin-top: 6px;
+    }
+
+    .contoh-url .panah {
+      color: #64748b;
+      margin: 4px 0;
+    }
+
+    /* Tag kategori dalam link -->
+    .daftar-kategori {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0;
+    }
+
+    .daftar-kategori a {
+      display: inline-block;
+      background-color: #eff6ff;
+      color: #1d4ed8;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      text-decoration: none;
+      border: 1px solid #bfdbfe;
+    }
+
+    .daftar-kategori a:hover { background-color: #dbeafe; }
+
+    footer {
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#proyek">Proyek</a>
+    <a href="#demo">Demo URL</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <h1>Budi Santoso</h1>
+    <p>Pengembang Web Frontend &mdash; Jakarta</p>
+
+    <section id="proyek">
+      <h2>Proyek Terbaru</h2>
+
+      <!-- Form pencarian: input pengguna di-encode otomatis oleh browser -->
+      <form action="/cari" method="get" class="form-cari" role="search">
+        <label for="kata-kunci" class="sr-only">Cari proyek</label>
+        <input
+          type="search"
+          id="kata-kunci"
+          name="q"
+          placeholder="Cari proyek..."
+          value=""
+        >
+        <button type="submit">Cari</button>
+      </form>
+
+      <!-- Tag kategori dengan URL yang benar: & ditulis sebagai &amp; -->
+      <div class="daftar-kategori" aria-label="Filter berdasarkan kategori">
+        <a href="/cari?kategori=frontend&amp;halaman=1">Frontend</a>
+        <a href="/cari?kategori=javascript&amp;halaman=1">JavaScript</a>
+        <a href="/cari?kategori=html%20%26%20css&amp;halaman=1">HTML &amp; CSS</a>
+        <a href="/cari?kategori=react&amp;halaman=1">React</a>
+      </div>
+
+      <article class="kartu-proyek">
+        <h3>Sistem Manajemen Tugas</h3>
+        <p>
+          Aplikasi web untuk mengelola tugas harian. Mendukung pencarian
+          dengan query string yang di-encode dengan benar.
+        </p>
+        <!-- URL dengan query string yang benar -->
+        <a href="/cari?q=manajemen+tugas&amp;kategori=javascript">
+          Lihat proyek serupa
+        </a>
+        &nbsp;&bull;&nbsp;
+        <a href="https://github.com/budisantoso/task-app" target="_blank">GitHub</a>
+      </article>
+
+      <article class="kartu-proyek">
+        <h3>Mesin Pencari Dokumen</h3>
+        <p>
+          Implementasi pencarian teks lengkap dengan URL encoding yang
+          menangani karakter khusus dari berbagai bahasa.
+        </p>
+        <!-- URL dengan karakter non-ASCII yang di-encode -->
+        <a href="/cari?q=Budi%20Santoso&amp;bahasa=id">
+          Cari "Budi Santoso"
+        </a>
+        &nbsp;&bull;&nbsp;
+        <a href="https://github.com/budisantoso/doc-search" target="_blank">GitHub</a>
+      </article>
+    </section>
+
+    <section id="demo">
+      <h2>Cara Kerja URL Encoding</h2>
+
+      <div class="contoh-url">
+        <div class="label">Contoh 1 &mdash; Spasi dalam nama</div>
+        <div class="url-sebelum">Sebelum: Budi Santoso</div>
+        <div class="panah">Diubah menjadi:</div>
+        <div class="url-sesudah">Sesudah: Budi%20Santoso</div>
+      </div>
+
+      <div class="contoh-url">
+        <div class="label">Contoh 2 &mdash; Karakter &amp; dalam query string</div>
+        <div class="url-sebelum">Sebelum: kategori=HTML &amp; CSS</div>
+        <div class="panah">Diubah menjadi:</div>
+        <div class="url-sesudah">Sesudah: kategori=HTML%20%26%20CSS</div>
+      </div>
+
+      <div class="contoh-url">
+        <div class="label">Contoh 3 &mdash; Karakter non-ASCII</div>
+        <div class="url-sebelum">Sebelum: kota=Jakarta Selatan</div>
+        <div class="panah">Diubah menjadi:</div>
+        <div class="url-sesudah">Sesudah: kota=Jakarta%20Selatan</div>
+      </div>
+
+      <p>
+        Di JavaScript, gunakan <code>encodeURIComponent()</code> untuk
+        meng-encode nilai parameter sebelum menyusun URL secara manual.
+      </p>
+    </section>
+
+    <section id="kontak">
+      <h2>Kontak</h2>
+      <!-- URL dengan query string yang benar -->
+      <p>
+        <a href="https://budisantoso.dev/kontak?sumber=portofolio&amp;utm_medium=web">
+          Formulir Kontak
+        </a>
+        &nbsp;&bull;&nbsp;
+        <a href="mailto:budi@budisantoso.dev">budi@budisantoso.dev</a>
+      </p>
+    </section>
+
+    <footer>
+      <small>&copy; 2026 Budi Santoso.</small>
+    </footer>
+
+  </div>
+
+  <script>
+    // Contoh encodeURIComponent di JavaScript
+    var formCari = document.querySelector('.form-cari');
+    if (formCari) {
+      formCari.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var kataKunci = document.getElementById('kata-kunci').value.trim();
+        if (kataKunci) {
+          var url = '/cari?q=' + encodeURIComponent(kataKunci);
+          // Dalam proyek nyata: window.location.href = url;
+          console.log('URL yang akan dituju:', url);
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

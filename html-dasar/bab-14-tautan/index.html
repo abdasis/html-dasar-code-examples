@@ -1,0 +1,88 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 14: Tautan -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML</title>
+</head>
+<body>
+
+  <!-- Contoh 1: tautan dasar -->
+  <a href="https://developer.mozilla.org">MDN Web Docs</a>
+
+  <hr>
+
+  <!-- Contoh 2: gambar sebagai tautan -->
+  <a href="portofolio.html">
+    <img src="foto-preview.jpg" alt="Lihat portofolio">
+  </a>
+
+  <hr>
+
+  <!-- Contoh 3: URL absolut -->
+  <a href="https://github.com/abdasis">Profil GitHub</a>
+
+  <!-- Contoh 4: URL relatif -->
+  <a href="portofolio.html">Portofolio</a>
+  <a href="proyek/kalkulator.html">Kalkulator</a>
+  <a href="../tentang/profil.html">Profil</a>
+
+  <hr>
+
+  <!-- Contoh 5: atribut target -->
+  <a href="https://developer.mozilla.org" target="_blank" rel="noopener noreferrer">
+    MDN Web Docs
+  </a>
+
+  <hr>
+
+  <!-- Contoh 6: atribut title -->
+  <a href="portofolio.html" title="Lihat proyek-proyek yang pernah dikerjakan">
+    Portofolio
+  </a>
+
+  <hr>
+
+  <!-- Contoh 7: tautan email -->
+  <a href="mailto:kontak@contoh.dev">Hubungi saya</a>
+
+  <!-- Contoh 8: tautan email dengan subject -->
+  <a href="mailto:kontak@contoh.dev?subject=Tawaran%20Kerja%20Sama">
+    Kirim pesan kolaborasi
+  </a>
+
+  <hr>
+
+  <!-- Contoh 9: tautan bergaya tombol (class dari style.css) -->
+  <a href="portofolio.html" class="tombol-tautan">Lihat Portofolio</a>
+
+  <hr>
+
+  <!-- Contoh 10: navigasi internal dengan anchor link -->
+  <nav>
+    <a href="#tentang">Tentang</a>
+    <a href="#proyek">Proyek</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+
+  <section id="tentang">
+    <h2>Tentang Saya</h2>
+    <p>Web developer yang sedang belajar HTML dari nol.</p>
+  </section>
+
+  <section id="proyek">
+    <h2>Proyek</h2>
+    <p>Kumpulan proyek selama belajar HTML.</p>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <p><a href="mailto:kontak@contoh.dev">Kirim email</a></p>
+  </section>
+
+  <!-- Contoh 11: anchor link ke bagian di halaman lain -->
+  <a href="portofolio.html#proyek">Lihat proyek saya</a>
+
+</body>
+</html>

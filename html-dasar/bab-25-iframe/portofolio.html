@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Abd. Asis Dev</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #bfdbfe;
+      text-decoration: none;
+      margin-right: 20px;
+      font-weight: bold;
+    }
+
+    nav a:hover { color: #ffffff; }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+    section { margin-bottom: 60px; scroll-margin-top: 60px; }
+
+    .tab-nav {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 0;
+      flex-wrap: wrap;
+    }
+
+    .tab-nav a {
+      display: inline-block;
+      padding: 8px 16px;
+      background-color: #e2e8f0;
+      color: #374151;
+      text-decoration: none;
+      border-radius: 6px 6px 0 0;
+      font-size: 0.875rem;
+      font-weight: bold;
+    }
+
+    .tab-nav a:hover {
+      background-color: #cbd5e1;
+    }
+
+    .panel-iframe {
+      width: 100%;
+      height: 420px;
+      border: 1px solid #e2e8f0;
+      border-radius: 0 6px 6px 6px;
+      display: block;
+    }
+
+    .iframe-lazy {
+      width: 100%;
+      height: 240px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .iframe-sandbox-demo {
+      width: 100%;
+      height: 120px;
+      border: 1px solid #fbbf24;
+      border-radius: 6px;
+      background-color: #fffbeb;
+    }
+
+    footer {
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#preview">Preview Proyek</a>
+    <a href="#peta">Lokasi</a>
+    <a href="#demo-sandbox">Sandbox</a>
+  </nav>
+
+  <div class="kontainer">
+
+    <h1>Abd. Asis</h1>
+    <p>Web developer berbasis di Makassar.</p>
+
+    <!-- iframe sebagai tab preview proyek -->
+    <section id="preview">
+      <h2>Preview Proyek</h2>
+      <p>
+        Gunakan tab di bawah untuk melihat preview masing-masing proyek
+        langsung di halaman ini.
+      </p>
+
+      <nav class="tab-nav" aria-label="Pilih proyek untuk preview">
+        <a href="proyek-smt.html" target="panel-preview">Sistem Manajemen Tugas</a>
+      </nav>
+
+      <iframe
+        name="panel-preview"
+        src="proyek-smt.html"
+        class="panel-iframe"
+        title="Preview detail proyek"
+      ></iframe>
+    </section>
+
+    <!-- iframe lazy loading untuk peta -->
+    <section id="peta">
+      <h2>Lokasi Kantor</h2>
+      <p>Saya berbasis di Makassar dan terbuka untuk pertemuan tatap muka.</p>
+
+      <iframe
+        src="peta-lokasi.html"
+        loading="lazy"
+        class="iframe-lazy"
+        title="Peta lokasi kantor Abd. Asis di Makassar"
+      ></iframe>
+    </section>
+
+    <!-- iframe dengan sandbox -->
+    <section id="demo-sandbox">
+      <h2>Demo Sandbox</h2>
+      <p>
+        Konten eksternal yang tidak dipercaya dapat diisolasi menggunakan
+        atribut <code>sandbox</code> untuk membatasi apa yang boleh dilakukan.
+      </p>
+
+      <iframe
+        srcdoc="<h3 style='font-family:Arial;color:#92400e;margin:16px'>Konten Terisolasi</h3><p style='font-family:Arial;margin:0 16px'>Iframe ini menggunakan sandbox. Script eksternal tidak bisa berjalan di sini.</p>"
+        sandbox=""
+        class="iframe-sandbox-demo"
+        title="Contoh iframe dengan sandbox penuh"
+      ></iframe>
+    </section>
+
+    <footer>
+      <small>&copy; 2026 Abd. Asis.</small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

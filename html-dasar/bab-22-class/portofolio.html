@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio — Abd. Asis Dev</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+
+    .bagian-header {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      padding: 32px 24px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .bagian-header h1 { color: #ffffff; margin: 0 0 8px; }
+    .bagian-header p  { color: #bfdbfe; margin: 0; }
+
+    /* Section dengan padding vertikal */
+    .bagian-utama {
+      padding-top: 40px;
+      padding-bottom: 40px;
+    }
+
+    /* Kartu proyek standar */
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background-color: #ffffff;
+    }
+
+    /* Kartu unggulan: warna berbeda */
+    .kartu-unggulan {
+      border-color: #2563eb;
+      background-color: #eff6ff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 8px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; }
+    .kartu-proyek a:hover { text-decoration: underline; }
+
+    /* Teks singkat: batasi dua baris */
+    .teks-singkat {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin: 0 0 8px;
+    }
+
+    footer { padding-top: 16px; border-top: 1px solid #e2e8f0; font-size: 0.875rem; color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <div class="kontainer">
+
+    <div class="bagian-header">
+      <h1>Abd. Asis</h1>
+      <p>Web developer — HTML, CSS, JavaScript, React</p>
+    </div>
+
+    <section class="bagian-utama">
+      <h2>Proyek Pilihan</h2>
+
+      <!-- Kartu biasa -->
+      <div class="kartu-proyek">
+        <h3>Dashboard Admin</h3>
+        <p class="teks-singkat">
+          Antarmuka admin untuk sistem manajemen konten internal berbasis React dan REST API.
+          Mendukung multi-role dan ekspor laporan ke PDF.
+        </p>
+        <a href="#">Lihat Proyek</a>
+      </div>
+
+      <!-- Kartu unggulan (dua class) -->
+      <div class="kartu-proyek kartu-unggulan">
+        <h3>Platform E-Learning</h3>
+        <p class="teks-singkat">
+          Sistem manajemen kursus online yang digunakan oleh lebih dari 10.000 pengguna aktif
+          di seluruh Indonesia. Dibangun dengan performa dan aksesibilitas sebagai prioritas utama.
+        </p>
+        <a href="#">Lihat Proyek</a>
+      </div>
+
+      <!-- Kartu biasa -->
+      <div class="kartu-proyek">
+        <h3>Website Portofolio</h3>
+        <p class="teks-singkat">
+          Website pribadi yang menampilkan koleksi proyek, keahlian, dan informasi kontak.
+        </p>
+        <a href="#">Lihat Proyek</a>
+      </div>
+    </section>
+
+    <footer>
+      <small>&copy; 2026 Abd. Asis.</small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

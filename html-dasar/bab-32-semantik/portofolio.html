@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budi Santoso — Pengembang Web Frontend</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1e3a5f;
+      padding: 12px 24px;
+      position: sticky;
+      top: 0;
+    }
+
+    .header-dalam {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.125rem;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a { color: #bfdbfe; text-decoration: none; }
+    nav a:hover { color: #ffffff; }
+
+    .kontainer {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    h1, h2, h3 { color: #1e3a5f; }
+
+    main {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+    }
+
+    #proyek { flex: 3; }
+
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background-color: #ffffff;
+    }
+
+    .kartu-proyek h3 { margin: 0 0 10px; }
+    .kartu-proyek a  { color: #2563eb; text-decoration: none; font-size: 0.875rem; }
+    .kartu-proyek a:hover { text-decoration: underline; }
+
+    /* figure dan figcaption */
+    figure {
+      margin: 12px 0;
+    }
+
+    figure img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+
+    figcaption {
+      font-size: 0.8125rem;
+      color: #64748b;
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* mark: teks yang disorot */
+    mark {
+      background-color: #fef9c3;
+      color: #713f12;
+      padding: 0 3px;
+      border-radius: 2px;
+    }
+
+    /* details dan summary */
+    details {
+      margin: 12px 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    summary {
+      padding: 10px 14px;
+      background-color: #f8fafc;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.875rem;
+      color: #374151;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '+ '; color: #2563eb; }
+    details[open] summary::before { content: '- '; }
+
+    details .isi-detail {
+      padding: 12px 14px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #374151;
+      line-height: 1.6;
+    }
+
+    code {
+      background-color: #f1f5f9;
+      color: #be185d;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 0.875em;
+    }
+
+    pre {
+      background-color: #1e293b;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      margin: 8px 0 0;
+      font-size: 0.8125rem;
+    }
+
+    /* time */
+    .waktu-update {
+      font-size: 0.8125rem;
+      color: #64748b;
+    }
+
+    aside {
+      flex: 1;
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px;
+      position: sticky;
+      top: 56px;
+    }
+
+    aside h2 { margin-top: 0; font-size: 1rem; }
+    aside ul { padding-left: 20px; margin: 0; color: #374151; }
+    aside li { margin-bottom: 6px; }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.875rem;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Elemen semantik: header mewakili identitas dan navigasi situs -->
+  <header>
+    <div class="header-dalam">
+      <a href="/" class="logo">Budi Santoso</a>
+      <nav aria-label="Navigasi utama">
+        <ul>
+          <li><a href="#proyek">Proyek</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="kontainer">
+
+    <main>
+
+      <!-- section: pengelompokan tematik -->
+      <section id="proyek">
+        <h2>Proyek Terbaru</h2>
+
+        <!-- article: konten mandiri — setiap proyek berdiri sendiri -->
+        <article class="kartu-proyek">
+          <h3>Sistem Manajemen Tugas</h3>
+
+          <!-- p dengan mark: menyoroti teknologi utama -->
+          <p>
+            Dibangun dengan <mark>vanilla JavaScript</mark> murni tanpa
+            framework. Data disimpan di <code>localStorage</code>.
+          </p>
+
+          <!-- figure + figcaption: gambar dengan keterangan -->
+          <figure>
+            <img
+              src="img/screenshot-task-app.jpg"
+              alt="Antarmuka aplikasi manajemen tugas dengan daftar tugas aktif dan selesai"
+              width="600"
+              height="338"
+            >
+            <figcaption>
+              Tampilan utama dengan filter tugas aktif dan selesai.
+            </figcaption>
+          </figure>
+
+          <!-- details + summary: informasi teknis tersembunyi -->
+          <details>
+            <summary>Detail teknis</summary>
+            <div class="isi-detail">
+              <p>
+                Semua state dikelola di memori dan disinkronkan ke
+                <code>localStorage</code> setiap ada perubahan.
+              </p>
+              <pre><code>function simpanTugas(daftarTugas) {
+  localStorage.setItem('tugas', JSON.stringify(daftarTugas));
+}</code></pre>
+            </div>
+          </details>
+
+          <!-- time: tanggal semantik yang dapat dibaca mesin -->
+          <p class="waktu-update">
+            Diperbarui: <time datetime="2026-03-01">1 Maret 2026</time>
+          </p>
+
+          <a href="https://github.com/budisantoso/task-app" target="_blank">Lihat di GitHub</a>
+        </article>
+
+        <article class="kartu-proyek">
+          <h3>Dashboard Cuaca</h3>
+          <p>
+            Menggunakan <mark>Fetch API</mark> untuk mengambil data cuaca
+            real-time dan merendernya ke DOM tanpa library tambahan.
+          </p>
+
+          <figure>
+            <img
+              src="img/screenshot-cuaca.jpg"
+              alt="Dashboard cuaca menampilkan suhu Jakarta 32 derajat Celsius"
+              width="600"
+              height="338"
+            >
+            <figcaption>
+              Data cuaca diperbarui otomatis setiap 10 menit.
+            </figcaption>
+          </figure>
+
+          <details>
+            <summary>Detail teknis</summary>
+            <div class="isi-detail">
+              <p>
+                Data diambil dari OpenWeatherMap API menggunakan
+                <code>fetch()</code> dengan parameter kota dan satuan metrik.
+              </p>
+              <pre><code>async function ambilCuaca(kota) {
+  const res = await fetch('/api/cuaca?kota=' + kota);
+  return res.json();
+}</code></pre>
+            </div>
+          </details>
+
+          <p class="waktu-update">
+            Diperbarui: <time datetime="2026-02-15">15 Februari 2026</time>
+          </p>
+
+          <a href="https://github.com/budisantoso/weather-dashboard" target="_blank">Lihat di GitHub</a>
+        </article>
+      </section>
+
+      <aside>
+        <h2>Keahlian</h2>
+        <ul>
+          <li>HTML &amp; CSS</li>
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>Git &amp; GitHub</li>
+        </ul>
+      </aside>
+
+    </main>
+
+    <!-- footer: informasi penutup -->
+    <footer>
+      <small>
+        &copy; <time datetime="2026">2026</time> Budi Santoso.
+        Semua hak dilindungi undang-undang.
+      </small>
+    </footer>
+
+  </div>
+
+</body>
+</html>

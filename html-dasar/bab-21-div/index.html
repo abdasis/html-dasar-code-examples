@@ -1,0 +1,134 @@
+<!-- belajar-html/index.html — kumpulan contoh kode Bab 21: Elemen Div -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Belajar HTML — Elemen Div</title>
+  <style>
+    body { font-family: Arial, sans-serif; background-color: #f8fafc; color: #1e293b; margin: 0; padding: 20px; }
+    h2 { color: #1e3a5f; margin-top: 2em; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .label { font-size: 0.85rem; color: #6b7280; margin-bottom: 8px; }
+
+    /* Contoh 1 — kartu proyek dengan class */
+    .kartu-proyek {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+      background-color: #ffffff;
+    }
+    .kartu-proyek h3 { margin-top: 0; color: #1e293b; }
+    .kartu-proyek a  { color: #3b82f6; }
+
+    /* Contoh 2 — kontainer terpusat */
+    .kontainer {
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 16px;
+      background-color: #eff6ff;
+      border: 1px dashed #93c5fd;
+      border-radius: 4px;
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+
+    /* Contoh 3 — flexbox */
+    .baris-proyek {
+      display: flex;
+      gap: 20px;
+    }
+    .baris-proyek .kartu-proyek {
+      flex: 1;
+      margin-bottom: 0;
+    }
+
+    /* Contoh 4 — bagian kontak */
+    .bagian-kontak {
+      background-color: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 24px;
+      margin-top: 16px;
+    }
+    .bagian-kontak h3 { margin-top: 0; color: #1e3a5f; }
+    .bagian-kontak a  { color: #2563eb; }
+  </style>
+</head>
+<body>
+
+  <!-- Contoh 1: div sebagai kartu proyek dengan class -->
+  <h2>Contoh 1: Div sebagai Kartu Proyek</h2>
+  <p class="label">Setiap kartu dibungkus satu div.kartu-proyek — CSS berlaku ke seluruh isinya:</p>
+
+  <div class="kartu-proyek">
+    <h3>Sistem Manajemen Tugas</h3>
+    <p>Aplikasi web untuk mengelola tugas tim dengan tampilan kanban dan laporan mingguan.</p>
+    <a href="#">Lihat Detail</a>
+  </div>
+
+  <div class="kartu-proyek">
+    <h3>Kalkulator Tagihan</h3>
+    <p>Tool sederhana untuk menghitung tagihan bersama di antara beberapa orang.</p>
+    <a href="#">Lihat Detail</a>
+  </div>
+
+  <!-- Contoh 2: kontainer terpusat dengan margin auto -->
+  <h2>Contoh 2: Div Kontainer Terpusat</h2>
+  <p class="label">margin-left: auto + margin-right: auto memusatkan div di layar:</p>
+
+  <div class="kontainer">
+    <h3 style="margin-top:0">Abd. Asis</h3>
+    <p>Web Developer berbasis di Makassar</p>
+  </div>
+
+  <!-- Contoh 3: div sejajar dengan flexbox -->
+  <h2>Contoh 3: Div Sejajar dengan Flexbox</h2>
+  <p class="label">display: flex membuat div-div berjejer horizontal; flex: 1 membagi lebar merata:</p>
+
+  <div class="baris-proyek">
+    <div class="kartu-proyek">
+      <h3>Website Portofolio</h3>
+      <p>Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
+    </div>
+    <div class="kartu-proyek">
+      <h3>Dashboard Admin</h3>
+      <p>Antarmuka admin untuk sistem manajemen konten internal.</p>
+    </div>
+    <div class="kartu-proyek">
+      <h3>Platform E-Learning</h3>
+      <p>Sistem manajemen kursus untuk 10.000+ pengguna aktif.</p>
+    </div>
+  </div>
+
+  <!-- Contoh 4: div bersarang untuk struktur halaman -->
+  <h2>Contoh 4: Div Bersarang</h2>
+  <p class="label">div.kontainer &gt; div.bagian-header + div.bagian-proyek — struktur bertingkat:</p>
+
+  <div style="border: 1px dashed #e2e8f0; padding: 16px; border-radius: 8px;">
+    <div style="background-color: #1e3a5f; color: white; padding: 20px; border-radius: 6px; margin-bottom: 16px;">
+      <h3 style="margin: 0 0 4px; color: white;">Abd. Asis — bagian-header</h3>
+      <p style="margin: 0; color: #bfdbfe;">Web Developer berbasis di Makassar</p>
+    </div>
+    <div>
+      <h3 style="margin-top: 0; color: #1e3a5f;">bagian-proyek</h3>
+      <div class="kartu-proyek" style="margin-bottom: 0;">
+        <h3>Website Portofolio</h3>
+        <p>Website pribadi yang menampilkan koleksi proyek dan keahlian.</p>
+        <a href="#">Lihat Proyek</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contoh 5: bagian kontak -->
+  <h2>Contoh 5: Div Section Kontak</h2>
+
+  <div class="bagian-kontak">
+    <h3>Hubungi Saya</h3>
+    <p>Tertarik bekerja sama? Saya terbuka untuk proyek freelance dan kolaborasi.</p>
+    <a href="mailto:kontak@contoh.dev">kontak@contoh.dev</a>
+  </div>
+
+</body>
+</html>
